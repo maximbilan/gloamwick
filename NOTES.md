@@ -1,10 +1,10 @@
 
-## Round 91 - Underlight horizontal-gap recovery
+## Round 92 - Underlight spring-gap recovery
 
-Added a compact low recovery platform at tiles 93–94 beneath the Underlight's horizontal moving platform, retaining a one-tile final jump to solid ground at 96 and the elevated wisp route.
+Added compact low recovery support at tiles 118–120 in the Underlight's five-tile spring gap, retaining a two-tile final jump and the elevated spring-shard route.
 
-Underlight deaths dropped from **29 to 23** (−21%), fall deaths from **22 to 16**, and steady deaths from **8 to 0**; novice deaths rose slightly from **21 to 23** through changed trajectories. The `96,25` hotspot is eliminated, p90 completion time improved from **21.92 s to 21.55 s**, and scores remain **3450 / 3850 / 4300**. Overall suite deaths dropped from **95 to 89**.
+Underlight deaths dropped from **23 to 16** (−30%), fall deaths from **16 to 9**, and novice deaths from **23 to 16**. The `125,25` hotspot is eliminated, p90 completion time improved from **21.55 s to 21.45 s**, and scores remain **3450 / 3850 / 4300**. Overall suite deaths dropped from **89 to 82**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Underlight's eight falls at `125,25`, now tied for the largest remaining single-tile hotspot.
+Next: investigate the Aurora Spire's eight falls at `114,25`, now tied for the largest single-tile hotspot and part of the highest-death level.

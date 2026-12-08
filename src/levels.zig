@@ -266,6 +266,7 @@ fn underlight(m: *Map) void {
     m.row(109, 115, 18, .oneway);
     m.set(112, 17, .shard);
     m.wisps(117, 7, 15, 1);
+    m.row(118, 120, 21, .oneway);
     m.set(127, 20, .spring);
     m.platform(124, 132, 16);
     m.set(131, 20, .floater);
