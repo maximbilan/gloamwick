@@ -244,6 +244,15 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
         }
         if (!paused) state.step(input);
         if (!demo) updateBestView(&state, bests[level_index]);
+        state.transition = 0;
+        if (demo) {
+            const scene_tick = frame % 300;
+            if (frame > 0 and scene_tick < 15) {
+                state.transition = @intCast(15 - scene_tick);
+            } else if (scene_tick >= 285 and start_level + frame / 300 < 3) {
+                state.transition = @intCast(scene_tick - 284);
+            }
+        }
         if (frame % 2 == 0 or state.won or paused) output(io, renderer.render(&state, demo, paused));
 
         const next_deadline = started + @as(i64, @intCast(frame + 1)) * (std.time.ns_per_s / 60);

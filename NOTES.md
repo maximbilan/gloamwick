@@ -1,8 +1,8 @@
 
-## Round 24 - readable in-world score feedback
+## Round 25 - intentional demo transitions
 
-Added floating labels for wisp and shard pickups, checkpoint rekindling, springs, glass breaks, projectile dashes, stomps, and dash kills. Labels rise, fade, use local sky colors, and clear on respawn. Preserved the dash-hit flag so dash kills are not mislabeled as stomps.
+Added deterministic two-sided palette wipes between demo regions. Each boundary closes over the final 15 frames of a scene and opens over the first 15 of the next, making the four-scene structure clear without affecting physics. The final Spire scene never closes, preserving its gameplay/beacon ending. Fixed a narrow integer inference in wipe width before counting verification; the rebuilt demo then passed.
 
-A rendered multi-wisp jump initially produced overlapping `++++100` text, so nearby popups now stack vertically. The same frame now shows four readable `+100` labels on separate rows. Full suite: **768/768 finishes, 0 crashes, 11/11 mechanics checks**. Demo remains a clean 20 seconds.
+Full suite: **768/768 finishes, 0 crashes, 11/11 mechanics checks**. Demo exits normally at 20 seconds.
 
-Next: improve the demo's scene transitions so region changes feel intentional rather than instantaneous cuts.
+Next: inspect gameplay with fresh rendered frames for visual overcrowding after the popup and scenery additions.

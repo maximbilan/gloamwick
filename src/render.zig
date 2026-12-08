@@ -247,6 +247,23 @@ pub const Renderer = struct {
         self.text(80, 31, "100x32 | 256 colours", 240, 16);
     }
 
+    fn transition(self: *Renderer, state: *const game.State) void {
+        if (state.transition == 0) return;
+        const width: usize = @min(@as(usize, 50), @as(usize, state.transition) * 50 / 15);
+        for (0..columns) |x| {
+            const covered = x < width or x >= columns - width;
+            for (0..rows) |y| {
+                if (covered) self.put(@intCast(x), @intCast(y), " ", 16, 16);
+            }
+        }
+        if (width > 0 and width < 50) {
+            for (0..rows) |y| {
+                self.put(@intCast(width), @intCast(y), "▌", state.map.theme.accent, 16);
+                self.put(@intCast(columns - width - 1), @intCast(y), "▐", state.map.theme.accent, 16);
+            }
+        }
+    }
+
     fn overlay(self: *Renderer, message: []const u8, detail: []const u8, color: u8) void {
         const start: i32 = 25;
         const width: i32 = 50;
@@ -312,6 +329,7 @@ pub const Renderer = struct {
             }
         }
         if (state.dead_timer > 25) self.overlay("A SPARK, NOT EXTINGUISHED", "Returning to the last flame...", 203);
+        self.transition(state);
         return self.encode();
     }
 
