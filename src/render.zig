@@ -119,6 +119,7 @@ pub const Renderer = struct {
                     self.put(sx, sy, "█", theme.ground, theme.ground);
             },
             .brick => self.put(sx, sy, "▓", theme.top, theme.ground),
+            .cracked => self.put(sx, sy, "▒", theme.accent, theme.ground),
             .oneway => self.put(sx, sy, "═", theme.top, bg),
             .spike => self.put(sx, sy, "▲", 196, bg),
             .mist => self.put(sx, sy, "≈", 67, bg),
@@ -221,7 +222,7 @@ pub const Renderer = struct {
             if (px >= 12 and px < 28) tip = "Hold SPACE to rise higher. A late edge-jump still counts.";
             if (px >= 28 and px < 50) tip = "Press X in the air to dash. Wisps restore your dash.";
             if (px >= 50 and px < 75) tip = "Amber springs throw you high. Stomping shades restores dash too.";
-            if (px >= 132 and px < 146) tip = "Bonus chimney: kick between the walls. S+SPACE drops through thin floors.";
+            if (px >= 132 and px < 146) tip = "Bonus chimney: wall-kick upward, then dash the glass. S+SPACE drops thin floors.";
         }
         self.text(2, 29, tip, 249, 16);
         self.text(2, 30, "DASH ", if (state.player.dash_ready) 117 else 238, 16);

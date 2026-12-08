@@ -164,7 +164,7 @@ pub const State = struct {
     }
 
     fn solidTile(t: levels.Tile) bool {
-        return t == .stone or t == .brick;
+        return t == .stone or t == .brick or t == .cracked;
     }
 
     pub fn solidPixel(self: *const State, x: i32, y: i32) bool {
@@ -308,6 +308,21 @@ pub const State = struct {
         const y0 = p.y + 5;
         const y1 = p.y + player_h / 2;
         const y2 = p.y + player_h - 5;
+        if (p.dash_time != 0 and p.vx != 0) {
+            const break_x = if (p.vx > 0) p.x + player_w else p.x;
+            for ([3]i32{ y0, y1, y2 }) |sample_y| {
+                const tx = @divFloor(break_x, unit);
+                const ty = @divFloor(sample_y, unit);
+                if (tx < 0 or tx >= @as(i32, @intCast(self.map.length)) or ty < 0 or ty >= levels.height) continue;
+                const ux: usize = @intCast(tx);
+                const uy: usize = @intCast(ty);
+                if (self.map.tiles[uy][ux] != .cracked) continue;
+                self.map.tiles[uy][ux] = .empty;
+                self.score += 75;
+                self.shake = 3;
+                self.spawnParticles(tx * unit + unit / 2, ty * unit + unit / 2, self.map.theme.accent, 10, 9);
+            }
+        }
         if (p.vx > 0) {
             const edge = p.x + player_w;
             if (self.solidPixel(edge, y0) or self.solidPixel(edge, y1) or self.solidPixel(edge, y2)) {
@@ -743,7 +758,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [7]MechanicResult {
+pub fn mechanicChecks() [8]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -807,6 +822,14 @@ pub fn mechanicChecks() [7]MechanicResult {
     goal.step(.{});
     const goal_passed = goal.won and score_at_goal > score_before_goal and goal.score == score_at_goal;
 
+    var glass = State.init(0);
+    glass.entity_count = 0;
+    glass.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    glass.map.tiles[10][5] = .cracked;
+    glass.player = .{ .x = 5 * unit - player_w - 10, .y = 10 * unit };
+    glass.step(.{ .dash = true });
+    const glass_passed = glass.map.tiles[10][5] == .empty and glass.score >= 75;
+
     return .{
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
@@ -815,5 +838,6 @@ pub fn mechanicChecks() [7]MechanicResult {
         .{ .name = "checkpoint column crossing", .passed = checkpoint_passed },
         .{ .name = "sentry projectile cycle", .passed = shot_spawned },
         .{ .name = "one-shot goal bonus", .passed = goal_passed },
+        .{ .name = "dash-break brittle glass", .passed = glass_passed },
     };
 }

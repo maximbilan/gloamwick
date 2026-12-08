@@ -7,6 +7,7 @@ pub const Tile = enum(u8) {
     empty,
     stone,
     brick,
+    cracked,
     oneway,
     spike,
     mist,
@@ -133,6 +134,8 @@ fn garden(m: *Map) void {
     m.fill(142, 142, 11, 17, .brick);
     m.wisps(140, 1, 15, 1);
     m.wisps(140, 1, 13, 1);
+    m.set(139, 10, .cracked);
+    m.set(141, 10, .cracked);
     m.set(140, 10, .shard);
     m.set(126, 20, .spike);
     m.set(127, 20, .spike);
@@ -230,6 +233,8 @@ fn underlight(m: *Map) void {
     m.platform(42, 47, 15);
     m.set(44, 14, .shard);
     m.row(34, 38, 13, .oneway);
+    m.set(34, 12, .cracked);
+    m.set(38, 12, .cracked);
     m.wisps(35, 3, 11, 1);
     m.wisps(47, 7, 16, 1);
     m.set(55, 20, .checkpoint);
