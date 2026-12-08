@@ -1,8 +1,8 @@
 
-## Round 22 - shard compass on the route bar
+## Round 23 - public interface and clean-build verification
 
-Tested replacing the Spire's tile-120 floater with a walker. Novice deaths improved, but total deaths rose from 221 to 254 and every expert seed took a death, so reverted the change. Instead addressed the persistent near-zero shard discovery rate without altering combat balance.
+Expanded `--help` with every public mode and full controls. Unknown options now print guidance and exit with status 2 instead of silently opening the title. Level arguments clamp to 1-4, selected-level demos advance relative to their starting region, and starting at level IV keeps the final scene running instead of restarting it. Made level indices explicitly `usize` after compiler diagnostics exposed narrow inference.
 
-Added actual uncollected-shard positions to the HUD route bar. Magenta markers appear alongside the player marker and disappear on pickup; player position takes precedence in a shared cell. Verified the marker in a rendered 100x32 frame. Full suite: **768/768 finishes, 0 crashes, 11/11 mechanics checks**. Demo remains 20 seconds.
+Performed a clean rebuild by deleting only generated build outputs, then verified `zig build`, `zig build test`, all expert traces, title/ending snapshots, a clamped level snapshot, and the full scorecard. All snapshot outputs are valid UTF-8. Final results: **768/768 finishes, 0 crashes, 11/11 mechanics checks**, clean 20-second demo.
 
-Next: finish command-line help and clean-build verification, then continue tuning from the scorecard.
+Next: return to gameplay polish and make checkpoint restarts preserve recovered enemy/projectile state consistently.

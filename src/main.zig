@@ -178,7 +178,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     }
     output(io, "\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H");
 
-    var level_index = @min(start_level, 3);
+    var level_index: usize = @min(start_level, 3);
     var state = if (demo) demoScene(level_index) else game.State.init(level_index);
     var bot = game.Bot.init(.expert, 0x715517);
     bot.collects = demo;
@@ -212,9 +212,9 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     while (frame < max_frames and !keyboard.quit) : (frame += 1) {
         var input: game.Input = undefined;
         if (demo) {
-            if (frame > 0 and frame % 300 == 0) {
+            if (frame > 0 and frame % 300 == 0 and start_level + frame / 300 < 4) {
                 total_score += state.score;
-                level_index = @intCast(frame / 300);
+                level_index = start_level + @as(usize, @intCast(frame / 300));
                 state = demoScene(level_index);
                 bot = game.Bot.init(.expert, 0x715517 + @as(u32, @intCast(level_index)));
                 bot.collects = true;
@@ -262,7 +262,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var message: [160]u8 = undefined;
     var out = util.Buffer.init(&message);
     if (demo)
-        out.print("\r\nGloamwick demo complete · score {d} · {d} skyways visited.\r\n", .{ @as(u64, total_score) + @as(u64, state.score), @as(u64, level_index) + 1 })
+        out.print("\r\nGloamwick demo complete · score {d} · {d} skyways visited.\r\n", .{ @as(u64, total_score) + @as(u64, state.score), @as(u64, 4 - start_level) })
     else
         out.print("\r\nThe light travels on · final score {d}.\r\n", .{if (completed) total_score else total_score + state.score});
     output(io, out.slice());
@@ -305,14 +305,38 @@ pub fn main(init: std.process.Init) !void {
             watch_seed = std.fmt.parseInt(u32, value, 16) catch 12345;
         } else if (std.mem.eql(u8, arg, "--level")) {
             const value = args.next() orelse "1";
-            level = std.fmt.parseInt(usize, value, 10) catch 1;
-            level = if (level == 0) 0 else level - 1;
+            const parsed = std.fmt.parseInt(usize, value, 10) catch 1;
+            level = if (parsed == 0) 0 else @min(parsed, 4) - 1;
         } else if (std.mem.eql(u8, arg, "--ticks")) {
             const value = args.next() orelse "0";
             snapshot_ticks = std.fmt.parseInt(u32, value, 10) catch 0;
         } else if (std.mem.eql(u8, arg, "--help")) {
-            output(init.io, "GLOAMWICK - a tiny spark in a very large dark\n\n  --demo          20-second autonomous showcase\n  --level 1..4    start at a skyway\n  --trace         run expert bots headlessly\n  --snapshot      render one frame (use with --ticks N)\n  --playtest      parallel scorecard suite\n\nMove: A/D or arrows. Jump: Space/W/Z. Dash: X. Retry: R. Pause: P. Quit: Q.\n");
+            output(init.io,
+                \\GLOAMWICK - a tiny spark in a very large dark
+                \\
+                \\  --demo                 20-second autonomous showcase
+                \\  --level 1..4           start at a skyway (works with demo/snapshots)
+                \\  --trace                run expert bots headlessly
+                \\  --watch                trace one bot (use --skill and --seed)
+                \\  --skill novice|steady|expert
+                \\  --seed HEX             hexadecimal bot seed
+                \\  --snapshot --ticks N   render one bot-driven frame
+                \\  --title-snapshot       render the title screen once
+                \\  --ending-snapshot      render the ending screen once
+                \\  --playtest             64-worker, 768-run scorecard suite
+                \\
+                \\Move: A/D or arrows. Jump/wall-kick: Space/W/Z. Drop: S+Space.
+                \\Dash/break glass: X. Retry: R. Pause: P. Quit: Q.
+                \\Title: A/D chooses a level; Enter or Space begins.
+                \\
+            );
             return;
+        } else {
+            var message: [256]u8 = undefined;
+            var out = util.Buffer.init(&message);
+            out.print("Unknown option: {s}\nTry ./zig-out/bin/game --help\n", .{arg});
+            output(init.io, out.slice());
+            std.process.exit(2);
         }
     }
     if (title_snapshot) {
