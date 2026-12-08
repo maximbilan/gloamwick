@@ -191,6 +191,13 @@ pub const State = struct {
         return state;
     }
 
+    pub fn rank(self: *const State) u8 {
+        if (self.deaths == 0 and self.wisps == self.total_wisps and self.shards == self.total_shards) return 'S';
+        if (self.deaths == 0) return 'A';
+        if (self.deaths <= 2) return 'B';
+        return 'C';
+    }
+
     pub fn tile(self: *const State, x: i32, y: i32) levels.Tile {
         if (x < 0 or x >= @as(i32, @intCast(self.map.length)) or y < 0 or y >= levels.height) return .empty;
         return self.map.tiles[@intCast(y)][@intCast(x)];

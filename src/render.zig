@@ -29,6 +29,7 @@ pub const EndingStats = struct {
     total_wisps: u32,
     shards: u32,
     total_shards: u32,
+    deaths: u32,
 };
 
 pub const Renderer = struct {
@@ -359,7 +360,13 @@ pub const Renderer = struct {
         if (paused) self.overlay("THE RAIN HOLDS ITS BREATH", "Press P to continue", 222);
         if (state.won) {
             const detail = if (demo) "The spark carries on" else if (state.new_best) "NEW BEST - ENTER to continue" else "ENTER to follow the light";
-            self.overlay("SKYWAY REKINDLED", detail, 230);
+            const rank_title = switch (state.rank()) {
+                'S' => "S RANK - SKYWAY REKINDLED",
+                'A' => "A RANK - SKYWAY REKINDLED",
+                'B' => "B RANK - SKYWAY REKINDLED",
+                else => "C RANK - SKYWAY REKINDLED",
+            };
+            self.overlay(rank_title, detail, 230);
             self.number(34, 15, "SCORE {d:0>6} | W {d}/{d} | S {d}/{d}", .{ state.score, state.wisps, state.total_wisps, state.shards, state.total_shards }, 230, 17);
             if (state.has_best) {
                 self.number(29, 12, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}.{d:0>2}", .{ state.best_score, state.best_ticks / 3600, (state.best_ticks / 60) % 60, (state.best_ticks % 60) * 100 / 60 }, 250, 17);
@@ -430,6 +437,8 @@ pub const Renderer = struct {
         self.put(46, 6, "·", 183, 17);
         self.text(29, 9, "THE DAWN REMEMBERS YOUR NAME", 230, 17);
         self.text(35, 11, "ALL FOUR SKYWAYS REKINDLED", 219, 17);
+        const rank: u8 = if (stats.deaths == 0 and stats.wisps == stats.total_wisps and stats.shards == stats.total_shards) 'S' else if (stats.deaths == 0) 'A' else if (stats.deaths <= 6) 'B' else 'C';
+        self.number(42, 12, "JOURNEY RANK {c}", .{rank}, 230, 17);
         self.number(36, 14, "FINAL SCORE  {d:0>8}", .{stats.score}, 231, 17);
         self.number(38, 16, "JOURNEY  {d:0>2}:{d:0>2}.{d:0>2}", .{ stats.ticks / 3600, (stats.ticks / 60) % 60, (stats.ticks % 60) * 100 / 60 }, 250, 17);
         self.number(27, 18, "WISPS {d}/{d}  |  SHARDS {d}/{d}", .{ stats.wisps, stats.total_wisps, stats.shards, stats.total_shards }, 230, 17);

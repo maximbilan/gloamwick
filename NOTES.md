@@ -1,8 +1,8 @@
 
-## Round 56 - precise speedrun timers
+## Round 57 - clear and journey ranks
 
-Added centiseconds to the in-game HUD, title personal bests, beacon best/clear times, and ending journey timer. Records already stored exact simulation ticks, so no save-format or gameplay changes were needed. Verified valid title/ending snapshots and the complete suite.
+Added replay ranks: S for zero deaths with every collectible, A for zero deaths, B for up to two deaths, and C otherwise. Beacon titles show level rank. Ending screens compute journey rank from total deaths and collection, using up to six deaths for a B.
 
-Current verification: **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**, clean 20-second demo.
+Verified `A RANK - SKYWAY REKINDLED` and `JOURNEY RANK A` in actual panels, alongside the centisecond timer. Full suite: **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains a clean 20 seconds.
 
-Next: inspect score distribution and add rank feedback for clean and thorough clears.
+Next: add score distribution to the scorecard and look for any outlier levels before final cleanup.

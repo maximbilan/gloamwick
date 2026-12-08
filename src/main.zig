@@ -219,6 +219,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var banked_total_wisps: u32 = 0;
     var banked_shards: u32 = 0;
     var banked_total_shards: u32 = 0;
+    var banked_deaths: u32 = 0;
     var bests = [_]Best{ .{}, .{}, .{}, .{} };
     if (!demo) loadBests(io, &bests);
     var frame: u64 = 0;
@@ -273,6 +274,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
                 banked_total_wisps += state.total_wisps;
                 banked_shards += state.shards;
                 banked_total_shards += state.total_shards;
+                banked_deaths += state.deaths;
                 if (level_index == 3) {
                     completed = true;
                     break;
@@ -304,7 +306,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
         keyboard = Keyboard{};
         while (!keyboard.any_key and !keyboard.quit) {
             keyboard.poll();
-            output(io, renderer.ending(.{ .score = total_score, .ticks = banked_ticks, .wisps = banked_wisps, .total_wisps = banked_total_wisps, .shards = banked_shards, .total_shards = banked_total_shards }));
+            output(io, renderer.ending(.{ .score = total_score, .ticks = banked_ticks, .wisps = banked_wisps, .total_wisps = banked_total_wisps, .shards = banked_shards, .total_shards = banked_total_shards, .deaths = banked_deaths }));
             util.sleepNs(std.time.ns_per_s / 30);
         }
     }
@@ -396,7 +398,7 @@ pub fn main(init: std.process.Init) !void {
     }
     if (ending_snapshot) {
         var renderer = render.Renderer{};
-        output(init.io, renderer.ending(.{ .score = 12345, .ticks = 5432, .wisps = 184, .total_wisps = 224, .shards = 5, .total_shards = 8 }));
+        output(init.io, renderer.ending(.{ .score = 12345, .ticks = 5432, .wisps = 184, .total_wisps = 224, .shards = 5, .total_shards = 8, .deaths = 0 }));
         return;
     }
     if (do_trace) return trace(init.io);
