@@ -1,8 +1,6 @@
 
-## Round 10 - 768-run soak test and reproducible failures
+## Round 11 - optimized build and real terminal verification
 
-Expanded playtesting to **768 runs**: 192 per level and 64 per skill per level, across 64 workers. Corrected the death report to select actual top-ten frequency tiles, scaled skill denominators, and added unfinished seed/furthest-trial diagnostics. Added `--skill` and hexadecimal `--seed` to `--watch` for exact reproduction.
+Verified `zig build -Doptimize=ReleaseFast` and the full suite in that mode: **768/768 finishes, 0 crashes, 7/7 mechanics checks**, about 0.01 seconds of suite wall time. Release demo exits normally at 20 seconds. Also ran the game in a pseudo-terminal, sent Space to leave the title and Q from gameplay, and confirmed exit code 0 plus cursor and alternate-screen restoration.
 
-The larger sample initially found one novice Underlight timeout. Detailed tracing showed it was still moving normally at tile 129 when the 75-second cap hit, not stuck. Reverted two unnecessary geometry experiments and raised only the simulation allowance to 90 seconds. Current result: **768/768 finishes, 0 crashes, 7/7 mechanics checks**, in about 0.05 seconds of wall time.
-
-Next: verify optimized builds and exercise scripted keyboard input, then continue with any remaining gameplay or presentation weakness.
+Next: add dash-breakable brittle glass as an optional reward-room mechanic, with a dedicated physics check.
