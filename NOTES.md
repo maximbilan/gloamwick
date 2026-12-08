@@ -1,8 +1,8 @@
 
-## Round 6 - title, ending, and complete game flow
+## Round 7 - four distinct visual regions
 
-Added an animated title screen with original logo, story, and controls; normal play opens there, while `--demo` and direct `--level` starts bypass it. Added a full ending screen after level 4 with final score and journey time. Fixed the keyboard path's final score being counted twice and added banked time across levels. Added `--title-snapshot` and `--ending-snapshot` for exact frame inspection; both outputs are valid UTF-8 at 100x32.
+Added half-speed parallax scenery: broken rain arches in the Gardens, copper scaffolds with rotating gears and warning lights in the Causeway, hanging roots and glow-fungi in the Underlight, and animated aurora ribbons in the Spire. Each retains its own 256-colour sky and terrain palette. Blended particles and projectiles into the local sky rather than black cells, and fixed the final footer clipping found in a rendered frame.
 
-Scorecard remains **192/192 finishes, 0 crashes, 6/6 mechanics checks**. Demo remains a clean 20-second autonomous showcase.
+Verified a complete 100x32 Causeway frame and reran everything: **192/192 finishes, 0 crashes, 6/6 mechanics checks**, clean 20-second demo.
 
-Next: make the four regions visually distinct with parallax ruins, copper machinery, hanging roots, and animated aurora ribbons.
+Next: improve controller feel and game feedback with landing effects, camera look-ahead tuning, and a more expressive player sprite.

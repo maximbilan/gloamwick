@@ -1,3 +1,4 @@
+const std = @import("std");
 const game = @import("game.zig");
 const levels = @import("levels.zig");
 const util = @import("util.zig");
@@ -62,21 +63,45 @@ pub const Renderer = struct {
     }
 
     fn background(self: *Renderer, state: *const game.State, camera: i32) void {
-        const tick: i32 = @intCast(state.tick % 10000);
+        const tick: usize = @intCast(state.tick % 100000);
+        const camera_tile: usize = @intCast(@max(0, @divTrunc(camera, game.unit)));
         for (0..world_height) |sy| {
             for (0..columns) |sx| {
-                const wx = sx + @as(usize, @intCast(@max(0, @divTrunc(camera, game.unit))));
-                const hash = (wx * 37 + sy * 61 + wx * sy * 3) % 131;
+                const wx = sx + camera_tile;
+                const far = sx + camera_tile / 2;
+                const hash = (far * 37 + sy * 61 + far * sy * 3) % 131;
                 const y: i32 = @intCast(world_top + sy);
-                if (sy < 12 and hash == 7) self.put(@intCast(sx), y, if (state.tick % 40 < 20) "·" else ".", 145, skyColor(state.map.theme, sy));
-                if (state.level_index == 0 and (wx * 11 + sy * 17 + @as(usize, @intCast(tick * 2)) ) % 89 == 0) {
-                    self.put(@intCast(sx), y, "'", 75, skyColor(state.map.theme, sy));
-                } else if (state.level_index == 3 and sy < 15 and (wx + sy * 3 + state.tick / 8) % 97 == 0) {
-                    self.put(@intCast(sx), y, "+", state.map.theme.accent, skyColor(state.map.theme, sy));
+                const bg = skyColor(state.map.theme, sy);
+                if (sy < 12 and hash == 7) self.put(@intCast(sx), y, if (state.tick % 40 < 20) "·" else ".", 145, bg);
+                switch (state.level_index) {
+                    0 => {
+                        if ((wx * 11 + sy * 17 + tick * 2) % 89 == 0) self.put(@intCast(sx), y, "'", 75, bg);
+                        if (far % 29 == 0 and sy >= 13 and sy <= 19) self.put(@intCast(sx), y, "│", 24, bg);
+                        if (sy == 13 and far % 29 < 6) self.put(@intCast(sx), y, "─", 24, bg);
+                    },
+                    1 => {
+                        if (far % 31 == 0 and sy > 5 and sy < 20) self.put(@intCast(sx), y, "│", 60, bg);
+                        if ((sy == 7 or sy == 15) and far % 31 < 8) self.put(@intCast(sx), y, "─", 60, bg);
+                        if ((far + tick / 20) % 37 == 0 and sy == 10) self.put(@intCast(sx), y, "○", 137, bg);
+                        if ((far * 3 + tick / 15) % 47 == 0 and sy == 16) self.put(@intCast(sx), y, "+", 222, bg);
+                    },
+                    2 => {
+                        const root_length = 3 + (far * 7) % 8;
+                        if (far % 17 == 0 and sy > 0 and sy < root_length) self.put(@intCast(sx), y, "│", 23, bg);
+                        if (far % 17 == 0 and sy == root_length) self.put(@intCast(sx), y, "·", 51, bg);
+                        if (far % 23 == 0 and sy == 18) self.put(@intCast(sx), y, "♧", 48, bg);
+                        if ((far + tick / 12) % 61 == 0 and sy > 8 and sy < 18) self.put(@intCast(sx), y, "·", 51, bg);
+                    },
+                    3 => {
+                        const ribbon = (far + sy * 5 + tick / 8) % 53;
+                        if (sy > 3 and sy < 12 and ribbon < 2) self.put(@intCast(sx), y, "─", if (sy % 3 == 0) 123 else 85, bg);
+                        if ((far + sy * 3 + tick / 8) % 97 == 0 and sy < 15) self.put(@intCast(sx), y, "+", state.map.theme.accent, bg);
+                    },
+                    else => {},
                 }
-                const ridge = 17 + @as(i32, @intCast((wx * 3) % 5));
-                if (@as(i32, @intCast(sy)) == ridge and wx % 3 != 0) self.put(@intCast(sx), y, "_", state.map.theme.far, skyColor(state.map.theme, sy));
-                if (@as(i32, @intCast(sy)) > ridge and sy < 21 and hash % 5 == 0) self.put(@intCast(sx), y, ".", state.map.theme.far, skyColor(state.map.theme, sy));
+                const ridge = 17 + @as(i32, @intCast((far * 3) % 5));
+                if (@as(i32, @intCast(sy)) == ridge and far % 3 != 0) self.put(@intCast(sx), y, "_", state.map.theme.far, bg);
+                if (@as(i32, @intCast(sy)) > ridge and sy < 21 and hash % 5 == 0) self.put(@intCast(sx), y, ".", state.map.theme.far, bg);
             }
         }
     }
@@ -147,12 +172,15 @@ pub const Renderer = struct {
             if (!shot.active) continue;
             const sx = @divTrunc(shot.x, game.unit) - @divTrunc(camera, game.unit);
             const sy = world_top + @divTrunc(shot.y, game.unit);
-            self.put(sx - (if (shot.vx > 0) @as(i32, 1) else -1), sy, "·", 177, 16);
-            self.putBold(sx, sy, "•", 213, 16);
+            const shot_bg = skyColor(state.map.theme, @intCast(std.math.clamp(sy - world_top, 0, world_height - 1)));
+            self.put(sx - (if (shot.vx > 0) @as(i32, 1) else -1), sy, "·", 177, shot_bg);
+            self.putBold(sx, sy, "•", 213, shot_bg);
         }
         for (state.particles) |p| {
             if (!p.active) continue;
-            self.put(@divTrunc(p.x, game.unit) - @divTrunc(camera, game.unit), world_top + @divTrunc(p.y, game.unit), if (p.life > 12) "•" else "·", p.color, 16);
+            const py = world_top + @divTrunc(p.y, game.unit);
+            const particle_bg = skyColor(state.map.theme, @intCast(std.math.clamp(py - world_top, 0, world_height - 1)));
+            self.put(@divTrunc(p.x, game.unit) - @divTrunc(camera, game.unit), py, if (p.life > 12) "•" else "·", p.color, particle_bg);
         }
         const p = state.player;
         if (state.dead_timer == 0 and (p.invulnerable == 0 or state.tick % 6 < 3)) {
@@ -201,7 +229,7 @@ pub const Renderer = struct {
         const progress = @min(bar_width - 1, @as(usize, @intCast(@max(0, px))) * (bar_width - 1) / state.map.length);
         for (0..bar_width) |i| self.put(23 + @as(i32, @intCast(i)), 30, if (i == progress) "◆" else "─", if (i == progress) 231 else state.map.theme.far, 16);
         self.text(2, 31, if (demo) "Autonomous courier | deterministic 60 Hz simulation" else "Carry the last light. Every checkpoint rekindles you.", state.map.theme.accent, 16);
-        self.text(81, 31, "100x32 | 256 colours", 240, 16);
+        self.text(80, 31, "100x32 | 256 colours", 240, 16);
     }
 
     fn overlay(self: *Renderer, message: []const u8, detail: []const u8, color: u8) void {
