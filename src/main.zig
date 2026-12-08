@@ -138,6 +138,29 @@ const Best = struct {
     initialized: bool = false,
 };
 
+fn loadBests(io: std.Io, bests: *[4]Best) void {
+    var buffer: [512]u8 = undefined;
+    const data = std.Io.Dir.cwd().readFile(io, ".gloamwick-bests", &buffer) catch return;
+    var tokens = std.mem.tokenizeAny(u8, data, " \n");
+    for (0..4) |level| {
+        const score_text = tokens.next() orelse return;
+        const ticks_text = tokens.next() orelse return;
+        const score = std.fmt.parseInt(u32, score_text, 10) catch return;
+        const ticks = std.fmt.parseInt(u64, ticks_text, 10) catch return;
+        if (score == 0 and ticks == 0) continue;
+        bests[level] = .{ .score = score, .ticks = ticks, .initialized = true };
+    }
+}
+
+fn saveBests(io: std.Io, bests: [4]Best) void {
+    var buffer: [256]u8 = undefined;
+    var out = util.Buffer.init(&buffer);
+    for (bests) |best| {
+        if (best.initialized) out.print("{d} {d}\n", .{ best.score, best.ticks }) else out.write("0 0\n");
+    }
+    std.Io.Dir.cwd().writeFile(io, .{ .sub_path = ".gloamwick-bests", .data = out.slice() }) catch {};
+}
+
 fn updateBestView(state: *game.State, best: Best) void {
     state.has_best = best.initialized;
     state.best_score = best.score;
@@ -197,6 +220,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var banked_shards: u32 = 0;
     var banked_total_shards: u32 = 0;
     var bests = [_]Best{ .{}, .{}, .{}, .{} };
+    if (!demo) loadBests(io, &bests);
     var frame: u64 = 0;
 
     if (!demo and start_level == 0) {
@@ -206,13 +230,15 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
             keyboard.poll();
             if (keyboard.left_pressed) level_index = if (level_index == 0) 3 else level_index - 1;
             if (keyboard.right_pressed) level_index = if (level_index == 3) 0 else level_index + 1;
-            output(io, renderer.title(title_frame, level_index));
+            output(io, renderer.title(title_frame, level_index, .{ .score = bests[level_index].score, .ticks = bests[level_index].ticks, .initialized = bests[level_index].initialized }));
             const deadline = title_started + @as(i64, @intCast(title_frame + 1)) * (std.time.ns_per_s / 60);
             const now = util.monotonicNs();
             if (deadline > now) util.sleepNs(@intCast(deadline - now));
         }
+        const title_quit = keyboard.quit;
         keyboard = Keyboard{};
         state = game.State.init(level_index);
+        if (title_quit) return;
     }
     const started = util.monotonicNs();
     const max_frames: u64 = if (demo) 1200 else std.math.maxInt(u64);
@@ -240,6 +266,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
                 if (!bests[level_index].initialized or state.score > bests[level_index].score) bests[level_index].score = state.score;
                 if (state.tick < bests[level_index].ticks) bests[level_index].ticks = state.tick;
                 bests[level_index].initialized = true;
+                saveBests(io, bests);
                 total_score += state.score;
                 banked_ticks += state.tick;
                 banked_wisps += state.wisps;
@@ -364,7 +391,7 @@ pub fn main(init: std.process.Init) !void {
     }
     if (title_snapshot) {
         var renderer = render.Renderer{};
-        output(init.io, renderer.title(42, 0));
+        output(init.io, renderer.title(42, 0, .{ .score = 12345, .ticks = 5432, .initialized = true }));
         return;
     }
     if (ending_snapshot) {

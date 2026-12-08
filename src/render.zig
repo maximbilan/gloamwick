@@ -16,6 +16,12 @@ const Cell = struct {
     char: u8 = 0,
 };
 
+pub const TitleBest = struct {
+    score: u32 = 0,
+    ticks: u64 = 0,
+    initialized: bool = false,
+};
+
 pub const EndingStats = struct {
     score: u32,
     ticks: u64,
@@ -380,7 +386,7 @@ pub const Renderer = struct {
         }
     }
 
-    pub fn title(self: *Renderer, tick: u64, selected: usize) []const u8 {
+    pub fn title(self: *Renderer, tick: u64, selected: usize, best: TitleBest) []const u8 {
         self.screenBase(tick, 155);
         const logo = [5][]const u8{
             " GGGG  L      OOO   AAA  M   M W   W III  CCC K  K",
@@ -398,6 +404,11 @@ pub const Renderer = struct {
         self.text(27, 17, "The skyways have forgotten the dawn.", 250, 17);
         self.text(23, 19, "Guide Nix through rain, rust, roots and aurora.", 249, 17);
         self.text(30, 20, "Rekindle every checkpoint. Carry the light.", 249, 17);
+        if (best.initialized) {
+            self.number(32, 21, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}", .{ best.score, best.ticks / 3600, (best.ticks / 60) % 60 }, 230, 17);
+        } else {
+            self.text(36, 21, "UNCLEARED - FIND THE BEACON", 240, 17);
+        }
         const choices = [4][]const u8{ "I", "II", "III", "IV" };
         const choice_x = [4]i32{ 38, 45, 53, 62 };
         for (choices, 0..) |choice, i| self.text(choice_x[i], 22, choice, if (i == selected) 231 else 240, 17);
