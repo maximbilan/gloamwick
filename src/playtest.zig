@@ -77,6 +77,7 @@ pub fn run(io: std.Io) !void {
         var ticks_sum: u64 = 0;
         var elapsed_sum: u64 = 0;
         var skill_wins = [3]usize{ 0, 0, 0 };
+        var skill_deaths = [3]usize{ 0, 0, 0 };
         var bins = std.mem.zeroes([40]u16);
         var spots: [24]struct { x: u16, y: u16, count: u16 } = undefined;
         var spot_counts = std.mem.zeroes([24]u16);
@@ -90,6 +91,7 @@ pub fn run(io: std.Io) !void {
             }
             if (result.crashed) crashes += 1;
             deaths += result.deaths;
+            skill_deaths[run_index % 3] += result.deaths;
             ticks_sum += result.ticks;
             elapsed_sum += timed.elapsed_ns;
             const death_samples = @min(@as(usize, result.deaths), 16);
@@ -135,9 +137,9 @@ pub fn run(io: std.Io) !void {
             deaths,
             crashes,
         });
-        out.write("| Bot | Finished | Rate |\n|---|---:|---:|\n");
+        out.write("| Bot | Finished | Rate | Deaths |\n|---|---:|---:|---:|\n");
         for ([3]game.Skill{ .novice, .steady, .expert }, 0..) |skill, i| {
-            out.print("| {s} | {d}/16 | {d:.1}% |\n", .{ skillName(skill), skill_wins[i], @as(f64, @floatFromInt(skill_wins[i])) * 100.0 / 16.0 });
+            out.print("| {s} | {d}/16 | {d:.1}% | {d} |\n", .{ skillName(skill), skill_wins[i], @as(f64, @floatFromInt(skill_wins[i])) * 100.0 / 16.0, skill_deaths[i] });
         }
         out.print("\nMean run: **{d:.2} s** · mean simulation frame: **{d:.3} µs** · longest run: **{d} ticks**\n\n", .{
             @as(f64, @floatFromInt(avg_ticks)) / 60.0,

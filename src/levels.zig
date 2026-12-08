@@ -114,7 +114,6 @@ fn garden(m: *Map) void {
     m.platform(52, 58, 16);
     m.wisps(53, 5, 14, 1);
     m.set(63, 20, .walker);
-    m.set(65, 20, .spike);
     m.set(70, 18, .moving_h);
     m.wisps(69, 7, 15, 1);
     m.set(79, 20, .checkpoint);
@@ -143,7 +142,7 @@ fn causeway(m: *Map) void {
     m.ground(0, 16, 21);
     m.ground(22, 35, 21);
     m.ground(42, 51, 21);
-    m.ground(59, 73, 21);
+    m.ground(55, 73, 21);
     m.ground(80, 88, 21);
     m.ground(96, 111, 21);
     m.ground(119, 130, 21);
@@ -152,10 +151,10 @@ fn causeway(m: *Map) void {
     m.wisps(6, 4, 19, 2);
     m.row(12, 15, 19, .wind_right);
     m.wisps(16, 7, 16, 1);
+    m.set(23, 20, .checkpoint);
     m.set(26, 20, .walker);
     m.platform(28, 32, 17);
     m.set(30, 16, .wisp);
-    m.set(34, 20, .spike);
     m.set(36, 18, .moving_v);
     m.wisps(35, 8, 14, 1);
     m.set(45, 20, .spring);
@@ -163,6 +162,7 @@ fn causeway(m: *Map) void {
     m.wisps(45, 5, 14, 1);
     m.row(48, 51, 19, .wind_right);
     m.wisps(51, 9, 17, 1);
+    m.set(58, 20, .checkpoint);
     m.set(64, 20, .walker);
     m.set(68, 20, .spike);
     m.set(69, 20, .spike);
@@ -173,6 +173,7 @@ fn causeway(m: *Map) void {
     m.set(86, 20, .walker);
     m.row(88, 95, 18, .wind_right);
     m.wisps(88, 9, 15, 1);
+    m.set(99, 20, .checkpoint);
     m.set(101, 20, .spike);
     m.set(102, 20, .spike);
     m.set(107, 20, .floater);
@@ -180,6 +181,7 @@ fn causeway(m: *Map) void {
     m.set(108, 16, .wisp);
     m.set(112, 18, .moving_h);
     m.wisps(111, 9, 14, 1);
+    m.set(122, 20, .checkpoint);
     m.set(123, 20, .walker);
     m.set(127, 20, .spring);
     m.platform(124, 130, 16);
@@ -225,7 +227,6 @@ fn underlight(m: *Map) void {
     m.set(59, 20, .walker);
     m.platform(59, 65, 18);
     m.set(62, 17, .wisp);
-    m.set(66, 20, .spike);
     m.set(68, 18, .moving_v);
     m.wisps(67, 6, 15, 1);
     m.set(77, 20, .walker);
@@ -241,12 +242,11 @@ fn underlight(m: *Map) void {
     m.set(109, 20, .walker);
     m.platform(109, 115, 18);
     m.set(112, 17, .shard);
-    m.set(116, 20, .spike);
     m.wisps(117, 7, 15, 1);
     m.set(127, 20, .spring);
     m.platform(124, 132, 16);
     m.set(131, 20, .floater);
-    m.set(136, 20, .spike);
+    m.set(136, 20, .checkpoint);
     m.wisps(139, 7, 16, 1);
     m.set(149, 20, .walker);
     m.set(153, 20, .spike);
@@ -272,6 +272,7 @@ fn spire(m: *Map) void {
     m.set(14, 20, .spring);
     m.platform(12, 18, 16);
     m.wisps(18, 7, 14, 1);
+    m.set(25, 20, .checkpoint);
     m.set(29, 20, .walker);
     m.set(33, 20, .spike);
     m.set(34, 20, .spike);
@@ -283,10 +284,10 @@ fn spire(m: *Map) void {
     m.set(53, 20, .floater);
     m.platform(51, 58, 16);
     m.wisps(52, 6, 14, 1);
-    m.set(60, 20, .spike);
     m.set(62, 18, .moving_v);
     m.wisps(61, 8, 13, 1);
     m.set(73, 20, .walker);
+    m.set(75, 20, .checkpoint);
     m.set(77, 20, .spring);
     m.platform(74, 81, 15);
     m.set(77, 14, .shard);
@@ -301,10 +302,10 @@ fn spire(m: *Map) void {
     m.wisps(106, 8, 14, 1);
     m.set(117, 20, .checkpoint);
     m.set(121, 20, .floater);
-    m.set(125, 20, .spike);
     m.set(128, 18, .moving_v);
     m.platform(128, 134, 15);
     m.wisps(128, 7, 13, 1);
+    m.set(135, 20, .checkpoint);
     m.set(139, 20, .walker);
     m.set(143, 20, .spike);
     m.set(144, 20, .spike);

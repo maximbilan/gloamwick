@@ -8,188 +8,172 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 
 *Where the last rain learned to glow*
 
-**FINISHABLE** · completion **100.0%** (48/48) · deaths **61** · crashes **0**
+**FINISHABLE** · completion **100.0%** (48/48) · deaths **45** · crashes **0**
 
-| Bot | Finished | Rate |
-|---|---:|---:|
-| novice | 16/16 | 100.0% |
-| steady | 16/16 | 100.0% |
-| expert | 16/16 | 100.0% |
+| Bot | Finished | Rate | Deaths |
+|---|---:|---:|---:|
+| novice | 16/16 | 100.0% | 25 |
+| steady | 16/16 | 100.0% | 4 |
+| expert | 16/16 | 100.0% | 16 |
 
-Mean run: **26.07 s** · mean simulation frame: **1.565 µs** · longest run: **2876 ticks**
+Mean run: **22.62 s** · mean simulation frame: **1.564 µs** · longest run: **2610 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-      .:  % .   .  @    *  :. : .       
-      ^^  ^ ^   ^  ^    ^  ^^ ^ ^       
+       :  @ .           %  :: - .       
+       ^  ^ ^           ^  ^^ ^ ^       
 ```
 
 Most frequent death tiles (x, y / samples):
 
 - `38,19` — 16
-- `73,25` — 17
 - `28,25` — 3
-- `117,20` — 1
+- `116,18` — 3
+- `92,19` — 12
+- `93,19` — 2
 - `105,25` — 1
-- `92,19` — 11
 - `106,25` — 2
-- `125,20` — 2
 - `49,25` — 1
-- `64,19` — 1
-- `25,25` — 1
+- `116,19` — 1
+- `109,25` — 1
+- `125,19` — 1
 - `110,25` — 2
-- `93,19` — 1
-- `116,19` — 2
 
 ## II - THE COPPERWIND CAUSEWAY
 
 *Ride the machinery above a sea of cloud*
 
-**FINISHABLE** · completion **77.1%** (37/48) · deaths **405** · crashes **0**
+**FINISHABLE** · completion **100.0%** (48/48) · deaths **196** · crashes **0**
 
-| Bot | Finished | Rate |
-|---|---:|---:|
-| novice | 5/16 | 31.3% |
-| steady | 16/16 | 100.0% |
-| expert | 16/16 | 100.0% |
+| Bot | Finished | Rate | Deaths |
+|---|---:|---:|---:|
+| novice | 16/16 | 100.0% | 130 |
+| steady | 16/16 | 100.0% | 34 |
+| expert | 16/16 | 100.0% | 32 |
 
-Mean run: **60.18 s** · mean simulation frame: **1.668 µs** · longest run: **4500 ticks**
+Mean run: **31.83 s** · mean simulation frame: **1.696 µs** · longest run: **3438 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-     @  -*=   : =  .  +:=.  .   :  .    
-     ^  ^^^   ^ ^  ^  ^^^^  ^   ^  ^    
+     .   @-  -  .  .  :..   -   :. .    
+     ^   ^^  ^  ^  ^  ^^^   ^   ^^ ^    
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `40,25` — 34
-- `21,25` — 84
-- `41,25` — 32
-- `96,25` — 1
-- `94,25` — 24
-- `145,19` — 1
-- `93,25` — 7
-- `102,19` — 2
-- `134,25` — 16
-- `69,19` — 17
-- `33,20` — 18
-- `58,25` — 18
-- `39,25` — 24
-- `67,19` — 16
-- `68,19` — 7
-- `34,19` — 4
-- `61,25` — 2
-- `33,19` — 3
-- `24,25` — 4
-- `101,19` — 19
-- `95,25` — 18
-- `92,25` — 15
-- `100,19` — 16
-- `135,25` — 3
+- `40,25` — 77
+- `55,25` — 21
+- `41,25` — 25
+- `67,19` — 2
+- `92,25` — 2
+- `94,25` — 5
+- `118,25` — 3
+- `135,25` — 12
+- `116,25` — 17
+- `115,25` — 2
+- `93,25` — 9
+- `147,19` — 4
+- `24,25` — 1
+- `54,25` — 1
+- `39,25` — 2
+- `100,19` — 4
+- `134,25` — 2
+- `138,25` — 1
+- `147,20` — 2
+- `79,25` — 2
+- `95,25` — 1
+- `100,20` — 1
 
 ## III - THE UNDERLIGHT
 
 *The roots remember every fallen star*
 
-**FINISHABLE** · completion **79.2%** (38/48) · deaths **374** · crashes **0**
+**FINISHABLE** · completion **100.0%** (48/48) · deaths **162** · crashes **0**
 
-| Bot | Finished | Rate |
-|---|---:|---:|
-| novice | 6/16 | 37.5% |
-| steady | 16/16 | 100.0% |
-| expert | 16/16 | 100.0% |
+| Bot | Finished | Rate | Deaths |
+|---|---:|---:|---:|
+| novice | 16/16 | 100.0% | 77 |
+| steady | 16/16 | 100.0% | 69 |
+| expert | 16/16 | 100.0% | 16 |
 
-Mean run: **54.10 s** · mean simulation frame: **1.758 µs** · longest run: **4500 ticks**
+Mean run: **35.80 s** · mean simulation frame: **1.750 µs** · longest run: **3114 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-    +@*.    =  -.  .. ...  . :  . * -   
-    ^^^^    ^  ^^  ^^ ^^^  ^ ^  ^ ^ ^   
+    ==@     @.  :. =  -.:     .   .:*   
+    ^^^     ^^  ^^ ^  ^^^     ^   ^^^   
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `28,25` — 53
-- `52,25` — 18
-- `20,19` — 37
-- `22,19` — 53
-- `144,25` — 53
-- `51,25` — 19
-- `65,19` — 18
-- `154,19` — 16
-- `122,25` — 18
-- `21,19` — 29
-- `20,20` — 11
-- `99,20` — 1
-- `97,25` — 2
-- `96,25` — 2
-- `80,20` — 2
-- `80,19` — 3
-- `104,19` — 2
-- `145,25` — 1
-- `115,19` — 2
-- `71,25` — 2
-- `65,20` — 2
-- `104,20` — 2
+- `28,25` — 32
 - `152,19` — 5
-- `32,25` — 1
+- `153,19` — 8
+- `147,25` — 4
+- `52,25` — 15
+- `20,19` — 15
+- `22,19` — 15
+- `51,25` — 17
+- `96,25` — 11
+- `80,19` — 15
+- `104,20` — 4
+- `74,25` — 1
+- `97,25` — 2
+- `71,25` — 4
+- `154,19` — 4
+- `144,25` — 1
+- `152,20` — 3
+- `145,25` — 1
+- `75,25` — 2
+- `130,19` — 1
+- `104,19` — 1
+- `55,25` — 1
 
 ## IV - THE AURORA SPIRE
 
 *Carry the dawn beyond the weather*
 
-**FINISHABLE** · completion **77.1%** (37/48) · deaths **492** · crashes **0**
+**FINISHABLE** · completion **100.0%** (48/48) · deaths **183** · crashes **0**
 
-| Bot | Finished | Rate |
-|---|---:|---:|
-| novice | 7/16 | 43.8% |
-| steady | 14/16 | 87.5% |
-| expert | 16/16 | 100.0% |
+| Bot | Finished | Rate | Deaths |
+|---|---:|---:|---:|
+| novice | 16/16 | 100.0% | 45 |
+| steady | 16/16 | 100.0% | 42 |
+| expert | 16/16 | 100.0% | 96 |
 
-Mean run: **55.68 s** · mean simulation frame: **1.631 µs** · longest run: **4500 ticks**
+Mean run: **28.52 s** · mean simulation frame: **1.695 µs** · longest run: **3134 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-     .: .  .  --:@   #.:   .  .: : .    
-     ^^ ^  ^  ^^^^   ^^^   ^  ^^ ^ ^    
+      : .  .     .   @..   ..    . ..   
+      ^ ^  ^     ^   ^^^   ^^    ^ ^^   
 ```
 
 Most frequent death tiles (x, y / samples):
 
 - `44,25` — 14
-- `68,25` — 125
-- `59,20` — 24
-- `60,20` — 19
-- `67,25` — 17
-- `66,25` — 10
-- `59,19` — 21
-- `60,19` — 17
-- `24,25` — 18
-- `87,25` — 97
-- `93,19` — 17
-- `134,25` — 12
-- `125,19` — 17
-- `133,25` — 4
+- `93,19` — 13
+- `24,25` — 16
+- `87,25` — 104
+- `86,25` — 19
+- `90,25` — 2
 - `142,19` — 3
-- `111,25` — 1
-- `86,25` — 7
-- `89,25` — 1
-- `110,25` — 1
-- `32,20` — 3
-- `34,19` — 2
-- `32,19` — 3
-- `26,25` — 2
-- `27,25` — 1
+- `144,19` — 1
+- `112,25` — 3
+- `142,20` — 2
+- `32,20` — 2
+- `110,25` — 2
+- `69,25` — 1
+- `135,25` — 1
 
 ## Summary
 
 - Every level finishable: **yes**
-- Overall completion: **83.3%** (160/192)
+- Overall completion: **100.0%** (192/192)
 - Crash/invariant failures: **0**
-- Wall-clock suite time: **0.02 s**
+- Wall-clock suite time: **0.01 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

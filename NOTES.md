@@ -1,8 +1,8 @@
 
-## Round 2 - a better filming window and valid frames
+## Round 3 - fair runbacks, adaptive bots, 100% completion
 
-Changed `--demo` into a 20-second, four-scene showcase. The same expert bot and normal physics play five-second stretches of all four regions, ending at the Aurora Spire beacon. This exposes moving platforms, headwinds, springs, shades, checkpoints, and the goal in every filming window.
+Investigated later-level deaths with `--watch` and per-skill death counts. Removed spikes placed too close to long gaps, shortened two excessive Causeway gaps, and added checkpoints where a single mistake previously caused a long runback. Bots now reset recovery cleanly at expert level, while weaker bots retain retry exploration and briefly learn near their last death tile. A controlled test showed that resetting every bot's exploration made results worse, so that change was rejected.
 
-Read actual rendered snapshots and fixed a UTF-8 separator that had been treated as individual bytes, plus a clipped footer. Snapshot output is now valid UTF-8 and fits the 100x32 frame. Final demo score arithmetic uses widened integers. Verified clean 20-second demo exit under `timeout` and reran the scorecard: still **160/192 finishes**, zero crashes.
+Added per-skill deaths to `SCORECARD.md`. Current result: **192/192 finishes (100%)**, every skill finishes every level, zero crashes. Expert traces finish all levels in about 23-35 seconds with 1-2 deaths. Mean simulation cost remains below 2 microseconds per tick. Demo re-verified at 20 seconds.
 
-Next: lower the later-level death counts and improve weak-bot success without removing the obstacles that make the game interesting.
+Next: add more mechanical variety for human players, especially useful one-way platforms and routes that reward wall-kicks rather than merely listing them in the controls.

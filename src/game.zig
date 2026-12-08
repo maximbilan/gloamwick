@@ -507,6 +507,8 @@ pub const Bot = struct {
     best_x: i32 = 0,
     stuck: u16 = 0,
     dash_pulse: u8 = 0,
+    retry_x: i32 = 0,
+    recovering: bool = false,
 
     pub fn init(skill: Skill, seed: u32) Bot {
         return .{ .skill = skill, .rng = seed | 1 };
@@ -522,10 +524,20 @@ pub const Bot = struct {
     pub fn input(self: *Bot, state: *const State) Input {
         if (state.dead_timer != 0) {
             self.previous_jump = false;
+            self.retry_x = state.last_death_x;
+            self.recovering = true;
+            if (self.skill == .expert) {
+                self.best_x = state.checkpoint_x;
+                self.stuck = 0;
+                self.jump_frames = 0;
+                self.cached = .{};
+            }
             return .{};
         }
         const p = state.player;
-        const interval: u64 = switch (self.skill) { .novice => 9, .steady => 4, .expert => 1 };
+        if (self.recovering and p.x > self.retry_x + 3 * unit) self.recovering = false;
+        const learning = self.recovering and p.x > self.retry_x - 6 * unit;
+        const interval: u64 = if (learning) 1 else switch (self.skill) { .novice => 9, .steady => 4, .expert => 1 };
         var wants_jump = false;
         const foot_y = p.y + player_h + 20;
         const ahead = p.x + player_w / 2 + 90;
@@ -550,9 +562,9 @@ pub const Bot = struct {
 
         if (state.tick % interval == 0) {
             var jump_now = wants_jump and self.jump_frames == 0;
-            const mistake_chance: u32 = switch (self.skill) { .novice => 7, .steady => 2, .expert => 0 };
+            const mistake_chance: u32 = if (learning) 0 else switch (self.skill) { .novice => 7, .steady => 2, .expert => 0 };
             if (jump_now and mistake_chance != 0 and self.random() % 100 < mistake_chance) jump_now = false;
-            if (jump_now) self.jump_frames = switch (self.skill) { .novice => 7, .steady => 11, .expert => 13 };
+            if (jump_now) self.jump_frames = if (learning) 13 else switch (self.skill) { .novice => 7, .steady => 11, .expert => 13 };
             self.cached.right = true;
             self.cached.left = false;
             self.cached.jump = self.jump_frames != 0;
@@ -567,7 +579,7 @@ pub const Bot = struct {
                         break;
                     }
                 }
-                if (!landing or (self.skill == .expert and p.vy > 15)) self.cached.dash = true;
+                if (!landing or ((self.skill == .expert or learning) and p.vy > 15)) self.cached.dash = true;
             }
         } else {
             self.cached.jump_pressed = false;
