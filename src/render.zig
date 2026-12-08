@@ -231,6 +231,11 @@ pub const Renderer = struct {
         const bar_width = 70;
         const progress = @min(bar_width - 1, @as(usize, @intCast(@max(0, px))) * (bar_width - 1) / state.map.length);
         for (0..bar_width) |i| self.put(23 + @as(i32, @intCast(i)), 30, if (i == progress) "◆" else "─", if (i == progress) 231 else state.map.theme.far, 16);
+        for (state.shard_locations[0..state.shard_location_count]) |location| {
+            if (state.map.tiles[location.y][location.x] != .shard) continue;
+            const marker = @as(usize, location.x) * (bar_width - 1) / state.map.length;
+            if (marker != progress) self.put(23 + @as(i32, @intCast(marker)), 30, "◆", 213, 16);
+        }
         self.text(2, 31, if (demo) "Autonomous courier | deterministic 60 Hz simulation" else "Carry the last light. Every checkpoint rekindles you.", state.map.theme.accent, 16);
         self.text(80, 31, "100x32 | 256 colours", 240, 16);
     }

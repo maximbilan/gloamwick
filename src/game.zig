@@ -68,6 +68,8 @@ pub const Projectile = struct {
     life: u16 = 0,
 };
 
+pub const ShardLocation = struct { x: u16, y: u16 };
+
 pub const State = struct {
     map: levels.Map,
     level_index: usize,
@@ -82,6 +84,8 @@ pub const State = struct {
     total_wisps: u16 = 0,
     shards: u16 = 0,
     total_shards: u16 = 0,
+    shard_locations: [8]ShardLocation = std.mem.zeroes([8]ShardLocation),
+    shard_location_count: u8 = 0,
     hearts: u8 = 3,
     deaths: u16 = 0,
     dead_timer: u16 = 0,
@@ -151,7 +155,13 @@ pub const State = struct {
                         state.map.tiles[y][x] = .empty;
                     },
                     .wisp => state.total_wisps += 1,
-                    .shard => state.total_shards += 1,
+                    .shard => {
+                        state.total_shards += 1;
+                        if (state.shard_location_count < 8) {
+                            state.shard_locations[state.shard_location_count] = .{ .x = @intCast(x), .y = @intCast(y) };
+                            state.shard_location_count += 1;
+                        }
+                    },
                     .exit => state.goal_x = @as(i32, @intCast(x)) * unit,
                     else => {},
                 }
