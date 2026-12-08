@@ -8,155 +8,145 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 
 *Where the last rain learned to glow*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **515** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **75** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 90 |
-| steady | 64/64 | 100.0% | 361 |
-| expert | 64/64 | 100.0% | 64 |
+| novice | 64/64 | 100.0% | 73 |
+| steady | 64/64 | 100.0% | 2 |
+| expert | 64/64 | 100.0% | 0 |
 
-Run time: mean **30.95 s** · median **23.78 s** · p90 **46.05 s** · longest **3797 ticks**
+Run time: mean **21.40 s** · median **19.45 s** · p90 **27.98 s** · longest **3520 ticks**
 
-Mean simulation frame: **1.925 µs** · collections/run: **5.3/53 wisps**, **0.00 shards**
+Mean simulation frame: **1.989 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
 
-Full ANSI render: **368.0 µs/frame** · mean encoded frame: **11423 bytes** (120-frame sample)
+Full ANSI render: **370.4 µs/frame** · mean encoded frame: **11517 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-       .  - .       .   @  ..  .+-      
-       ^  ^ ^       ^   ^  ^^  ^^^      
+       :    .       .      @+  #*       
+       ^    ^       ^      ^^  ^^       
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `92,19` — 213
-- `125,19` — 67
-- `125,20` — 65
-- `38,19` — 64
-- `126,19` — 57
-- `94,19` — 6
-- `92,20` — 6
-- `93,19` — 4
-- `120,18` — 3
+- `120,18` — 15
+- `125,20` — 9
+- `125,19` — 6
+- `120,19` — 3
 - `107,19` — 1
 
 ## II - THE COPPERWIND CAUSEWAY
 
 *Ride the machinery above a sea of cloud*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **752** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **698** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 491 |
+| novice | 64/64 | 100.0% | 437 |
 | steady | 64/64 | 100.0% | 133 |
 | expert | 64/64 | 100.0% | 128 |
 
-Run time: mean **31.20 s** · median **25.43 s** · p90 **43.52 s** · longest **3501 ticks**
+Run time: mean **30.83 s** · median **25.43 s** · p90 **41.70 s** · longest **3924 ticks**
 
-Mean simulation frame: **2.087 µs** · collections/run: **5.9/60 wisps**, **0.04 shards**
+Mean simulation frame: **2.101 µs** · collections/run: **5.8/60 wisps**, **0.04 shards**
 
-Full ANSI render: **390.5 µs/frame** · mean encoded frame: **11898 bytes** (120-frame sample)
+Full ANSI render: **389.1 µs/frame** · mean encoded frame: **11898 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-     .   @-  :        :...  -   :. .    
-     ^   ^^  ^        ^^^^  ^   ^^ ^    
+     .   @-  :        :. .  -   :.      
+     ^   ^^  ^        ^^ ^  ^   ^^      
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `147,19` — 30
-- `100,20` — 8
-- `147,20` — 6
-- `100,19` — 3
 - `106,19` — 1
 
 ## III - THE UNDERLIGHT
 
 *The roots remember every fallen star*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **642** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **477** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 296 |
-| steady | 64/64 | 100.0% | 282 |
+| novice | 64/64 | 100.0% | 162 |
+| steady | 64/64 | 100.0% | 251 |
 | expert | 64/64 | 100.0% | 64 |
 
-Run time: mean **36.23 s** · median **39.37 s** · p90 **44.22 s** · longest **4750 ticks**
+Run time: mean **33.65 s** · median **31.22 s** · p90 **41.35 s** · longest **3046 ticks**
 
-Mean simulation frame: **2.144 µs** · collections/run: **6.4/53 wisps**, **0.34 shards**
+Mean simulation frame: **2.176 µs** · collections/run: **5.2/53 wisps**, **0.60 shards**
 
-Full ANSI render: **417.6 µs/frame** · mean encoded frame: **13068 bytes** (120-frame sample)
+Full ANSI render: **417.3 µs/frame** · mean encoded frame: **13068 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-    +=%     @.  .. *. -.:   ...    .:   
-    ^^^     ^^  ^^ ^^ ^^^   ^^^    ^^   
+      %     @.  .. .. :.      .    .... 
+      ^     ^^  ^^ ^^ ^^      ^    ^^^^ 
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `80,19` — 80
-- `20,19` — 73
-- `22,19` — 58
-- `104,20` — 17
-- `153,19` — 12
-- `104,19` — 8
-- `80,20` — 7
-- `21,19` — 6
-- `20,20` — 6
-- `152,19` — 5
+- `152,19` — 8
+- `87,19` — 5
+- `130,19` — 4
+- `152,20` — 4
+- `153,19` — 3
+- `81,19` — 1
+- `159,19` — 1
+- `163,19` — 1
+- `163,20` — 1
 
 ## IV - THE AURORA SPIRE
 
 *Carry the dawn beyond the weather*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **266** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **221** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 197 |
-| steady | 64/64 | 100.0% | 69 |
+| novice | 64/64 | 100.0% | 155 |
+| steady | 64/64 | 100.0% | 66 |
 | expert | 64/64 | 100.0% | 0 |
 
-Run time: mean **22.92 s** · median **22.57 s** · p90 **25.67 s** · longest **2583 ticks**
+Run time: mean **22.45 s** · median **22.57 s** · p90 **24.22 s** · longest **2375 ticks**
 
-Mean simulation frame: **2.145 µs** · collections/run: **4.9/58 wisps**, **0.02 shards**
+Mean simulation frame: **2.164 µs** · collections/run: **4.8/58 wisps**, **0.00 shards**
 
-Full ANSI render: **380.0 µs/frame** · mean encoded frame: **11417 bytes** (120-frame sample)
+Full ANSI render: **380.6 µs/frame** · mean encoded frame: **11417 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-      @ .  %     .   = -   .. *  . -.   
-      ^ ^  ^     ^   ^ ^   ^^ ^  ^ ^^   
+      @   .%     .   - .   .. *  . ..   
+      ^   ^^     ^   ^ ^   ^^ ^  ^ ^^   
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `120,18` — 33
-- `142,19` — 12
-- `93,19` — 9
+- `120,18` — 35
 - `120,19` — 9
-- `143,19` — 6
-- `144,19` — 6
-- `95,19` — 5
-- `142,20` — 5
-- `33,19` — 4
-- `93,20` — 4
+- `93,19` — 4
+- `142,19` — 3
+- `143,19` — 3
+- `144,19` — 2
+- `93,20` — 2
+- `120,20` — 1
+- `143,20` — 1
+- `144,20` — 1
 
 ## Summary
 
 - Every level finishable: **yes**
 - Overall completion: **100.0%** (768/768)
 - Crash/invariant failures: **0**
-- Deterministic mechanics checks: **10/10**
+- Deterministic mechanics checks: **11/11**
   - one-way drop-through: PASS
   - coyote-time jump: PASS
   - wall-kick: PASS
@@ -167,5 +157,6 @@ Most frequent death tiles (x, y / samples):
   - dash-break brittle glass: PASS
   - moving-platform carry: PASS
   - one-way upward passage: PASS
+  - spike damage and invulnerability: PASS
 - Wall-clock suite time: **0.24 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

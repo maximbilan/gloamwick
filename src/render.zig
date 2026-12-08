@@ -220,7 +220,7 @@ pub const Renderer = struct {
         if (state.level_index == 0) {
             if (px < 12) tip = "The dark is wide, little spark. Move with A/D and jump with SPACE.";
             if (px >= 12 and px < 28) tip = "Hold SPACE to rise higher. A late edge-jump still counts.";
-            if (px >= 28 and px < 50) tip = "Press X in the air to dash. Wisps restore your dash.";
+            if (px >= 28 and px < 50) tip = "Thorns cost one light. Jump them; press X in the air to dash.";
             if (px >= 50 and px < 75) tip = "Amber springs throw you high. Stomping shades restores dash too.";
             if (px >= 132 and px < 146) tip = "Bonus chimney: wall-kick upward, then dash the glass. S+SPACE drops thin floors.";
         }

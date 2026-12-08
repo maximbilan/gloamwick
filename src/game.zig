@@ -414,7 +414,11 @@ pub const State = struct {
         const feet = self.tilePixel(cx, p.y + player_h - 4);
         if (here == .wind_right or feet == .wind_right) p.vx = @min(p.vx + 3, 44);
         if (here == .wind_left or feet == .wind_left) p.vx = @max(p.vx - 3, -44);
-        if ((here == .spike or feet == .spike or here == .mist or feet == .mist) and p.invulnerable == 0) {
+        if ((here == .spike or feet == .spike) and p.invulnerable == 0) {
+            self.hurt(-p.facing);
+            return;
+        }
+        if ((here == .mist or feet == .mist) and p.invulnerable == 0) {
             self.kill();
             return;
         }
@@ -780,7 +784,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [10]MechanicResult {
+pub fn mechanicChecks() [11]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -871,6 +875,14 @@ pub fn mechanicChecks() [10]MechanicResult {
     for (0..100) |_| upward.step(.{});
     const upward_passed = passed_through and upward.player.on_ground and upward.player.y == 10 * unit - player_h;
 
+    var spike = State.init(0);
+    spike.entity_count = 0;
+    spike.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    spike.map.tiles[11][4] = .spike;
+    spike.player = .{ .x = 4 * unit + 20, .y = 11 * unit };
+    spike.step(.{});
+    const spike_passed = spike.hearts == 2 and spike.deaths == 0 and spike.player.invulnerable != 0;
+
     return .{
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
@@ -882,5 +894,6 @@ pub fn mechanicChecks() [10]MechanicResult {
         .{ .name = "dash-break brittle glass", .passed = glass_passed },
         .{ .name = "moving-platform carry", .passed = carry_passed },
         .{ .name = "one-way upward passage", .passed = upward_passed },
+        .{ .name = "spike damage and invulnerability", .passed = spike_passed },
     };
 }

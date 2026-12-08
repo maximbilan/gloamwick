@@ -1,8 +1,8 @@
 
-## Round 19 - remove the Causeway's unfair chained spike
+## Round 20 - spikes use the health system
 
-Targeted the weakest scorecard region: the Causeway had 1,079 deaths and its largest hotspot was the sentry-plus-double-spike sequence at tiles 67-69. Tested both single-spike variants; keeping the later spike broke expert gap timing and was rejected, while keeping the earlier one did not reduce deaths. The measured problem was the sentry jump landing on a redundant spike, so removed both spikes while preserving the sentry and moving-platform gap.
+The late-Causeway single-spike test merely moved its hotspot, so restored the original double spike and addressed the deeper issue: spikes bypassed the three-light health system. Spike contact now costs one light with knockback and invulnerability; mist and pits remain lethal. Updated the first-spike tutorial and added a dedicated damage/invulnerability mechanics check.
 
-Result: Causeway deaths **1,079 -> 752 (-30.3%)**, mean clear time **34.65 -> 31.20 s**, expert trace deaths **4 -> 2**. Full suite remains **768/768 finishes, 0 crashes, 10/10 mechanics checks**; demo exits cleanly at 20 seconds.
+Across 768 runs, total deaths fell **2,175 -> 1,471 (-32.4%)**. Gardens deaths fell **515 -> 75**, Underlight **642 -> 477**, Spire **266 -> 221**, and Causeway **752 -> 698**. The Gardens expert trace is now a zero-death 18.95-second clear. Completion remains **768/768**, crashes **0**, mechanics **11/11**, and the demo remains 20 seconds.
 
-Next: address the remaining late-Causeway hotspot around tiles 147-148 without disturbing the final checkpoint approach.
+Next: improve checkpoint recovery so repeated pit deaths remain the main run-time cost, not early hazard attrition.
