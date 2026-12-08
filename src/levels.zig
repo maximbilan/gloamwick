@@ -209,8 +209,6 @@ fn causeway(m: *Map) void {
     m.row(133, 134, 20, .oneway);
     m.wisps(131, 8, 16, 1);
     m.set(142, 20, .checkpoint);
-    m.set(148, 20, .spike);
-    m.set(149, 20, .spike);
     m.set(154, 20, .walker);
     m.set(160, 20, .exit);
 }

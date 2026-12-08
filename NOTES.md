@@ -1,10 +1,10 @@
 
-## Round 94 - Spire vertical-gap recovery
+## Round 95 - streamline the Causeway finale
 
-Added compact low recovery support at tiles 128–130 beneath the Aurora Spire's vertical moving platform, retaining a three-tile final jump to ground at 134 and the elevated platform route.
+Tested moving the Causeway's final double spikes one tile right, but deaths increased from 16 to 20 and shifted to tile 148. Removed the redundant final spikes instead, retaining the earlier double-spike encounter and final walker.
 
-Spire deaths dropped from **21 to 13** (−38%), fall deaths from **15 to 7**, and novice deaths from **21 to 13**. The `135,25` hotspot is eliminated, scores remain **3850 / 5900 / 5900**, and overall suite deaths dropped from **75 to 67**.
+Causeway deaths dropped from **16 to 8** (−50%), damage deaths from **9 to 1**, and novice deaths from **14 to 6**. The `147,19–20` cluster is eliminated, scores remain **5600 / 7150 / 7150**, shard collection remains **0.71/run**, and overall suite deaths dropped from **67 to 59**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Causeway's eight damage deaths at `147,19–20`, now the largest remaining localized cluster.
+Next: investigate the Drizzle Gardens' seven falls at `28,25`, tied for the largest remaining single-tile hotspot.
