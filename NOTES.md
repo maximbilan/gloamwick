@@ -1,8 +1,8 @@
 
-## Round 9 - rewards and level transitions
+## Round 10 - 768-run soak test and reproducible failures
 
-Added one-shot goal scoring: 1,000 for the beacon, 150 per remaining light, 500 for no deaths, and 1,000 for every wisp. Goal overlays now show level score and use autonomous-specific text in demo mode. Added brief level-name intro cards for human play only, leaving every demo scene fully visible.
+Expanded playtesting to **768 runs**: 192 per level and 64 per skill per level, across 64 workers. Corrected the death report to select actual top-ten frequency tiles, scaled skill denominators, and added unfinished seed/furthest-trial diagnostics. Added `--skill` and hexadecimal `--seed` to `--watch` for exact reproduction.
 
-Added a mechanics check proving goal bonuses cannot be awarded twice. Scorecard: **192/192 finishes, 0 crashes, 7/7 mechanics checks**. Demo remains a clean 20 seconds.
+The larger sample initially found one novice Underlight timeout. Detailed tracing showed it was still moving normally at tile 129 when the 75-second cap hit, not stuck. Reverted two unnecessary geometry experiments and raised only the simulation allowance to 90 seconds. Current result: **768/768 finishes, 0 crashes, 7/7 mechanics checks**, in about 0.05 seconds of wall time.
 
-Next: broaden playtesting with longer runs and seed variety, then address any rare failures the larger sample reveals.
+Next: verify optimized builds and exercise scripted keyboard input, then continue with any remaining gameplay or presentation weakness.

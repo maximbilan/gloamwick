@@ -104,16 +104,18 @@ fn trace(io: std.Io) !void {
     try writer.interface.flush();
 }
 
-fn watch(io: std.Io, level: usize) !void {
+fn watch(io: std.Io, level: usize, skill: game.Skill, seed: u32) !void {
     var state = game.State.init(level);
-    var bot = game.Bot.init(.expert, 12345 + @as(u32, @intCast(level)));
+    var bot = game.Bot.init(skill, seed);
     var buffer: [4096]u8 = undefined;
     var writer = std.Io.File.stdout().writer(io, &buffer);
     var previous_deaths: u16 = 0;
     for (0..4500) |tick| {
         state.step(bot.input(&state));
-        if (state.deaths != previous_deaths or tick % 600 == 0 or state.won) {
-            try writer.interface.print("t={d} x={d} y={d} vx={d} vy={d} deaths={d} ground={} won={}\n", .{ tick, @divTrunc(state.player.x, game.unit), @divTrunc(state.player.y, game.unit), state.player.vx, state.player.vy, state.deaths, state.player.on_ground, state.won });
+        const beyond_checkpoint = @divTrunc(state.player.x, game.unit) > 120 and tick % 60 == 0;
+        const final_sample = tick > 4380 and tick % 10 == 0;
+        if (state.deaths != previous_deaths or tick % 600 == 0 or beyond_checkpoint or final_sample or state.won) {
+            try writer.interface.print("t={d} x={d} y={d} vx={d} vy={d} hearts={d} deaths={d} ground={} won={}\n", .{ tick, @divTrunc(state.player.x, game.unit), @divTrunc(state.player.y, game.unit), state.player.vx, state.player.vy, state.hearts, state.deaths, state.player.on_ground, state.won });
             try writer.interface.flush();
             previous_deaths = state.deaths;
         }
@@ -247,6 +249,8 @@ pub fn main(init: std.process.Init) !void {
     var title_snapshot = false;
     var ending_snapshot = false;
     var level: usize = 0;
+    var watch_skill: game.Skill = .expert;
+    var watch_seed: u32 = 12345;
     var snapshot_ticks: u32 = 0;
     while (args.next()) |arg| {
         if (std.mem.eql(u8, arg, "--demo")) {
@@ -263,6 +267,13 @@ pub fn main(init: std.process.Init) !void {
             title_snapshot = true;
         } else if (std.mem.eql(u8, arg, "--ending-snapshot")) {
             ending_snapshot = true;
+        } else if (std.mem.eql(u8, arg, "--skill")) {
+            const value = args.next() orelse "expert";
+            if (std.mem.eql(u8, value, "novice")) watch_skill = .novice;
+            if (std.mem.eql(u8, value, "steady")) watch_skill = .steady;
+        } else if (std.mem.eql(u8, arg, "--seed")) {
+            const value = args.next() orelse "3039";
+            watch_seed = std.fmt.parseInt(u32, value, 16) catch 12345;
         } else if (std.mem.eql(u8, arg, "--level")) {
             const value = args.next() orelse "1";
             level = std.fmt.parseInt(usize, value, 10) catch 1;
@@ -286,7 +297,7 @@ pub fn main(init: std.process.Init) !void {
         return;
     }
     if (do_trace) return trace(init.io);
-    if (do_watch) return watch(init.io, level);
+    if (do_watch) return watch(init.io, level, watch_skill, watch_seed);
     if (snapshot) {
         var state = game.State.init(level);
         var bot = game.Bot.init(.expert, 0x715517);
