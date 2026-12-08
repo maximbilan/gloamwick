@@ -1,10 +1,10 @@
 
-## Round 74 - safe Underlight gap landing
+## Round 75 - forgiving Spire moving-platform crossing
 
-Traced the Underlight's 174 deaths at `146,20` to the final walker patrolling onto the gap landing. Players could take a side hit on the same tick they landed, with no ground reaction window, immediately before the double-spike challenge. Removed that redundant walker while retaining the spikes and both earlier walkers.
+Traced the Aurora Spire's 122 falls at `43,25` to forward dashes descending below the moving platform and crossing ground height just before the solid landing at tile 45. Added a low four-tile catch platform from tiles 41–44, preserving the initial gap and the elevated moving-platform route.
 
-Underlight deaths dropped from **252 to 56** (−78%), novice deaths from **129 to 46**, steady deaths from **123 to 10**, and damage deaths from **232 to 36**. Mean completion time improved from **21.63 s to 20.67 s**. The `146,20` hotspot is eliminated.
+Spire deaths dropped from **249 to 125** (−50%), fall deaths from **146 to 22** (−85%), and steady-bot deaths from **124 to 0**. Mean completion time improved from **21.32 s to 20.22 s**. The `43,25` hotspot is eliminated and median score increased from **4450 to 4750**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 31/31 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Aurora Spire's 122 falls at tile `43,25`, now the largest single death hotspot.
+Next: investigate the Causeway's 64 falls at tile `92,25`, now the largest single death hotspot.

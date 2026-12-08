@@ -299,6 +299,7 @@ fn spire(m: *Map) void {
     m.platform(29, 36, 18);
     m.set(32, 16, .shard);
     m.set(39, 18, .moving_h);
+    m.row(41, 44, 21, .oneway);
     m.wisps(38, 8, 16, 1);
     m.set(49, 20, .checkpoint);
     m.set(53, 20, .floater);
