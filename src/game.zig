@@ -899,6 +899,26 @@ pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) Run
     return result;
 }
 
+fn chimneyShardPassed() bool {
+    var state = State.init(0);
+    state.entity_count = 0;
+    state.player = .{ .x = 140 * unit + 20, .y = 18 * unit - player_h, .on_ground = true, .on_one_way = true };
+    var direction: i32 = -1;
+    for (0..240) |_| {
+        if (state.shards != 0) return true;
+        var input = Input{ .jump = true, .left = direction < 0, .right = direction > 0 };
+        if (state.player.on_ground or state.player.touch_wall != 0) {
+            if (state.player.touch_wall != 0) direction = -state.player.touch_wall else direction = if (state.player.x < 140 * unit) 1 else -1;
+            input.left = direction < 0;
+            input.right = direction > 0;
+            input.jump_pressed = true;
+        }
+        if (state.player.y < 12 * unit and state.player.dash_ready and state.tick % 6 == 0) input.dash = true;
+        state.step(input);
+    }
+    return state.shards != 0;
+}
+
 fn springShardPassed(level: usize, start_x: i32, move_right: bool) bool {
     var state = State.init(level);
     state.entity_count = 0;
@@ -913,7 +933,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [15]MechanicResult {
+pub fn mechanicChecks() [16]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1034,5 +1054,6 @@ pub fn mechanicChecks() [15]MechanicResult {
         .{ .name = "Underlight spring shard route", .passed = springShardPassed(2, 44, false) },
         .{ .name = "Spire high spring shard route", .passed = springShardPassed(3, 77, false) },
         .{ .name = "Spire final spring shard route", .passed = springShardPassed(3, 149, true) },
+        .{ .name = "Gardens wall-kick chimney shard", .passed = chimneyShardPassed() },
     };
 }

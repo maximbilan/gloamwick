@@ -136,8 +136,8 @@ fn garden(m: *Map) void {
     m.fill(142, 142, 11, 17, .brick);
     m.wisps(140, 1, 15, 1);
     m.wisps(140, 1, 13, 1);
-    m.set(139, 10, .cracked);
-    m.set(141, 10, .cracked);
+    m.set(139, 11, .cracked);
+    m.set(141, 11, .cracked);
     m.set(140, 10, .shard);
     m.set(126, 20, .spike);
     m.set(127, 20, .spike);

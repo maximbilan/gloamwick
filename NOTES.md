@@ -1,10 +1,8 @@
 
-## Round 47 - make spring reward routes physically reachable
+## Round 48 - validate and fix the wall-kick glass chimney
 
-Added three deterministic spring-shard route checks and discovered two real bugs: springs launched only about four tiles into rewards five to six tiles high, and jump-release clamped spring velocity on the next tick. Springs now have a stronger launch and a protected 35-tick ascent independent of jump release. Three reward platforms became one-way.
+Added a scripted chimney route using actual wall-jumps and a dash near the cap. The first trace climbed successfully but stalled below the glass; a dash pulse still could not break it because the glass sat one row above any possible horizontal contact. Moved both glass tiles from row 10 to row 11, into the wall-jump/dash contact plane.
 
-The stronger trajectory required landing adjustments: Spire banks moved from 24 to 23 and 88 to 87. These restored Spire deaths to **83**, with zero steady/expert deaths and **1.23 shards/run** instead of 0.67. Moving its floater later caused failures and was reverted. Underlight improved to **117 deaths**, Causeway is **96**, Gardens **21**. All expert traces are zero-death.
+The route now completes through wall-kicks, dash destruction, and shard collection. Full result: **768/768 finishes, 0 crashes, 16/16 mechanics checks**, including the Gardens chimney and all three spring-shard routes. Demo remains 20 seconds.
 
-Final result: **768/768 finishes, 0 crashes, 15/15 mechanics checks**, including all three real spring-shard routes. Demo remains a clean 20 seconds.
-
-Next: improve shard-route feedback and verify the chimney's wall-kick shard with a scripted movement check.
+Next: add the remaining normal-platform shard pickups to deterministic route checks for complete shard coverage.
