@@ -20,9 +20,9 @@ Causes: **17 falls** · **32 damage** · **0 mist**
 
 Run time: mean **19.08 s** · median **18.45 s** · p90 **18.95 s** · longest **2591 ticks**
 
-Mean simulation frame: **2.063 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.064 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
 
-Full ANSI render: **374.8 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
+Full ANSI render: **371.5 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -50,43 +50,43 @@ Most frequent death tiles (x, y / samples):
 
 *Ride the machinery above a sea of cloud*
 
-**FINISHABLE** · completion **100.0%** (384/384) · deaths **187** · crashes **0**
+**FINISHABLE** · completion **100.0%** (384/384) · deaths **186** · crashes **0**
 
-Causes: **175 falls** · **12 damage** · **0 mist**
+Causes: **176 falls** · **10 damage** · **0 mist**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 128/128 | 100.0% | 176 |
+| novice | 128/128 | 100.0% | 175 |
 | steady | 128/128 | 100.0% | 11 |
 | expert | 128/128 | 100.0% | 0 |
 
-Run time: mean **21.63 s** · median **20.25 s** · p90 **25.52 s** · longest **2142 ticks**
+Run time: mean **21.65 s** · median **20.25 s** · p90 **25.52 s** · longest **2142 ticks**
 
-Mean simulation frame: **2.310 µs** · collections/run: **10.5/60 wisps**, **0.03 shards**
+Mean simulation frame: **2.309 µs** · collections/run: **10.5/60 wisps**, **0.03 shards**
 
-Full ANSI render: **396.0 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
+Full ANSI render: **392.0 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-All|     .    :  ..    .. ..... @.  .. ..   
+All|     .    :  ..    .. .. .. @.  .. ..   
 F  |     ^    ^  ^^    ^^ ^^    ^^  ^^      
-D  |                        ^^^        ^^   
+D  |                         ^^  ^     ^^   
 M  |                                        
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `118,25` — 77
+- `118,25` — 76
 - `115,25` — 31
-- `116,25` — 19
+- `116,25` — 21
 - `41,25` — 10
 - `42,25` — 8
 - `24,25` — 5
 - `92,25` — 4
 - `96,25` — 4
 - `147,19` — 3
-- `106,20` — 3
+- `55,25` — 3
 
 ## III - THE UNDERLIGHT
 
@@ -104,9 +104,9 @@ Causes: **66 falls** · **151 damage** · **0 mist**
 
 Run time: mean **22.18 s** · median **21.17 s** · p90 **28.35 s** · longest **2377 ticks**
 
-Mean simulation frame: **2.322 µs** · collections/run: **2.8/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.324 µs** · collections/run: **2.8/53 wisps**, **0.00 shards**
 
-Full ANSI render: **424.1 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
+Full ANSI render: **421.2 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -146,9 +146,9 @@ Causes: **174 falls** · **125 damage** · **0 mist**
 
 Run time: mean **21.90 s** · median **22.68 s** · p90 **24.48 s** · longest **2083 ticks**
 
-Mean simulation frame: **2.253 µs** · collections/run: **8.5/58 wisps**, **0.96 shards**
+Mean simulation frame: **2.252 µs** · collections/run: **8.5/58 wisps**, **0.96 shards**
 
-Full ANSI render: **388.3 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
+Full ANSI render: **386.7 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -177,7 +177,7 @@ Most frequent death tiles (x, y / samples):
 - Every level finishable: **yes**
 - Overall completion: **100.0%** (1536/1536)
 - Crash/invariant failures: **0**
-- Deterministic mechanics checks: **20/20**
+- Deterministic mechanics checks: **21/21**
   - one-way drop-through: PASS
   - coyote-time jump: PASS
   - wall-kick: PASS
@@ -198,5 +198,6 @@ Most frequent death tiles (x, y / samples):
   - Causeway spring shard: PASS
   - Underlight thin-platform shard: PASS
   - Spire running-platform shard: PASS
+  - shard light restoration: PASS
 - Wall-clock suite time: **0.32 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

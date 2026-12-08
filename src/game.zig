@@ -553,7 +553,13 @@ pub const State = struct {
                     self.map.tiles[@intCast(ty)][@intCast(tx)] = .empty;
                     self.shards += 1;
                     self.score += 750;
-                    self.spawnPopup(x, y, "+750", 213);
+                    if (self.hearts < 3) {
+                        self.hearts += 1;
+                        self.spawnPopup(x, y, "+LIGHT", 213);
+                    } else {
+                        self.score += 250;
+                        self.spawnPopup(x, y, "+1000", 213);
+                    }
                     self.spawnParticles(x, y, 213, 16, 10);
                 },
                 .checkpoint => {
@@ -960,7 +966,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [20]MechanicResult {
+pub fn mechanicChecks() [21]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1065,6 +1071,15 @@ pub fn mechanicChecks() [20]MechanicResult {
     respawn.step(.{});
     const respawn_passed = respawn.player.invulnerable != 0 and respawn.camera_x < 10 * unit;
 
+    var heal = State.init(0);
+    heal.entity_count = 0;
+    heal.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    heal.map.tiles[10][4] = .shard;
+    heal.player = .{ .x = 4 * unit + 20, .y = 10 * unit };
+    heal.hearts = 1;
+    heal.step(.{});
+    const heal_passed = heal.hearts == 2 and heal.shards == 1;
+
     return .{
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
@@ -1086,5 +1101,6 @@ pub fn mechanicChecks() [20]MechanicResult {
         .{ .name = "Causeway spring shard", .passed = springShardPassed(1, 127, false) },
         .{ .name = "Underlight thin-platform shard", .passed = jumpShardPassed(2, 112, false) },
         .{ .name = "Spire running-platform shard", .passed = jumpShardPassed(3, 27, true) },
+        .{ .name = "shard light restoration", .passed = heal_passed },
     };
 }

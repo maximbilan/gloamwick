@@ -1,8 +1,8 @@
 
-## Round 52 - persistent personal bests and title quit fix
+## Round 53 - shards restore light
 
-Added four local score/time records saved on confirmed beacon clears and loaded only for human play. The title now shows the selected level's best score/time or an uncleared hint. Missing, placeholder, and malformed records fall back safely, and `.gloamwick-bests` is git-ignored.
+Made optional shards mechanically valuable: a shard restores one light, or grants an additional 250 points at full light (1,000 total). Popups distinguish +LIGHT from the full-light +1000 award. Added a dedicated healing-branch mechanics check.
 
-A real title test also exposed Q being cleared by the menu-to-game keyboard reset. Preserved the title quit state so Q now exits immediately. Verified a saved record appears in a real title session. Removed test data and confirmed demo and playtests create no save file. Full suite: **1536/1536 finishes, 0 crashes, 20/20 mechanics checks**. Demo remains 20 seconds.
+All **1536/1536 runs finish**, with zero crashes and **21/21 mechanics checks**. Death rates remain stable, completionist scores improve, and the demo remains 20 seconds.
 
-Next: verify normal level retries still preserve their new persistent records correctly and continue final polish.
+Next: expose the shard healing rule in the title/tutorial text and inspect the final HUD for clarity.
