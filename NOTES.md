@@ -1,8 +1,8 @@
 
-## Round 67 - visible wall contact
+## Round 68 - teach wall sliding
 
-Added a cyan glint on the contacted side of Nix while airborne against a wall. This makes wall slides and wall-kick opportunities readable without changing collision or the main sprite shape.
+Updated the chimney hint to explain holding a wall to slide and Space to kick, with dash-glass and shard-heal reminders. Added the same wall-slide rule to CLI help while retaining drop-through instructions in the controls row.
 
 Full suite remains **1536/1536 finishes, 0 crashes, 22/22 mechanics checks**. Demo remains 20 seconds.
 
-Next: add a short tutorial hint at the chimney for wall sliding and verify the final in-game instruction set.
+Next: check whether the title's mechanic summary matches the final move set and fill any omissions.

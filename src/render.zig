@@ -270,7 +270,7 @@ pub const Renderer = struct {
             if (px >= 12 and px < 28) tip = "Hold SPACE to rise higher. A late edge-jump still counts.";
             if (px >= 28 and px < 50) tip = "Thorns cost one light. Jump them; press X in the air to dash.";
             if (px >= 50 and px < 75) tip = "Amber springs throw you high. Stomping shades restores dash too.";
-            if (px >= 132 and px < 146) tip = "Wall-kick up; dash glass. Shard heals. S+SPACE drops thin floors.";
+            if (px >= 132 and px < 146) tip = "Hold a wall to slide; SPACE kicks. Dash glass; shard heals.";
         }
         if (state.deaths != 0) tip = "X = last death | magenta diamond = shard | white diamond = you";
         self.text(2, 29, tip, 249, 16);

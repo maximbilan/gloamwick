@@ -378,6 +378,7 @@ pub fn main(init: std.process.Init) !void {
                 \\  --playtest             64-worker, 1536-run scorecard suite
                 \\
                 \\Move: A/D or arrows. Jump/wall-kick: Space/W/Z. Drop: S+Space.
+                \\Wall-slide: hold into a wall.
                 \\Dash/break glass: X. Retry: R. Pause: P. Motion: M. Quit: Q.
                 \\Title: A/D chooses a level; Enter or Space begins.
                 \\
