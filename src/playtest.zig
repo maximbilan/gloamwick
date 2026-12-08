@@ -1,6 +1,7 @@
 const std = @import("std");
 const game = @import("game.zig");
 const levels = @import("levels.zig");
+const render = @import("render.zig");
 const util = @import("util.zig");
 
 pub const runs_per_level = 192;
@@ -75,6 +76,19 @@ pub fn run(io: std.Io) !void {
 
     for (0..level_count) |level| {
         const map = levels.get(level);
+        var render_state = game.State.init(level);
+        var render_bot = game.Bot.init(.expert, 0x51ed + @as(u32, @intCast(level)));
+        for (0..300) |_| render_state.step(render_bot.input(&render_state));
+        var benchmark_renderer = render.Renderer{};
+        const render_started = util.monotonicNs();
+        var rendered_bytes: usize = 0;
+        for (0..120) |_| {
+            const frame = benchmark_renderer.render(&render_state, false, false);
+            rendered_bytes +%= frame.len;
+            std.mem.doNotOptimizeAway(frame.ptr);
+        }
+        const render_frame_us = @as(f64, @floatFromInt(@max(0, util.monotonicNs() - render_started))) / 120000.0;
+        const mean_frame_bytes = rendered_bytes / 120;
         var wins: usize = 0;
         var deaths: usize = 0;
         var crashes: usize = 0;
@@ -131,6 +145,7 @@ pub fn run(io: std.Io) !void {
             avg_frame_us,
             longestRun(shared.results[level * runs_per_level ..][0..runs_per_level]),
         });
+        out.print("Full ANSI render: **{d:.1} µs/frame** · mean encoded frame: **{d} bytes** (120-frame sample)\n\n", .{ render_frame_us, mean_frame_bytes });
         out.write("Death heat (level start → exit; each column is 2.5% of level width):\n\n```text\n");
         var max_bin: u16 = 1;
         for (bins) |count| max_bin = @max(max_bin, count);

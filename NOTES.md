@@ -1,8 +1,8 @@
 
-## Round 12 - dash-breakable brittle glass
+## Round 13 - measured terminal rendering
 
-Added a new solid tile that shatters only on dash impact, with fragments, shake, and 75 points per tile. Glass guards the Gardens chimney shard and an optional Underlight wisp route, combining traversal abilities without blocking required paths. Updated the chimney hint and added a mechanics check that verifies the impacted tile is removed and scored.
+Added 120-frame ANSI render benchmarks on live states to every level's scorecard section. Debug rendering costs 0.37-0.42 ms/frame; ReleaseFast costs **32-35 µs/frame**. Mean encoded frames are 11-13 KB, and full simulation plus render benchmarks still complete in about 0.02 seconds in ReleaseFast.
 
-Current scorecard: **768/768 finishes, 0 crashes, 8/8 mechanics checks**. Expert traces complete all levels and the demo remains a clean 20 seconds.
+Current scorecard: **768/768 finishes, 0 crashes, 8/8 mechanics checks**. Release demo remains a clean 20 seconds.
 
-Next: inspect long-session stability and rendering performance, including terminal output size and frame pacing.
+Next: look for gameplay edge cases not covered by forward-running bots, especially wall-jump movement and moving-platform carry.
