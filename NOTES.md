@@ -1,10 +1,10 @@
 
-## Round 85 - streamline the Underlight finale
+## Round 86 - continuous Causeway recovery route
 
-Re-tested Underlight spike pacing after adding edge-graze tolerance. Removing the checkpoint spike and moving the final double spikes both increased total deaths, so those changes were rejected. Removed the final double spikes at tiles 153–154 instead: they followed the last gap before a checkpoint, repeated a hazard already used four times, and had no later encounter to absorb displaced deaths.
+Traced the Causeway's 10 falls at `122,25` to downstream drift after players walked off low recovery tile 114 before their next jump reaction. Added low one-way support at tiles 115–116 beneath the existing elevated landing, producing a continuous recovery route while retaining the two-tile final jump to solid ground.
 
-Underlight deaths dropped from **50 to 40** (−20%), damage deaths from **32 to 22** (−31%), novice deaths from **41 to 32**, and steady deaths from **9 to 8**. The `152,19–20` cluster is eliminated, p90 completion time improved from **22.25 s to 22.15 s**, and scores remain **3450 / 3850 / 4350**. Overall suite deaths dropped from **149 to 139**.
+Causeway deaths dropped from **39 to 29** (−26%), fall deaths from **26 to 16**, and novice deaths from **37 to 27**. The `122,25` hotspot is eliminated, p90 completion time improved from **20.48 s to 20.28 s**, and scores remain **4150 / 5450 / 5450**. Overall suite deaths dropped from **139 to 129**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Causeway's 10 falls at `122,25`, now the largest remaining fall-only hotspot.
+Next: revisit the Underlight's 13 damage deaths at `104,19–20`, now the largest remaining localized cluster.
