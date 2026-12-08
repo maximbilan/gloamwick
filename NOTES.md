@@ -1,10 +1,10 @@
 
-## Round 76 - Causeway wind-gap recovery landing
+## Round 77 - Spire spike reaction window
 
-Traced the Causeway's 64 falls at `92,25` to dashes that began below the elevated one-way landing and crossed ground height at tile 89, where no support existed before tile 93. Added a low three-tile recovery platform from tiles 89–91 while retaining the elevated wind-and-wisp route.
+Traced the Aurora Spire's 58 damage deaths at `143,20` to a short novice jump and dash landing directly beside the spike at tile 144. Moved the spike one tile right to 145, providing a recovery window while preserving the sentry, hazard, and final spring. A two-tile move also reduced deaths but disrupted the spring shard route; the one-tile adjustment retained it.
 
-Causeway deaths dropped from **192 to 83** (−57%), fall deaths from **171 to 65**, and novice deaths from **190 to 81**. Mean completion time improved from **21.23 s to 20.08 s**, and median score increased from **4150 to 4850**. The `92,25` hotspot is eliminated; the `134,25` hotspot also fell from **53 to 10**.
+Spire deaths dropped from **125 to 71** (−43%), damage deaths from **103 to 49**, and the `143,20` hotspot was eliminated. Mean completion time improved from **20.22 s to 19.95 s**. Shard collection increased slightly from **0.88 to 0.91/run**, while p90 and best scores rose from **5750 to 5900**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 31/31 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Aurora Spire's 58 damage deaths at tile `143,20`, now the largest single death hotspot.
+Next: investigate the Aurora Spire's 22 damage deaths at tile `120,19`, now the largest single death hotspot.
