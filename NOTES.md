@@ -1,8 +1,8 @@
 
-## Round 42 - per-beacon collection details
+## Round 43 - optimized verification after gameplay changes
 
-Added current and total wisp/shard counts to every level's beacon score line, preserving the best-score/time line above. Players can decide whether to continue or replay for exploration before leaving. Verified the rendered panel: `SCORE 004350 | W 16/53 | S 0/1`, with no clipping.
+Rebuilt and tested in ReleaseFast after the recent level, health, bot, popup, and histogram changes. Verified the test step, all expert traces, title/ending snapshots, and the full suite on 64 workers.
 
-Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
+ReleaseFast result: **768/768 finishes, 0 crashes, 12/12 mechanics checks**, about **0.03 seconds** total suite time. Demo exits normally at 20 seconds. Current expert traces: Gardens 0 deaths, Causeway 2, Underlight 1, Spire 0.
 
-Next: validate all four levels and every public mode in ReleaseFast again after the recent physics and reporting changes.
+Next: reduce any remaining avoidable novice deaths, then do another clean final build closer to completion.
