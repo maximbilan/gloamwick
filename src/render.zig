@@ -354,7 +354,7 @@ pub const Renderer = struct {
         if (state.won) {
             const detail = if (demo) "The spark carries on" else if (state.new_best) "NEW BEST - ENTER to continue" else "ENTER to follow the light";
             self.overlay("SKYWAY REKINDLED", detail, 230);
-            self.number(41, 15, "SCORE {d:0>6}", .{state.score}, 230, 17);
+            self.number(34, 15, "SCORE {d:0>6} | W {d}/{d} | S {d}/{d}", .{ state.score, state.wisps, state.total_wisps, state.shards, state.total_shards }, 230, 17);
             if (state.has_best) {
                 self.number(29, 12, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}", .{ state.best_score, state.best_ticks / 3600, (state.best_ticks / 60) % 60 }, 250, 17);
             } else if (!demo) {

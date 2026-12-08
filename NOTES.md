@@ -1,8 +1,8 @@
 
-## Round 41 - journey-wide collection summary
+## Round 42 - per-beacon collection details
 
-Reverted unsuccessful moving-platform-aware bot probes and additional Underlight/Spire geometry experiments; their measured results were unchanged or worse. Improved completionist feedback instead: the ending now reports exact wisps and shards gathered across all four levels, alongside score and journey time.
+Added current and total wisp/shard counts to every level's beacon score line, preserving the best-score/time line above. Players can decide whether to continue or replay for exploration before leaving. Verified the rendered panel: `SCORE 004350 | W 16/53 | S 0/1`, with no clipping.
 
-Refactored ending data into a typed stats struct and verified a 100x32 snapshot showing `WISPS 184/224 | SHARDS 5/8`. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
+Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
 
-Next: add per-beacon collection details so players can decide whether to explore before leaving a level.
+Next: validate all four levels and every public mode in ReleaseFast again after the recent physics and reporting changes.
