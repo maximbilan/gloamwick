@@ -998,7 +998,27 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [22]MechanicResult {
+fn levelDataPassed() bool {
+    for (0..4) |level| {
+        const state = State.init(level);
+        if (state.map.length < 100 or state.map.length > levels.width) return false;
+        if (state.goal_x < 0 or state.entity_count > max_entities) return false;
+        if (state.total_wisps == 0 or state.total_shards != state.shard_location_count) return false;
+        var exits: usize = 0;
+        var checkpoints: usize = 0;
+        for (0..state.map.length) |x| for (0..levels.height) |y| {
+            switch (state.map.tiles[y][x]) {
+                .exit => exits += 1,
+                .checkpoint => checkpoints += 1,
+                else => {},
+            }
+        };
+        if (exits != 1 or checkpoints == 0) return false;
+    }
+    return true;
+}
+
+pub fn mechanicChecks() [23]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1143,5 +1163,6 @@ pub fn mechanicChecks() [22]MechanicResult {
         .{ .name = "Underlight thin-platform shard", .passed = jumpShardPassed(2, 112, false) },
         .{ .name = "Spire running-platform shard", .passed = jumpShardPassed(3, 27, true) },
         .{ .name = "shard light restoration", .passed = heal_passed },
+        .{ .name = "all level data integrity", .passed = levelDataPassed() },
     };
 }

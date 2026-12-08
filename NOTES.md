@@ -1,8 +1,8 @@
 
-## Round 69 - complete title move-set summary
+## Round 70 - level-data integrity checks
 
-Updated the title controls to include wall slides alongside movement, jumping/kicking, and dash. The title now agrees with the chimney tutorial and CLI help. Verified a valid snapshot and the full suite.
+Added structural validation for every region: exactly one exit, at least one checkpoint, bounded level length, entity capacity, nonempty wisp data, and shard totals matching their route-marker metadata. This protects future level edits from silent structural regressions.
 
-Current verification: **1536/1536 finishes, 0 crashes, 22/22 mechanics checks**, clean 20-second demo.
+Full suite: **1536/1536 finishes, 0 crashes, 23/23 mechanics checks**. Demo remains 20 seconds.
 
-Next: continue tuning only where there is a clear player-facing benefit, and keep the final build green.
+Next: add deterministic verification that reduced motion leaves simulation results byte-for-byte unchanged.
