@@ -1,8 +1,8 @@
 
-## Round 39 - rescue the Spire's first gap
+## Round 40 - recovery space before the final Spire thorn
 
-Removed the Underlight fallback after both heights left results unchanged or worse; it was outside every actual trajectory. Used the complete Spire histogram instead: 64 novice falls at tile 24. Added a low one-way landing at tiles 21-22 while preserving the spring route.
+Removed the first of two spikes immediately after the final Spire sentry. This leaves a sentry, one clearly readable thorn, and the final spring, but gives players recovery space between the sentry jump and the remaining hazard.
 
-Spire deaths **221 -> 143 (-35.3%)**, falls **160 -> 64**, novice deaths **155 -> 80**, mean clear **22.45 -> 20.57 s**. Average shards rose **0.00 -> 0.67** and the expert remains zero-death while gathering more wisps. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
+Spire deaths **143 -> 83 (-42.0%)**, damage deaths **79 -> 19**, steady deaths **63 -> 3**. Mean clear improved to **20.02 s**, with zero expert deaths. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains a clean 20 seconds.
 
-Next: address the newly dominant late-Spire damage cluster around tile 142.
+Next: inspect the remaining Spire fall at tile 87 and the Underlight's tile-51 pit with accurate data.

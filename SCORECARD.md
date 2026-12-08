@@ -20,9 +20,9 @@ Causes: **7 falls** · **14 damage** · **0 mist**
 
 Run time: mean **18.95 s** · median **18.47 s** · p90 **18.95 s** · longest **1836 ticks**
 
-Mean simulation frame: **2.067 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.069 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
 
-Full ANSI render: **374.2 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
+Full ANSI render: **373.6 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -60,9 +60,9 @@ Causes: **352 falls** · **6 damage** · **0 mist**
 
 Run time: mean **25.27 s** · median **24.95 s** · p90 **28.58 s** · longest **2361 ticks**
 
-Mean simulation frame: **2.237 µs** · collections/run: **9.7/60 wisps**, **0.73 shards**
+Mean simulation frame: **2.241 µs** · collections/run: **9.7/60 wisps**, **0.73 shards**
 
-Full ANSI render: **393.9 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
+Full ANSI render: **393.4 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -102,9 +102,9 @@ Causes: **338 falls** · **24 damage** · **0 mist**
 
 Run time: mean **30.88 s** · median **31.22 s** · p90 **34.32 s** · longest **2511 ticks**
 
-Mean simulation frame: **2.261 µs** · collections/run: **5.4/53 wisps**, **0.33 shards**
+Mean simulation frame: **2.264 µs** · collections/run: **5.4/53 wisps**, **0.33 shards**
 
-Full ANSI render: **423.7 µs/frame** · mean encoded frame: **13229 bytes** (120-frame sample)
+Full ANSI render: **424.2 µs/frame** · mean encoded frame: **13229 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -132,26 +132,26 @@ Most frequent death tiles (x, y / samples):
 
 *Carry the dawn beyond the weather*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **143** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **83** · crashes **0**
 
-Causes: **64 falls** · **79 damage** · **0 mist**
+Causes: **64 falls** · **19 damage** · **0 mist**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
 | novice | 64/64 | 100.0% | 80 |
-| steady | 64/64 | 100.0% | 63 |
+| steady | 64/64 | 100.0% | 3 |
 | expert | 64/64 | 100.0% | 0 |
 
-Run time: mean **20.57 s** · median **20.32 s** · p90 **21.90 s** · longest **1918 ticks**
+Run time: mean **20.02 s** · median **19.38 s** · p90 **21.83 s** · longest **1914 ticks**
 
-Mean simulation frame: **2.291 µs** · collections/run: **5.1/58 wisps**, **0.67 shards**
+Mean simulation frame: **2.313 µs** · collections/run: **5.1/58 wisps**, **0.67 shards**
 
-Full ANSI render: **389.6 µs/frame** · mean encoded frame: **11648 bytes** (120-frame sample)
+Full ANSI render: **389.0 µs/frame** · mean encoded frame: **11648 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-All|      .    .     .   *  .   . .  . @.   
+All|      .    :     .   @  .   . .  : :.   
 F  |      ^    ^     ^   ^      ^    ^      
 D  |                 ^      ^     ^  ^ ^^   
 M  |                                        
@@ -159,16 +159,16 @@ M  |
 
 Most frequent death tiles (x, y / samples):
 
-- `142,19` — 60
 - `87,25` — 43
+- `143,20` — 6
 - `135,25` — 6
-- `142,20` — 5
 - `46,25` — 4
 - `86,25` — 4
-- `143,19` — 3
 - `120,18` — 2
 - `69,19` — 2
 - `98,19` — 2
+- `143,19` — 2
+- `144,20` — 2
 
 ## Summary
 
