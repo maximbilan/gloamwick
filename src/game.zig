@@ -794,7 +794,11 @@ pub const Bot = struct {
             var jump_now = wants_jump and self.jump_frames == 0;
             const mistake_chance: u32 = if (learning) 0 else switch (self.skill) { .novice => 7, .steady => 2, .expert => 0 };
             if (jump_now and mistake_chance != 0 and self.random() % 100 < mistake_chance) jump_now = false;
-            if (jump_now) self.jump_frames = if (learning) 13 else switch (self.skill) { .novice => 7, .steady => 11, .expert => 13 };
+            if (jump_now) self.jump_frames = if (learning) 13 else switch (self.skill) {
+                .novice => 7,
+                .steady => if (state.solidPixel(p.x + player_w / 2, unit / 2)) 9 else 11,
+                .expert => 13,
+            };
             self.cached.right = true;
             self.cached.left = false;
             self.cached.jump = self.jump_frames != 0;

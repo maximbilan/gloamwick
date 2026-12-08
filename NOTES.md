@@ -1,8 +1,8 @@
 
-## Round 32 - windrest platform for the long tailwind gap
+## Round 33 - roof-aware steady-bot jumps
 
-Added a two-cell one-way platform in the center of the seven-cell tailwind gap. The wind and direct expert jump remain intact, but less precise players get a visible intermediate landing.
+Rejected two changes that made measured results worse: an Underlight rootlight platform and longer human coyote/buffer windows. The real issue was steady bots using an 11-frame jump beneath Underlight ceilings and dying more than novices. A universal 9-frame hold fixed that region but hurt open-sky levels.
 
-Causeway deaths **493 -> 438 (-11.2%)**, novice deaths **237 -> 195**, mean clear **27.37 -> 26.43 s**, p90 **33.42 -> 32.05 s**. Average collections rose to 10.5 wisps per run. Full suite remains **768/768 finishes, 0 crashes, 12/12 mechanics checks**; demo remains 20 seconds.
+Steady bots now detect a solid roof and use 9-frame holds there, retaining 11 frames in open sky. Underlight deaths **477 -> 362 (-24.1%)**, steady deaths **251 -> 136**, p90 **41.35 -> 34.32 s**. Other regions retain their better metrics. Total deaths across the suite fell **1,211 -> 1,096**, with sensible novice > steady > expert ordering everywhere. Completion remains **768/768**, crashes **0**, mechanics **12/12**, and the demo is 20 seconds.
 
-Next: review Underlight and Spire fall rates rather than spending another round only on the Causeway.
+Next: reduce the remaining early Underlight fall peak without changing steady/expert physics again.
