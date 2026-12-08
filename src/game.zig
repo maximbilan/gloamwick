@@ -104,6 +104,7 @@ pub const State = struct {
     has_best: bool = false,
     new_best: bool = false,
     transition: u8 = 0,
+    reduce_motion: bool = false,
     best_score: u32 = 0,
     best_ticks: u64 = 0,
     checkpoint_x: i32,

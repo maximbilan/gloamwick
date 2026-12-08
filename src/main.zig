@@ -16,6 +16,7 @@ const Keyboard = struct {
     quit: bool = false,
     restart: bool = false,
     pause: bool = false,
+    motion: bool = false,
     enter: bool = false,
     any_key: bool = false,
 
@@ -41,6 +42,7 @@ const Keyboard = struct {
             'q', 'Q' => self.quit = true,
             'r', 'R' => self.restart = true,
             'p', 'P' => self.pause = true,
+            'm', 'M' => self.motion = true,
             '\r', '\n' => self.enter = true,
             3, 27 => self.quit = true,
             else => {},
@@ -54,6 +56,7 @@ const Keyboard = struct {
         self.dash = false;
         self.restart = false;
         self.pause = false;
+        self.motion = false;
         self.enter = false;
         self.any_key = false;
         while (true) {
@@ -185,6 +188,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var keyboard = Keyboard{};
     var renderer = render.Renderer{};
     var paused = false;
+    var reduced_motion = false;
     var completed = false;
     var total_score: u32 = 0;
     var banked_ticks: u64 = 0;
@@ -222,6 +226,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
             input = bot.input(&state);
         } else {
             keyboard.poll();
+            if (keyboard.motion) reduced_motion = !reduced_motion;
             if (keyboard.pause) paused = !paused;
             if (keyboard.restart) {
                 state = game.State.init(level_index);
@@ -245,6 +250,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
         if (!paused) state.step(input);
         if (!demo) updateBestView(&state, bests[level_index]);
         state.transition = 0;
+        state.reduce_motion = reduced_motion;
         if (demo) {
             const scene_tick = frame % 300;
             if (frame > 0 and scene_tick < 15) {
@@ -335,7 +341,7 @@ pub fn main(init: std.process.Init) !void {
                 \\  --playtest             64-worker, 768-run scorecard suite
                 \\
                 \\Move: A/D or arrows. Jump/wall-kick: Space/W/Z. Drop: S+Space.
-                \\Dash/break glass: X. Retry: R. Pause: P. Quit: Q.
+                \\Dash/break glass: X. Retry: R. Pause: P. Motion: M. Quit: Q.
                 \\Title: A/D chooses a level; Enter or Space begins.
                 \\
             );

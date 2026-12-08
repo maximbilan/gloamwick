@@ -239,7 +239,7 @@ pub const Renderer = struct {
             self.put(@intCast(x), 2, "─", state.map.theme.far, 16);
             self.put(@intCast(x), 27, "─", state.map.theme.far, 16);
         }
-        self.text(2, 28, "A/D move  SPACE jump/wall-kick  S+SPACE drop  X dash  R retry  P pause  Q quit", 246, 16);
+        self.text(2, 28, "A/D move  SPACE jump/wall-kick  S+SPACE drop  X dash  R retry  P pause  Q quit  M motion", 246, 16);
         const px = @divTrunc(state.player.x, game.unit);
         var tip: []const u8 = state.map.subtitle;
         if (state.level_index == 0) {
@@ -261,7 +261,7 @@ pub const Renderer = struct {
             const marker = @as(usize, location.x) * (bar_width - 1) / state.map.length;
             if (marker != progress) self.put(23 + @as(i32, @intCast(marker)), 30, "◆", 213, 16);
         }
-        self.text(2, 31, if (demo) "Autonomous courier | deterministic 60 Hz simulation" else "Carry the last light. Every checkpoint rekindles you.", state.map.theme.accent, 16);
+        self.text(2, 31, if (demo) "Autonomous courier | deterministic 60 Hz simulation" else if (state.reduce_motion) "Reduced motion | M restores screen shake" else "Carry the last light. Every checkpoint rekindles you.", state.map.theme.accent, 16);
         self.text(80, 31, "100x32 | 256 colours", 240, 16);
     }
 
@@ -329,7 +329,7 @@ pub const Renderer = struct {
 
     pub fn render(self: *Renderer, state: *const game.State, demo: bool, paused: bool) []const u8 {
         self.clear(state);
-        const shake: i32 = if (state.shake != 0) @as(i32, @intCast(state.tick % 3)) - 1 else 0;
+        const shake: i32 = if (state.shake != 0 and !state.reduce_motion) @as(i32, @intCast(state.tick % 3)) - 1 else 0;
         const camera = @divTrunc(state.camera_x + shake * 64, 1);
         self.background(state, camera);
         self.world(state, camera);

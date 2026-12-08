@@ -1,8 +1,8 @@
 
-## Round 27 - moving-platform travel guides
+## Round 28 - reduced-motion accessibility toggle
 
-Added faint dotted guides for moving-platform travel ranges. Vertical platforms show their ascent column; horizontal platforms show a six-cell dotted route below their path. Guides draw only through empty tiles, never over terrain, hazards, or pickups. Verified both guide types in a rendered Causeway frame.
+Added M to toggle screen-shake preference during play. Reduced motion suppresses only the renderer's camera offset; physics, particles, bot input, scoring, and simulation timing are unchanged. Added the key to title/gameplay help and a persistent HUD status when enabled.
 
-Full suite remains **768/768 finishes, 0 crashes, 11/11 mechanics checks**; demo remains 20 seconds.
+Verified through a pseudo-terminal that M produces the reduced-motion status and Q exits cleanly. Full suite remains **768/768 finishes, 0 crashes, 11/11 mechanics checks**; demo remains 20 seconds.
 
-Next: add a small accessibility toggle for screen shake and verify that it affects feedback only, not physics.
+Next: improve checkpoint feedback by briefly marking the respawn position and its invulnerability window.
