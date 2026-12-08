@@ -1,8 +1,8 @@
 
-## Round 18 - title-screen level select
+## Round 19 - remove the Causeway's unfair chained spike
 
-Reworked the title into a functional four-level menu. A/D or arrows wrap between regions, the selected skyway name is displayed, and Enter or Space starts it. Held inputs reset when gameplay begins, and direct `--level` starts still bypass the title.
+Targeted the weakest scorecard region: the Causeway had 1,079 deaths and its largest hotspot was the sentry-plus-double-spike sequence at tiles 67-69. Tested both single-spike variants; keeping the later spike broke expert gap timing and was rejected, while keeping the earlier one did not reduce deaths. The measured problem was the sentry jump landing on a redundant spike, so removed both spikes while preserving the sentry and moving-platform gap.
 
-Verified with a pseudo-terminal: D, Space, Q produced actual Copperwind gameplay frames and exit code 0. Scorecard remains **768/768 finishes, 0 crashes, 10/10 mechanics checks**; demo remains 20 seconds.
+Result: Causeway deaths **1,079 -> 752 (-30.3%)**, mean clear time **34.65 -> 31.20 s**, expert trace deaths **4 -> 2**. Full suite remains **768/768 finishes, 0 crashes, 10/10 mechanics checks**; demo exits cleanly at 20 seconds.
 
-Next: clean up command-line help and perform a clean rebuild of every public mode.
+Next: address the remaining late-Causeway hotspot around tiles 147-148 without disturbing the final checkpoint approach.
