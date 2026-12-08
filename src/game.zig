@@ -706,6 +706,7 @@ pub const State = struct {
             p.vy = @min(p.vy + gravity, 55);
             if (p.jump_hold != 0) p.jump_hold -= 1;
             if (!input.jump and p.spring_time == 0 and p.vy < -20) p.vy = -20;
+            if (!p.on_ground and p.touch_wall != 0 and p.vy > 10) p.vy = 10;
         }
         const old_bottom = p.y + player_h;
         const was_on_ground = p.on_ground;
@@ -997,7 +998,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [21]MechanicResult {
+pub fn mechanicChecks() [22]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1023,6 +1024,12 @@ pub fn mechanicChecks() [21]MechanicResult {
     wall.step(.{ .right = true });
     wall.step(.{ .left = true, .jump = true, .jump_pressed = true });
     const wall_passed = wall.player.vx < 0 and wall.player.vy < 0;
+
+    var slide = State.init(0);
+    slide.entity_count = 0;
+    slide.player = .{ .x = 4 * unit, .y = 10 * unit, .vy = 30, .touch_wall = 1 };
+    slide.step(.{});
+    const slide_passed = !slide.player.on_ground and slide.player.vy <= 10;
 
     var dash = State.init(0);
     dash.entity_count = 0;
@@ -1117,6 +1124,7 @@ pub fn mechanicChecks() [21]MechanicResult {
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
         .{ .name = "wall-kick", .passed = wall_passed },
+        .{ .name = "wall-slide fall cap", .passed = slide_passed },
         .{ .name = "air-dash state", .passed = dash_passed },
         .{ .name = "checkpoint column crossing", .passed = checkpoint_passed },
         .{ .name = "sentry projectile cycle", .passed = shot_spawned },

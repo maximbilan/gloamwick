@@ -1,8 +1,8 @@
 
-## Round 65 - distinct dash silhouette
+## Round 66 - wall-slide control
 
-Changed the dash sprite from a star shared with wisps to a ringed `◉`. The player retains its white palette, directional trail, landing pose, and invulnerability shield, while wisps keep their yellow star shapes. This removes a small but real readability ambiguity during fast movement.
+Added capped wall descent while airborne wall contact is active, giving players time to react and kick instead of falling at full gravity. Added a dedicated wall-slide mechanics check; the existing chimney wall-kick/dash route still passes.
 
-Full suite remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains 20 seconds.
+Full suite: **1536/1536 finishes, 0 crashes, 22/22 mechanics checks**. Expert traces are unchanged and the demo remains 20 seconds.
 
-Next: inspect all interactive screens once more for text alignment after the latest HUD and timer changes.
+Next: make wall contact visible in the player sprite so the new slide is readable.
