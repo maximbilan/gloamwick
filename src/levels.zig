@@ -193,6 +193,7 @@ fn causeway(m: *Map) void {
     m.platform(105, 111, 17);
     m.set(108, 16, .wisp);
     m.set(112, 18, .moving_h);
+    m.row(115, 116, 20, .oneway);
     m.wisps(111, 9, 14, 1);
     m.set(122, 20, .checkpoint);
     m.set(123, 20, .walker);

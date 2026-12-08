@@ -1,8 +1,8 @@
 
-## Round 37 - tune the headwind rescue height
+## Round 38 - fallback under the horizontal-platform gap
 
-Targeted the complete histogram's largest Causeway pit: 125 deaths at tile 134. Tested one-way landings at heights 18, 19, and 20. Height 18 merely shifted deaths to tile 135; height 19 was also weak. Height 20 gave the best result and was retained.
+Added a low two-cell one-way fallback at tiles 115-116, directly under the next-largest Causeway pit. The horizontal moving platform and faster route remain available.
 
-Causeway deaths **438 -> 424**, novice deaths **195 -> 181**, p90 **32.05 -> 30.95 s**, longest run **2,674 -> 2,538 ticks**. Expert still has two deaths and all runs finish. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
+Causeway deaths **424 -> 358 (-15.6%)**, novice deaths **181 -> 115**, mean clear **26.27 -> 25.27 s**, p90 **30.95 -> 28.58 s**. Tile 116's 72 recorded falls are largely eliminated. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**; demo remains 20 seconds.
 
-Next: inspect the next-largest pit at tiles 115-116 and decide whether it needs geometry or a better bot approach.
+Next: review Underlight's now-dominant fall tiles with the complete histogram.
