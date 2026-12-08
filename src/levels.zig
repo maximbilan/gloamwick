@@ -200,6 +200,7 @@ fn causeway(m: *Map) void {
     m.row(124, 130, 16, .oneway);
     m.set(127, 15, .shard);
     m.row(131, 135, 18, .wind_left);
+    m.row(133, 134, 20, .oneway);
     m.wisps(131, 8, 16, 1);
     m.set(142, 20, .checkpoint);
     m.set(148, 20, .spike);
