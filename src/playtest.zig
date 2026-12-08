@@ -89,6 +89,9 @@ pub fn run(io: std.Io) !void {
         }
         const render_frame_us = @as(f64, @floatFromInt(@max(0, util.monotonicNs() - render_started))) / 120000.0;
         const mean_frame_bytes = rendered_bytes / 120;
+        var run_ticks: [runs_per_level]u32 = undefined;
+        var wisp_sum: u64 = 0;
+        var shard_sum: u64 = 0;
         var wins: usize = 0;
         var deaths: usize = 0;
         var crashes: usize = 0;
@@ -101,6 +104,9 @@ pub fn run(io: std.Io) !void {
         for (0..runs_per_level) |run_index| {
             const timed = shared.results[level * runs_per_level + run_index];
             const result = timed.run;
+            run_ticks[run_index] = result.ticks;
+            wisp_sum += result.wisps;
+            shard_sum += result.shards;
             if (result.finished) {
                 wins += 1;
                 skill_wins[run_index % 3] += 1;
@@ -125,6 +131,9 @@ pub fn run(io: std.Io) !void {
         if (wins == 0) all_finished = false;
         const rate = @as(f64, @floatFromInt(wins)) * 100.0 / runs_per_level;
         const avg_ticks = ticks_sum / runs_per_level;
+        std.mem.sort(u32, &run_ticks, {}, std.sort.asc(u32));
+        const median_ticks = run_ticks[runs_per_level / 2];
+        const p90_ticks = run_ticks[runs_per_level * 9 / 10];
         const avg_frame_us = @as(f64, @floatFromInt(elapsed_sum)) / @as(f64, @floatFromInt(@max(1, ticks_sum))) / 1000.0;
         out.print("## {s}\n\n", .{map.name});
         out.print("*{s}*\n\n", .{map.subtitle});
@@ -140,10 +149,17 @@ pub fn run(io: std.Io) !void {
         for ([3]game.Skill{ .novice, .steady, .expert }, 0..) |skill, i| {
             out.print("| {s} | {d}/{d} | {d:.1}% | {d} |\n", .{ skillName(skill), skill_wins[i], runs_per_skill, @as(f64, @floatFromInt(skill_wins[i])) * 100.0 / runs_per_skill, skill_deaths[i] });
         }
-        out.print("\nMean run: **{d:.2} s** · mean simulation frame: **{d:.3} µs** · longest run: **{d} ticks**\n\n", .{
+        out.print("\nRun time: mean **{d:.2} s** · median **{d:.2} s** · p90 **{d:.2} s** · longest **{d} ticks**\n\n", .{
             @as(f64, @floatFromInt(avg_ticks)) / 60.0,
-            avg_frame_us,
+            @as(f64, @floatFromInt(median_ticks)) / 60.0,
+            @as(f64, @floatFromInt(p90_ticks)) / 60.0,
             longestRun(shared.results[level * runs_per_level ..][0..runs_per_level]),
+        });
+        out.print("Mean simulation frame: **{d:.3} µs** · collections/run: **{d:.1}/{d} wisps**, **{d:.2} shards**\n\n", .{
+            avg_frame_us,
+            @as(f64, @floatFromInt(wisp_sum)) / runs_per_level,
+            render_state.total_wisps,
+            @as(f64, @floatFromInt(shard_sum)) / runs_per_level,
         });
         out.print("Full ANSI render: **{d:.1} µs/frame** · mean encoded frame: **{d} bytes** (120-frame sample)\n\n", .{ render_frame_us, mean_frame_bytes });
         out.write("Death heat (level start → exit; each column is 2.5% of level width):\n\n```text\n");

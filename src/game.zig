@@ -81,6 +81,7 @@ pub const State = struct {
     wisps: u16 = 0,
     total_wisps: u16 = 0,
     shards: u16 = 0,
+    total_shards: u16 = 0,
     hearts: u8 = 3,
     deaths: u16 = 0,
     dead_timer: u16 = 0,
@@ -146,6 +147,7 @@ pub const State = struct {
                         state.map.tiles[y][x] = .empty;
                     },
                     .wisp => state.total_wisps += 1,
+                    .shard => state.total_shards += 1,
                     .exit => state.goal_x = @as(i32, @intCast(x)) * unit,
                     else => {},
                 }

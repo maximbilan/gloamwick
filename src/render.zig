@@ -207,7 +207,7 @@ pub const Renderer = struct {
         self.text(7, 1, "light", 244, 16);
         for (0..3) |i| self.text(14 + @as(i32, @intCast(i)) * 2, 1, if (i < state.hearts) "<3" else "--", if (i < state.hearts) 203 else 238, 16);
         self.number(23, 1, "wisps {d:0>2}/{d:0>2}", .{ state.wisps, state.total_wisps }, 230, 16);
-        self.number(40, 1, "shards {d}", .{state.shards}, 213, 16);
+        self.number(40, 1, "shards {d}/{d}", .{ state.shards, state.total_shards }, 213, 16);
         self.number(53, 1, "score {d:0>6}", .{state.score}, 250, 16);
         self.number(72, 1, "time {d:0>2}.{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60 }, 250, 16);
         for (2..98) |x| {

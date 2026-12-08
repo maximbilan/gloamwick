@@ -1,8 +1,8 @@
 
-## Round 14 - movement edge-case coverage
+## Round 15 - richer run-quality metrics
 
-Added exact horizontal moving-platform carry and one-way upward-passage checks. The latter verifies both passing from below and subsequently landing from above; its initial test trajectory was too short, which was corrected before judging the physics. Platform carry passed immediately.
+Added median and p90 run time alongside mean and longest run, plus average wisp and shard collection per level. Added shard totals to the in-game HUD. Current medians are about 23-30 seconds, while p90 captures retry-heavy runs around 46-48 seconds.
 
-Current scorecard: **768/768 finishes, 0 crashes, 10/10 mechanics checks**. Demo remains a clean 20 seconds.
+Scorecard remains **768/768 finishes, 0 crashes, 10/10 mechanics checks**, with 32-35 µs ReleaseFast render frames. The new collection metric shows bots gather only about 5 wisps per level and almost no shards, so optional-route feedback is the next target.
 
-Next: improve scorecard run-quality metrics with completion-time percentiles and collectible statistics, not just pass/fail.
+Next: make the expert demo bot collect safe nearby wisps without compromising the full completion suite.
