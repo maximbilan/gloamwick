@@ -164,7 +164,25 @@ pub const Renderer = struct {
                     self.putBold(ex, ey, "Ψ", if (charging) 226 else 177, skyColor(state.map.theme, @intCast(@max(0, ey - world_top))));
                     if (charging) self.put(ex + e.direction, ey - 1, "•", 213, skyColor(state.map.theme, @intCast(@max(0, ey - world_top - 1))));
                 },
-                .moving_h, .moving_v => {
+                .moving_h => {
+                    const track_y = world_top + @divTrunc(e.oy, game.unit) + 1;
+                    for (0..6) |i| {
+                        const wx = @divTrunc(e.ox, game.unit) + @as(i32, @intCast(i));
+                        if (wx >= 0 and wx < @as(i32, @intCast(state.map.length)) and track_y - world_top >= 0 and track_y - world_top < levels.height and state.map.tiles[@intCast(track_y - world_top)][@intCast(wx)] == .empty) {
+                            self.put(wx - @divTrunc(camera, game.unit), track_y, "┄", state.map.theme.far, skyColor(state.map.theme, @intCast(track_y - world_top)));
+                        }
+                    }
+                    for (0..3) |i| self.put(ex + @as(i32, @intCast(i)), ey, "▄", 222, 238);
+                },
+                .moving_v => {
+                    const track_x = @divTrunc(e.ox, game.unit) + 1 - @divTrunc(camera, game.unit);
+                    for (0..4) |i| {
+                        const wy = @divTrunc(e.oy, game.unit) - @as(i32, @intCast(i));
+                        if (wy >= 0 and wy < levels.height) {
+                            const wx = @divTrunc(e.ox, game.unit) + 1;
+                            if (state.map.tiles[@intCast(wy)][@intCast(wx)] == .empty) self.put(track_x, world_top + wy, "┊", state.map.theme.far, skyColor(state.map.theme, @intCast(wy)));
+                        }
+                    }
                     for (0..3) |i| self.put(ex + @as(i32, @intCast(i)), ey, "▄", 222, 238);
                 },
             }

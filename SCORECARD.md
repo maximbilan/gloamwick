@@ -18,9 +18,9 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 
 Run time: mean **21.40 s** · median **19.45 s** · p90 **27.98 s** · longest **3520 ticks**
 
-Mean simulation frame: **2.041 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.039 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
 
-Full ANSI render: **369.0 µs/frame** · mean encoded frame: **11490 bytes** (120-frame sample)
+Full ANSI render: **369.0 µs/frame** · mean encoded frame: **11502 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -51,9 +51,9 @@ Most frequent death tiles (x, y / samples):
 
 Run time: mean **29.40 s** · median **25.43 s** · p90 **40.97 s** · longest **3348 ticks**
 
-Mean simulation frame: **2.135 µs** · collections/run: **3.4/60 wisps**, **0.02 shards**
+Mean simulation frame: **2.134 µs** · collections/run: **3.4/60 wisps**, **0.02 shards**
 
-Full ANSI render: **390.8 µs/frame** · mean encoded frame: **12005 bytes** (120-frame sample)
+Full ANSI render: **392.3 µs/frame** · mean encoded frame: **12064 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -80,9 +80,9 @@ Most frequent death tiles (x, y / samples):
 
 Run time: mean **33.65 s** · median **31.22 s** · p90 **41.35 s** · longest **3046 ticks**
 
-Mean simulation frame: **2.225 µs** · collections/run: **5.2/53 wisps**, **0.60 shards**
+Mean simulation frame: **2.223 µs** · collections/run: **5.2/53 wisps**, **0.60 shards**
 
-Full ANSI render: **418.9 µs/frame** · mean encoded frame: **13172 bytes** (120-frame sample)
+Full ANSI render: **420.6 µs/frame** · mean encoded frame: **13229 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -117,9 +117,9 @@ Most frequent death tiles (x, y / samples):
 
 Run time: mean **22.45 s** · median **22.57 s** · p90 **24.22 s** · longest **2375 ticks**
 
-Mean simulation frame: **2.219 µs** · collections/run: **4.8/58 wisps**, **0.00 shards**
+Mean simulation frame: **2.218 µs** · collections/run: **4.8/58 wisps**, **0.00 shards**
 
-Full ANSI render: **383.3 µs/frame** · mean encoded frame: **11540 bytes** (120-frame sample)
+Full ANSI render: **387.4 µs/frame** · mean encoded frame: **11681 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 

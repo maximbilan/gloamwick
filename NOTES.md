@@ -1,8 +1,8 @@
 
-## Round 26 - visual crowding review and popup merging
+## Round 27 - moving-platform travel guides
 
-Reviewed fresh 100x32 frames from all four regions after scenery and feedback additions. Region silhouettes, HUD, shard markers, and player readability were intact, but dense Underlight pickup bursts still overlapped different labels.
+Added faint dotted guides for moving-platform travel ranges. Vertical platforms show their ascent column; horizontal platforms show a six-cell dotted route below their path. Guides draw only through empty tiles, never over terrain, hazards, or pickups. Verified both guide types in a rendered Causeway frame.
 
-Nearby wisp popups now merge into one accurate running total from +100 through +1200 (and a generic WISPS label beyond), while different event types retain vertical stacking. The same dense frame now shows a single readable +600 burst. Removed all inspection artifacts and reran verification: **768/768 finishes, 0 crashes, 11/11 mechanics checks**, clean 20-second demo.
+Full suite remains **768/768 finishes, 0 crashes, 11/11 mechanics checks**; demo remains 20 seconds.
 
-Next: improve moving-platform readability with subtle track/path indicators, especially for vertical platforms.
+Next: add a small accessibility toggle for screen shake and verify that it affects feedback only, not physics.
