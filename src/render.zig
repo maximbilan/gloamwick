@@ -290,8 +290,14 @@ pub const Renderer = struct {
         if (!demo and state.tick < 80 and !state.won and state.dead_timer == 0) self.overlay(state.map.name, state.map.subtitle, state.map.theme.accent);
         if (paused) self.overlay("THE RAIN HOLDS ITS BREATH", "Press P to continue", 222);
         if (state.won) {
-            self.overlay("SKYWAY REKINDLED", if (demo) "The spark carries on" else "ENTER to follow the light", 230);
+            const detail = if (demo) "The spark carries on" else if (state.new_best) "NEW BEST - ENTER to continue" else "ENTER to follow the light";
+            self.overlay("SKYWAY REKINDLED", detail, 230);
             self.number(41, 15, "SCORE {d:0>6}", .{state.score}, 230, 17);
+            if (state.has_best) {
+                self.number(29, 12, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}", .{ state.best_score, state.best_ticks / 3600, (state.best_ticks / 60) % 60 }, 250, 17);
+            } else if (!demo) {
+                self.number(34, 12, "CLEAR TIME {d:0>2}:{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60 }, 250, 17);
+            }
         }
         if (state.dead_timer > 25) self.overlay("A SPARK, NOT EXTINGUISHED", "Returning to the last flame...", 203);
         return self.encode();

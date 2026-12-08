@@ -123,6 +123,19 @@ fn watch(io: std.Io, level: usize, skill: game.Skill, seed: u32) !void {
     }
 }
 
+const Best = struct {
+    score: u32 = 0,
+    ticks: u64 = std.math.maxInt(u64),
+    initialized: bool = false,
+};
+
+fn updateBestView(state: *game.State, best: Best) void {
+    state.has_best = best.initialized;
+    state.best_score = best.score;
+    state.best_ticks = best.ticks;
+    state.new_best = state.won and (!best.initialized or state.score > best.score or state.tick < best.ticks);
+}
+
 fn demoScene(level: usize) game.State {
     var state = game.State.init(level);
     const starts = [4]i32{ 2, 80, 98, 134 };
@@ -169,6 +182,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var completed = false;
     var total_score: u32 = 0;
     var banked_ticks: u64 = 0;
+    var bests = [_]Best{ .{}, .{}, .{}, .{} };
     var frame: u64 = 0;
 
     if (!demo and start_level == 0) {
@@ -205,6 +219,9 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
                 paused = false;
             }
             if (state.won and keyboard.enter) {
+                if (!bests[level_index].initialized or state.score > bests[level_index].score) bests[level_index].score = state.score;
+                if (state.tick < bests[level_index].ticks) bests[level_index].ticks = state.tick;
+                bests[level_index].initialized = true;
                 total_score += state.score;
                 banked_ticks += state.tick;
                 if (level_index == 3) {
@@ -217,6 +234,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
             input = if (paused or state.won) .{} else keyboard.tick();
         }
         if (!paused) state.step(input);
+        if (!demo) updateBestView(&state, bests[level_index]);
         if (frame % 2 == 0 or state.won or paused) output(io, renderer.render(&state, demo, paused));
 
         const next_deadline = started + @as(i64, @intCast(frame + 1)) * (std.time.ns_per_s / 60);

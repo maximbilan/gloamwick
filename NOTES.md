@@ -1,8 +1,8 @@
 
-## Round 16 - showcase-only collectible routing
+## Round 17 - per-level personal bests
 
-Tested expert jumps toward safe nearby wisps. Collection roughly doubled in early regions, but applying it to scored experts changed Underlight timing and caused failures even with a four-tile safe-landing check. Rejected that tradeoff: collection is now an explicit demo-only bot policy, while novice, steady, and expert scorecard bots retain their proven routes.
+Added in-session highest-score and fastest-clear records for every level, tracked independently across retries. Records update only when a beacon clear is confirmed. Goal panels now show previous best score/time, current score, clear time, and NEW BEST status. Demo and scorecard simulations are unchanged.
 
-Current scorecard: **768/768 finishes, 0 crashes, 10/10 mechanics checks**. The 20-second demo uses the more adventurous collector and exits normally.
+Current verification: **768/768 finishes, 0 crashes, 10/10 mechanics checks**, clean 20-second demo.
 
-Next: improve human replayability with per-level best score/time summaries at each beacon.
+Next: make restarts and pause behavior clearer, and verify every command-line mode from a clean build.
