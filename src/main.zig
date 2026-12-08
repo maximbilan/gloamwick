@@ -20,12 +20,18 @@ const Keyboard = struct {
     fn key(self: *Keyboard, char: u8) void {
         self.any_key = true;
         switch (char) {
-            'a', 'A' => self.left = 8,
-            'd', 'D' => self.right = 8,
-            's', 'S' => self.down = 8,
+            'a', 'A' => {
+                self.right = 0;
+                self.left = 18;
+            },
+            'd', 'D' => {
+                self.left = 0;
+                self.right = 18;
+            },
+            's', 'S' => self.down = 18,
             'w', 'W', 'z', 'Z', ' ' => {
                 if (self.jump == 0) self.jump_pressed = true;
-                self.jump = 8;
+                self.jump = 20;
             },
             'x', 'X' => self.dash = true,
             'q', 'Q' => self.quit = true,

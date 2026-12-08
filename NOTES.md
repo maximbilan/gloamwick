@@ -1,8 +1,8 @@
 
-## Round 7 - four distinct visual regions
+## Round 8 - input feel and landing feedback
 
-Added half-speed parallax scenery: broken rain arches in the Gardens, copper scaffolds with rotating gears and warning lights in the Causeway, hanging roots and glow-fungi in the Underlight, and animated aurora ribbons in the Spire. Each retains its own 256-colour sky and terrain palette. Blended particles and projectiles into the local sky rather than black cells, and fixed the final footer clipping found in a rendered frame.
+Extended terminal key-held windows to bridge initial keyboard auto-repeat, especially for full-height jumps. Opposite directions now take over immediately. Added fall-speed-driven landing dust, a short landing pose, hard-impact shake, running dust, a dash sprite, and an idle glint. These are cosmetic except for the keyboard input handling; fixed-step physics remains unchanged.
 
-Verified a complete 100x32 Causeway frame and reran everything: **192/192 finishes, 0 crashes, 6/6 mechanics checks**, clean 20-second demo.
+Current scorecard: **192/192 finishes, 0 crashes, 6/6 mechanics checks**. Latest expert traces finish every level, including a zero-death Spire run. Demo still exits normally at 20 seconds.
 
-Next: improve controller feel and game feedback with landing effects, camera look-ahead tuning, and a more expressive player sprite.
+Next: reward clean and thorough play with goal bonuses, and add brief human-only level introductions.

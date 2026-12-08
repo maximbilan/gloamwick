@@ -191,8 +191,10 @@ pub const Renderer = struct {
                 self.put(px - p.facing, py, "•", 159, 16);
             }
             self.put(px - p.facing, py, if (@abs(p.vx) > 5) "∙" else "·", 117, 16);
-            self.putBold(px, py, if (p.on_ground) "◆" else "◇", 231, 16);
-            self.put(px, py + 1, if (p.on_ground and @abs(p.vx) > 4) "¨" else " ", 159, 16);
+            const body = if (p.dash_time != 0) "✦" else if (p.land_timer != 0) "●" else if (p.on_ground) "◆" else "◇";
+            self.putBold(px, py, body, 231, 16);
+            self.put(px, py + 1, if (p.land_timer != 0) "–" else if (p.on_ground and @abs(p.vx) > 4) "¨" else " ", 159, 16);
+            if (p.on_ground and @abs(p.vx) < 3 and state.tick % 90 < 15) self.put(px + 1, py - 1, "·", 230, skyColor(state.map.theme, @intCast(std.math.clamp(py - world_top - 1, 0, world_height - 1))));
         }
     }
 

@@ -25,6 +25,7 @@ pub const Player = struct {
     on_ground: bool = false,
     on_one_way: bool = false,
     drop_timer: u8 = 0,
+    land_timer: u8 = 0,
     coyote: u8 = 0,
     jump_buffer: u8 = 0,
     jump_hold: u8 = 0,
@@ -490,6 +491,7 @@ pub const State = struct {
         }
         if (p.invulnerable != 0) p.invulnerable -= 1;
         if (p.drop_timer != 0) p.drop_timer -= 1;
+        if (p.land_timer != 0) p.land_timer -= 1;
         if (p.on_ground) p.coyote = 6 else if (p.coyote != 0) p.coyote -= 1;
         if (input.jump_pressed) p.jump_buffer = 6 else if (p.jump_buffer != 0) p.jump_buffer -= 1;
 
@@ -553,8 +555,19 @@ pub const State = struct {
             if (!input.jump and p.vy < -20) p.vy = -20;
         }
         const old_bottom = p.y + player_h;
+        const was_on_ground = p.on_ground;
         self.moveX();
         self.moveY(old_bottom);
+        if (!was_on_ground and p.on_ground) {
+            p.land_timer = 7;
+            if (old_bottom < p.y + player_h - 18) {
+                self.spawnParticles(p.x + player_w / 2, p.y + player_h, self.map.theme.top, 6, 5);
+                if (old_bottom < p.y + player_h - 45) self.shake = 2;
+            }
+        }
+        if (p.on_ground and @abs(p.vx) > 17 and self.tick % 12 == 0) {
+            self.spawnParticles(p.x + player_w / 2, p.y + player_h, self.map.theme.top, 1, 2);
+        }
         self.interactions();
         self.enemyCollisions();
         self.projectileCollisions();
