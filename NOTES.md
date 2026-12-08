@@ -1,8 +1,8 @@
 
-## Round 31 - staircase into the Causeway rescue route
+## Round 32 - windrest platform for the long tailwind gap
 
-Used the new fall-only heat row to target the takeoff before the existing vertical-machinery rescue platform. Added a lower two-cell one-way step at tiles 37-38, forming a staircase into the higher rescue platform while preserving the moving-platform fast route.
+Added a two-cell one-way platform in the center of the seven-cell tailwind gap. The wind and direct expert jump remain intact, but less precise players get a visible intermediate landing.
 
-Causeway deaths **583 -> 493 (-15.4%)**, novice deaths **322 -> 237**, mean clear **29.40 -> 27.37 s**, p90 **40.97 -> 33.42 s**. Average wisps rose from 3.4 to 9.4 and shards from 0.02 to 0.72 per run, so the safer route is also more rewarding. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**; demo remains 20 seconds.
+Causeway deaths **493 -> 438 (-11.2%)**, novice deaths **237 -> 195**, mean clear **27.37 -> 26.43 s**, p90 **33.42 -> 32.05 s**. Average collections rose to 10.5 wisps per run. Full suite remains **768/768 finishes, 0 crashes, 12/12 mechanics checks**; demo remains 20 seconds.
 
-Next: inspect the remaining fall peaks around the wind and later moving-platform gaps.
+Next: review Underlight and Spire fall rates rather than spending another round only on the Causeway.
