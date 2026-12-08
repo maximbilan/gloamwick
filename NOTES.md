@@ -1,8 +1,8 @@
 
-## Round 57 - clear and journey ranks
+## Round 58 - score distribution in the scorecard
 
-Added replay ranks: S for zero deaths with every collectible, A for zero deaths, B for up to two deaths, and C otherwise. Beacon titles show level rank. Ending screens compute journey rank from total deaths and collection, using up to six deaths for a B.
+Added median, p90, and best score per level alongside completion times and collection metrics. Current medians are 2,550 Gardens, 4,300 Causeway, 3,450 Underlight, and 4,450 Spire, with no unexplained scoring outlier.
 
-Verified `A RANK - SKYWAY REKINDLED` and `JOURNEY RANK A` in actual panels, alongside the centisecond timer. Full suite: **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains a clean 20 seconds.
+Full suite remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains 20 seconds.
 
-Next: add score distribution to the scorecard and look for any outlier levels before final cleanup.
+Next: clean up any remaining debug-only inconsistencies and run a final clean build in both Debug and ReleaseFast.

@@ -92,6 +92,7 @@ pub fn run(io: std.Io) !void {
         const render_frame_us = @as(f64, @floatFromInt(@max(0, util.monotonicNs() - render_started))) / 120000.0;
         const mean_frame_bytes = rendered_bytes / 120;
         var run_ticks: [runs_per_level]u32 = undefined;
+        var run_scores: [runs_per_level]u32 = undefined;
         var wisp_sum: u64 = 0;
         var shard_sum: u64 = 0;
         var wins: usize = 0;
@@ -113,6 +114,7 @@ pub fn run(io: std.Io) !void {
             const timed = shared.results[level * runs_per_level + run_index];
             const result = timed.run;
             run_ticks[run_index] = result.ticks;
+            run_scores[run_index] = result.score;
             wisp_sum += result.wisps;
             shard_sum += result.shards;
             if (result.finished) {
@@ -146,6 +148,10 @@ pub fn run(io: std.Io) !void {
         std.mem.sort(u32, &run_ticks, {}, std.sort.asc(u32));
         const median_ticks = run_ticks[runs_per_level / 2];
         const p90_ticks = run_ticks[runs_per_level * 9 / 10];
+        std.mem.sort(u32, &run_scores, {}, std.sort.asc(u32));
+        const median_score = run_scores[runs_per_level / 2];
+        const p90_score = run_scores[runs_per_level * 9 / 10];
+        const best_score = run_scores[runs_per_level - 1];
         const avg_frame_us = @as(f64, @floatFromInt(elapsed_sum)) / @as(f64, @floatFromInt(@max(1, ticks_sum))) / 1000.0;
         out.print("## {s}\n\n", .{map.name});
         out.print("*{s}*\n\n", .{map.subtitle});
@@ -174,6 +180,7 @@ pub fn run(io: std.Io) !void {
             render_state.total_wisps,
             @as(f64, @floatFromInt(shard_sum)) / runs_per_level,
         });
+        out.print("Score: median **{d}** · p90 **{d}** · best **{d}**\n\n", .{ median_score, p90_score, best_score });
         out.print("Full ANSI render: **{d:.1} µs/frame** · mean encoded frame: **{d} bytes** (120-frame sample)\n\n", .{ render_frame_us, mean_frame_bytes });
         out.write("Death heat (level start → exit; each column is 2.5% of level width):\n\n```text\n");
         var max_bin: u16 = 1;
