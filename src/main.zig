@@ -107,7 +107,7 @@ fn trace(io: std.Io) !void {
     var buffer: [2048]u8 = undefined;
     var writer = std.Io.File.stdout().writer(io, &buffer);
     for (0..4) |level| {
-        const result = game.simulate(level, .expert, 12345 + @as(u32, @intCast(level)), 60 * 75);
+        const result = game.simulate(level, .expert, 12345 + @as(u32, @intCast(level)), 60 * 90);
         try writer.interface.print("level {d}: finished={} ticks={d} deaths={d} furthest={d} wisps={d} score={d}\n", .{ level + 1, result.finished, result.ticks, result.deaths, result.furthest_x, result.wisps, result.score });
     }
     try writer.interface.flush();
@@ -119,7 +119,7 @@ fn watch(io: std.Io, level: usize, skill: game.Skill, seed: u32) !void {
     var buffer: [4096]u8 = undefined;
     var writer = std.Io.File.stdout().writer(io, &buffer);
     var previous_deaths: u16 = 0;
-    for (0..4500) |tick| {
+    for (0..5400) |tick| {
         state.step(bot.input(&state));
         const beyond_checkpoint = @divTrunc(state.player.x, game.unit) > 120 and tick % 60 == 0;
         const final_sample = tick > 4380 and tick % 10 == 0;
@@ -193,8 +193,8 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
             raw.lflag.ISIG = false;
             raw.iflag.ICRNL = false;
             raw.iflag.IXON = false;
-            raw.cc[@intFromEnum(std.posix.V.MIN)] = 0;
-            raw.cc[@intFromEnum(std.posix.V.TIME)] = 0;
+            raw.cc[@backingInt(std.posix.V.MIN)] = 0;
+            raw.cc[@backingInt(std.posix.V.TIME)] = 0;
             try std.posix.tcsetattr(std.posix.STDIN_FILENO, .FLUSH, raw);
         }
     }
@@ -375,7 +375,7 @@ pub fn main(init: std.process.Init) !void {
                 \\  --snapshot --ticks N   render one bot-driven frame
                 \\  --title-snapshot       render the title screen once
                 \\  --ending-snapshot      render the ending screen once
-                \\  --playtest             64-worker, 768-run scorecard suite
+                \\  --playtest             64-worker, 1536-run scorecard suite
                 \\
                 \\Move: A/D or arrows. Jump/wall-kick: Space/W/Z. Drop: S+Space.
                 \\Dash/break glass: X. Retry: R. Pause: P. Motion: M. Quit: Q.

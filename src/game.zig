@@ -774,7 +774,11 @@ pub const Bot = struct {
         const p = state.player;
         if (self.recovering and p.x > self.retry_x + 3 * unit) self.recovering = false;
         const learning = self.recovering and p.x > self.retry_x - 6 * unit;
-        const interval: u64 = if (learning) 1 else switch (self.skill) { .novice => 9, .steady => 4, .expert => 1 };
+        const interval: u64 = if (learning) 1 else switch (self.skill) {
+            .novice => 9,
+            .steady => 4,
+            .expert => 1,
+        };
         var wants_jump = false;
         const foot_y = p.y + player_h + 20;
         const ahead = p.x + player_w / 2 + 90;
@@ -818,7 +822,11 @@ pub const Bot = struct {
 
         if (state.tick % interval == 0) {
             var jump_now = wants_jump and self.jump_frames == 0;
-            const mistake_chance: u32 = if (learning) 0 else switch (self.skill) { .novice => 7, .steady => 2, .expert => 0 };
+            const mistake_chance: u32 = if (learning) 0 else switch (self.skill) {
+                .novice => 7,
+                .steady => 2,
+                .expert => 0,
+            };
             if (jump_now and mistake_chance != 0 and self.random() % 100 < mistake_chance) jump_now = false;
             if (jump_now) self.jump_frames = if (learning) 13 else switch (self.skill) {
                 .novice => 7,
@@ -1027,7 +1035,9 @@ pub fn mechanicChecks() [21]MechanicResult {
     };
     sentry.step(.{});
     var shot_spawned = false;
-    for (sentry.projectiles) |shot| if (shot.active) { shot_spawned = true; };
+    for (sentry.projectiles) |shot| if (shot.active) {
+        shot_spawned = true;
+    };
 
     var goal = State.init(0);
     goal.entity_count = 0;

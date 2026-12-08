@@ -64,7 +64,9 @@ pub fn run(io: std.Io) !void {
     for (threads[0..spawned]) |thread| thread.join();
     const mechanics = game.mechanicChecks();
     var mechanic_passes: usize = 0;
-    for (mechanics) |check| if (check.passed) { mechanic_passes += 1; };
+    for (mechanics) |check| if (check.passed) {
+        mechanic_passes += 1;
+    };
 
     var storage: [131072]u8 = undefined;
     var out = util.Buffer.init(&storage);
@@ -223,7 +225,11 @@ pub fn run(io: std.Io) !void {
                 if (result.finished) continue;
                 const job = level * runs_per_level + run_index;
                 const seed = @as(u32, @intCast(job + 1)) *% 2654435761;
-                out.print("- {d}, {s}, `{x:0>8}`, x={d}, deaths={d}\n", .{ run_index, skillName(switch (run_index % 3) { 0 => .novice, 1 => .steady, else => .expert }), seed, result.furthest_x, result.deaths });
+                out.print("- {d}, {s}, `{x:0>8}`, x={d}, deaths={d}\n", .{ run_index, skillName(switch (run_index % 3) {
+                    0 => .novice,
+                    1 => .steady,
+                    else => .expert,
+                }), seed, result.furthest_x, result.deaths });
             }
         }
         out.write("\n");
