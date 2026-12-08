@@ -405,7 +405,7 @@ pub fn main(init: std.process.Init) !void {
     if (do_watch) return watch(init.io, level, watch_skill, watch_seed);
     if (snapshot) {
         var state = game.State.init(level);
-        var bot = game.Bot.init(.expert, 0x715517);
+        var bot = game.Bot.init(watch_skill, if (watch_seed == 12345) 0x715517 else watch_seed);
         bot.collects = true;
         for (0..snapshot_ticks) |_| state.step(bot.input(&state));
         var renderer = render.Renderer{};

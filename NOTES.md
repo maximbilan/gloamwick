@@ -1,8 +1,8 @@
 
-## Round 63 - contextual route-bar legend
+## Round 64 - reproducible HUD snapshots
 
-After a death, the hint row now explains the red X, magenta shard diamond, and white player diamond in plain ASCII. The legend appears only when relevant; normal tutorials and region subtitles are unchanged.
+Extended `--skill` and `--seed` to `--snapshot`, preserving the original default snapshot seed. This allows exact visual inspection of novice death frames using the same controls as `--watch`. Verified the marker legend in a custom snapshot and confirmed player position is never overwritten.
 
 Full suite remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains 20 seconds.
 
-Next: perform a fresh input and rendering review after the HUD additions and continue with any remaining weak spot.
+Next: reduce visual ambiguity between wisps and the player by refining their shapes during dashes and invulnerability.
