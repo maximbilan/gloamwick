@@ -255,7 +255,7 @@ pub const Renderer = struct {
         self.number(23, 1, "wisps {d:0>2}/{d:0>2}", .{ state.wisps, state.total_wisps }, 230, 16);
         self.number(40, 1, "shards {d}/{d}", .{ state.shards, state.total_shards }, 213, 16);
         self.number(53, 1, "score {d:0>6}", .{state.score}, 250, 16);
-        self.number(72, 1, "time {d:0>2}.{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60 }, 250, 16);
+        self.number(72, 1, "time {d:0>2}:{d:0>2}.{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60, (state.tick % 60) * 100 / 60 }, 250, 16);
         for (2..98) |x| {
             self.put(@intCast(x), 2, "─", state.map.theme.far, 16);
             self.put(@intCast(x), 27, "─", state.map.theme.far, 16);
@@ -362,9 +362,9 @@ pub const Renderer = struct {
             self.overlay("SKYWAY REKINDLED", detail, 230);
             self.number(34, 15, "SCORE {d:0>6} | W {d}/{d} | S {d}/{d}", .{ state.score, state.wisps, state.total_wisps, state.shards, state.total_shards }, 230, 17);
             if (state.has_best) {
-                self.number(29, 12, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}", .{ state.best_score, state.best_ticks / 3600, (state.best_ticks / 60) % 60 }, 250, 17);
+                self.number(29, 12, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}.{d:0>2}", .{ state.best_score, state.best_ticks / 3600, (state.best_ticks / 60) % 60, (state.best_ticks % 60) * 100 / 60 }, 250, 17);
             } else if (!demo) {
-                self.number(34, 12, "CLEAR TIME {d:0>2}:{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60 }, 250, 17);
+                self.number(34, 12, "CLEAR TIME {d:0>2}:{d:0>2}.{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60, (state.tick % 60) * 100 / 60 }, 250, 17);
             }
         }
         if (state.dead_timer > 25) self.overlay("A SPARK, NOT EXTINGUISHED", "Returning to the last flame...", 203);
@@ -405,7 +405,7 @@ pub const Renderer = struct {
         self.text(23, 19, "Guide Nix through rain, rust, roots and aurora.", 249, 17);
         self.text(30, 20, "Wisps fuel dashes. Shards restore light.", 249, 17);
         if (best.initialized) {
-            self.number(32, 21, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}", .{ best.score, best.ticks / 3600, (best.ticks / 60) % 60 }, 230, 17);
+            self.number(32, 21, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}.{d:0>2}", .{ best.score, best.ticks / 3600, (best.ticks / 60) % 60, (best.ticks % 60) * 100 / 60 }, 230, 17);
         } else {
             self.text(36, 21, "UNCLEARED - FIND THE BEACON", 240, 17);
         }
@@ -431,7 +431,7 @@ pub const Renderer = struct {
         self.text(29, 9, "THE DAWN REMEMBERS YOUR NAME", 230, 17);
         self.text(35, 11, "ALL FOUR SKYWAYS REKINDLED", 219, 17);
         self.number(36, 14, "FINAL SCORE  {d:0>8}", .{stats.score}, 231, 17);
-        self.number(38, 16, "JOURNEY  {d:0>2}:{d:0>2}", .{ stats.ticks / 3600, (stats.ticks / 60) % 60 }, 250, 17);
+        self.number(38, 16, "JOURNEY  {d:0>2}:{d:0>2}.{d:0>2}", .{ stats.ticks / 3600, (stats.ticks / 60) % 60, (stats.ticks % 60) * 100 / 60 }, 250, 17);
         self.number(27, 18, "WISPS {d}/{d}  |  SHARDS {d}/{d}", .{ stats.wisps, stats.total_wisps, stats.shards, stats.total_shards }, 230, 17);
         self.text(24, 19, "Somewhere below, a garden catches the first", 249, 17);
         self.text(34, 20, "gold-edged drop of morning rain.", 249, 17);

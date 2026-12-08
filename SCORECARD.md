@@ -20,9 +20,9 @@ Causes: **17 falls** · **30 damage** · **0 mist**
 
 Run time: mean **18.78 s** · median **18.32 s** · p90 **18.68 s** · longest **2447 ticks**
 
-Mean simulation frame: **2.084 µs** · collections/run: **3.5/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.087 µs** · collections/run: **3.5/53 wisps**, **0.00 shards**
 
-Full ANSI render: **371.8 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
+Full ANSI render: **374.1 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -62,9 +62,9 @@ Causes: **185 falls** · **10 damage** · **0 mist**
 
 Run time: mean **21.68 s** · median **20.25 s** · p90 **25.55 s** · longest **2124 ticks**
 
-Mean simulation frame: **2.303 µs** · collections/run: **10.5/60 wisps**, **0.03 shards**
+Mean simulation frame: **2.309 µs** · collections/run: **10.5/60 wisps**, **0.03 shards**
 
-Full ANSI render: **391.6 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
+Full ANSI render: **392.8 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -104,9 +104,9 @@ Causes: **75 falls** · **155 damage** · **0 mist**
 
 Run time: mean **22.27 s** · median **21.17 s** · p90 **28.38 s** · longest **2366 ticks**
 
-Mean simulation frame: **2.304 µs** · collections/run: **2.7/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.310 µs** · collections/run: **2.7/53 wisps**, **0.00 shards**
 
-Full ANSI render: **420.5 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
+Full ANSI render: **422.7 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -146,9 +146,9 @@ Causes: **182 falls** · **111 damage** · **0 mist**
 
 Run time: mean **21.72 s** · median **22.12 s** · p90 **24.48 s** · longest **1886 ticks**
 
-Mean simulation frame: **2.240 µs** · collections/run: **8.4/58 wisps**, **0.94 shards**
+Mean simulation frame: **2.247 µs** · collections/run: **8.4/58 wisps**, **0.94 shards**
 
-Full ANSI render: **384.4 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
+Full ANSI render: **388.0 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -199,5 +199,5 @@ Most frequent death tiles (x, y / samples):
   - Underlight thin-platform shard: PASS
   - Spire running-platform shard: PASS
   - shard light restoration: PASS
-- Wall-clock suite time: **0.31 s**
+- Wall-clock suite time: **0.32 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.
