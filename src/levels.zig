@@ -166,6 +166,7 @@ fn causeway(m: *Map) void {
     m.platform(28, 32, 17);
     m.set(30, 16, .wisp);
     m.set(36, 18, .moving_v);
+    m.row(39, 40, 19, .oneway);
     m.wisps(35, 8, 14, 1);
     m.set(45, 20, .spring);
     m.platform(44, 50, 16);

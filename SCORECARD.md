@@ -18,9 +18,9 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 
 Run time: mean **21.40 s** · median **19.45 s** · p90 **27.98 s** · longest **3520 ticks**
 
-Mean simulation frame: **1.989 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
+Mean simulation frame: **1.988 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
 
-Full ANSI render: **370.4 µs/frame** · mean encoded frame: **11517 bytes** (120-frame sample)
+Full ANSI render: **368.6 µs/frame** · mean encoded frame: **11517 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -41,30 +41,30 @@ Most frequent death tiles (x, y / samples):
 
 *Ride the machinery above a sea of cloud*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **698** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **583** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 437 |
+| novice | 64/64 | 100.0% | 322 |
 | steady | 64/64 | 100.0% | 133 |
 | expert | 64/64 | 100.0% | 128 |
 
-Run time: mean **30.83 s** · median **25.43 s** · p90 **41.70 s** · longest **3924 ticks**
+Run time: mean **29.40 s** · median **25.43 s** · p90 **40.97 s** · longest **3348 ticks**
 
-Mean simulation frame: **2.101 µs** · collections/run: **5.8/60 wisps**, **0.04 shards**
+Mean simulation frame: **2.086 µs** · collections/run: **3.4/60 wisps**, **0.02 shards**
 
-Full ANSI render: **389.1 µs/frame** · mean encoded frame: **11898 bytes** (120-frame sample)
+Full ANSI render: **402.0 µs/frame** · mean encoded frame: **11923 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-     .   @-  :        :. .  -   :.      
-     ^   ^^  ^        ^^ ^  ^   ^^      
+     .   @+  :.    .  :.    =   -:  .   
+     ^   ^^  ^^    ^  ^^    ^   ^^  ^   
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `106,19` — 1
+- `149,19` — 1
 
 ## III - THE UNDERLIGHT
 
@@ -80,9 +80,9 @@ Most frequent death tiles (x, y / samples):
 
 Run time: mean **33.65 s** · median **31.22 s** · p90 **41.35 s** · longest **3046 ticks**
 
-Mean simulation frame: **2.176 µs** · collections/run: **5.2/53 wisps**, **0.60 shards**
+Mean simulation frame: **2.174 µs** · collections/run: **5.2/53 wisps**, **0.60 shards**
 
-Full ANSI render: **417.3 µs/frame** · mean encoded frame: **13068 bytes** (120-frame sample)
+Full ANSI render: **414.2 µs/frame** · mean encoded frame: **13068 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -119,7 +119,7 @@ Run time: mean **22.45 s** · median **22.57 s** · p90 **24.22 s** · longest *
 
 Mean simulation frame: **2.164 µs** · collections/run: **4.8/58 wisps**, **0.00 shards**
 
-Full ANSI render: **380.6 µs/frame** · mean encoded frame: **11417 bytes** (120-frame sample)
+Full ANSI render: **377.6 µs/frame** · mean encoded frame: **11417 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 

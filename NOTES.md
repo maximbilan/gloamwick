@@ -1,8 +1,8 @@
 
-## Round 20 - spikes use the health system
+## Round 21 - rescue platform in the vertical-machinery gap
 
-The late-Causeway single-spike test merely moved its hotspot, so restored the original double spike and addressed the deeper issue: spikes bypassed the three-light health system. Spike contact now costs one light with knockback and invulnerability; mist and pits remain lethal. Updated the first-spike tutorial and added a dedicated damage/invulnerability mechanics check.
+Targeted the largest remaining Causeway death cluster around the vertical-platform gap at tiles 36-41. Added a two-cell one-way rescue platform at height 19, splitting the fall into two readable jumps while retaining the moving platform and the faster expert route.
 
-Across 768 runs, total deaths fell **2,175 -> 1,471 (-32.4%)**. Gardens deaths fell **515 -> 75**, Underlight **642 -> 477**, Spire **266 -> 221**, and Causeway **752 -> 698**. The Gardens expert trace is now a zero-death 18.95-second clear. Completion remains **768/768**, crashes **0**, mechanics **11/11**, and the demo remains 20 seconds.
+Causeway deaths **698 -> 583 (-16.5%)**; novice deaths **437 -> 322 (-26.3%)**; mean clear time **30.83 -> 29.40 s**. Expert trace timing is unchanged. Full suite: **768/768 finishes, 0 crashes, 11/11 mechanics checks**. Demo remains a clean 20 seconds.
 
-Next: improve checkpoint recovery so repeated pit deaths remain the main run-time cost, not early hazard attrition.
+Next: examine the Spire's unusual tile-120 hotspot, now its largest remaining death location.
