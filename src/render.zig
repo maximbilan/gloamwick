@@ -183,6 +183,13 @@ pub const Renderer = struct {
             const particle_bg = skyColor(state.map.theme, @intCast(std.math.clamp(py - world_top, 0, world_height - 1)));
             self.put(@divTrunc(p.x, game.unit) - @divTrunc(camera, game.unit), py, if (p.life > 12) "•" else "·", p.color, particle_bg);
         }
+        for (state.popups) |popup| {
+            if (!popup.active) continue;
+            const sx = @divTrunc(popup.x, game.unit) - @divTrunc(camera, game.unit) - @as(i32, @intCast(popup.text.len / 2));
+            const sy = world_top + @divTrunc(popup.y, game.unit);
+            const popup_bg = skyColor(state.map.theme, @intCast(std.math.clamp(sy - world_top, 0, world_height - 1)));
+            self.text(sx, sy, popup.text, if (popup.life < 10) 244 else popup.color, popup_bg);
+        }
         const p = state.player;
         if (state.dead_timer == 0 and (p.invulnerable == 0 or state.tick % 6 < 3)) {
             const px = @divTrunc(p.x + game.player_w / 2, game.unit) - @divTrunc(camera, game.unit);

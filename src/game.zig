@@ -60,6 +60,15 @@ pub const Particle = struct {
     color: u8 = 255,
 };
 
+pub const Popup = struct {
+    active: bool = false,
+    x: i32 = 0,
+    y: i32 = 0,
+    life: u8 = 0,
+    text: []const u8 = "",
+    color: u8 = 231,
+};
+
 pub const Projectile = struct {
     active: bool = false,
     x: i32 = 0,
@@ -78,6 +87,7 @@ pub const State = struct {
     entity_count: usize = 0,
     particles: [48]Particle = std.mem.zeroes([48]Particle),
     projectiles: [24]Projectile = std.mem.zeroes([24]Projectile),
+    popups: [12]Popup = std.mem.zeroes([12]Popup),
     tick: u64 = 0,
     score: u32 = 0,
     wisps: u16 = 0,
@@ -188,6 +198,18 @@ pub const State = struct {
         return solidTile(self.tilePixel(x, y));
     }
 
+    fn spawnPopup(self: *State, x: i32, y: i32, text: []const u8, color: u8) void {
+        var stack: i32 = 0;
+        for (self.popups) |popup| {
+            if (popup.active and @abs(popup.x - x) < 4 * unit and @abs(popup.y - y) < 3 * unit) stack += unit;
+        }
+        for (&self.popups) |*popup| {
+            if (popup.active) continue;
+            popup.* = .{ .active = true, .x = x, .y = y - stack, .life = 45, .text = text, .color = color };
+            return;
+        }
+    }
+
     fn spawnParticles(self: *State, x: i32, y: i32, color: u8, count: usize, force: i32) void {
         for (0..count) |_| {
             var slot: ?usize = null;
@@ -215,6 +237,11 @@ pub const State = struct {
     }
 
     fn updateParticles(self: *State) void {
+        for (&self.popups) |*popup| {
+            if (!popup.active) continue;
+            if (self.tick % 2 == 0) popup.y -= 1;
+            if (popup.life == 0) popup.active = false else popup.life -= 1;
+        }
         for (&self.particles) |*p| {
             if (!p.active) continue;
             p.x += p.vx;
@@ -281,6 +308,7 @@ pub const State = struct {
     fn respawn(self: *State) void {
         self.player = .{ .x = self.checkpoint_x, .y = self.checkpoint_y, .invulnerable = 75 };
         self.projectiles = std.mem.zeroes([24]Projectile);
+        self.popups = std.mem.zeroes([12]Popup);
         self.hearts = 3;
         self.dead_timer = 0;
         self.shake = 0;
@@ -335,6 +363,7 @@ pub const State = struct {
                 if (self.map.tiles[uy][ux] != .cracked) continue;
                 self.map.tiles[uy][ux] = .empty;
                 self.score += 75;
+                self.spawnPopup(tx * unit + unit / 2, ty * unit, "+75", self.map.theme.accent);
                 self.shake = 3;
                 self.spawnParticles(tx * unit + unit / 2, ty * unit + unit / 2, self.map.theme.accent, 10, 9);
             }
@@ -436,6 +465,7 @@ pub const State = struct {
             p.vy = -78;
             p.on_ground = false;
             p.dash_ready = true;
+            self.spawnPopup(cx, p.y, "LIFT!", 222);
             self.spawnParticles(cx, p.y + player_h, 222, 8, 8);
         }
         const xs = [2]i32{ p.x + player_w / 4, p.x + player_w * 3 / 4 };
@@ -446,6 +476,7 @@ pub const State = struct {
                 self.checkpoint_x = tx * unit;
                 self.checkpoint_y = 21 * unit - player_h;
                 self.score += 250;
+                self.spawnPopup(x, 20 * unit, "REKINDLED", 84);
                 self.spawnParticles(x, 20 * unit, 84, 14, 8);
             }
         }
@@ -457,6 +488,7 @@ pub const State = struct {
                     self.map.tiles[@intCast(ty)][@intCast(tx)] = .empty;
                     self.wisps += 1;
                     self.score += 100;
+                    self.spawnPopup(x, y, "+100", 230);
                     p.dash_ready = true;
                     self.spawnParticles(x, y, 230, 9, 7);
                 },
@@ -464,6 +496,7 @@ pub const State = struct {
                     self.map.tiles[@intCast(ty)][@intCast(tx)] = .empty;
                     self.shards += 1;
                     self.score += 750;
+                    self.spawnPopup(x, y, "+750", 213);
                     self.spawnParticles(x, y, 213, 16, 10);
                 },
                 .checkpoint => {
@@ -491,10 +524,12 @@ pub const State = struct {
             const eh: i32 = if (e.kind == .walker or e.kind == .sentry) 190 else 150;
             if (p.x + player_w <= e.x or p.x >= e.x + ew or p.y + player_h <= e.y or p.y >= e.y + eh) continue;
             if (p.dash_time != 0 or (p.vy > 8 and p.y + player_h - p.vy <= e.y + 55)) {
+                const dash_hit = p.dash_time != 0;
                 e.active = false;
                 if (p.dash_time == 0) p.vy = -42 else p.dash_time = 0;
                 p.dash_ready = true;
                 self.score += 200;
+                self.spawnPopup(e.x + @divTrunc(ew, 2), e.y, if (dash_hit) "DASH +200" else "STOMP +200", 175);
                 self.spawnParticles(e.x + @divTrunc(ew, 2), e.y + @divTrunc(eh, 2), 175, 12, 9);
             } else {
                 self.hurt(if (p.x < e.x) -1 else 1);
@@ -510,6 +545,7 @@ pub const State = struct {
             shot.active = false;
             if (p.dash_time != 0) {
                 self.score += 50;
+                self.spawnPopup(shot.x, shot.y, "+50", 213);
                 self.spawnParticles(shot.x, shot.y, 213, 6, 5);
             } else self.hurt(if (shot.vx > 0) 1 else -1);
         }

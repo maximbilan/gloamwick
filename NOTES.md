@@ -1,8 +1,8 @@
 
-## Round 23 - public interface and clean-build verification
+## Round 24 - readable in-world score feedback
 
-Expanded `--help` with every public mode and full controls. Unknown options now print guidance and exit with status 2 instead of silently opening the title. Level arguments clamp to 1-4, selected-level demos advance relative to their starting region, and starting at level IV keeps the final scene running instead of restarting it. Made level indices explicitly `usize` after compiler diagnostics exposed narrow inference.
+Added floating labels for wisp and shard pickups, checkpoint rekindling, springs, glass breaks, projectile dashes, stomps, and dash kills. Labels rise, fade, use local sky colors, and clear on respawn. Preserved the dash-hit flag so dash kills are not mislabeled as stomps.
 
-Performed a clean rebuild by deleting only generated build outputs, then verified `zig build`, `zig build test`, all expert traces, title/ending snapshots, a clamped level snapshot, and the full scorecard. All snapshot outputs are valid UTF-8. Final results: **768/768 finishes, 0 crashes, 11/11 mechanics checks**, clean 20-second demo.
+A rendered multi-wisp jump initially produced overlapping `++++100` text, so nearby popups now stack vertically. The same frame now shows four readable `+100` labels on separate rows. Full suite: **768/768 finishes, 0 crashes, 11/11 mechanics checks**. Demo remains a clean 20 seconds.
 
-Next: return to gameplay polish and make checkpoint restarts preserve recovered enemy/projectile state consistently.
+Next: improve the demo's scene transitions so region changes feel intentional rather than instantaneous cuts.
