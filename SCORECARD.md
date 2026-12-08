@@ -20,9 +20,9 @@ Causes: **7 falls** · **14 damage** · **0 mist**
 
 Run time: mean **18.95 s** · median **18.47 s** · p90 **18.95 s** · longest **1836 ticks**
 
-Mean simulation frame: **2.072 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.076 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
 
-Full ANSI render: **371.1 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
+Full ANSI render: **370.7 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -60,9 +60,9 @@ Causes: **93 falls** · **3 damage** · **0 mist**
 
 Run time: mean **21.57 s** · median **20.25 s** · p90 **25.25 s** · longest **2361 ticks**
 
-Mean simulation frame: **2.310 µs** · collections/run: **10.4/60 wisps**, **0.03 shards**
+Mean simulation frame: **2.312 µs** · collections/run: **10.4/60 wisps**, **0.03 shards**
 
-Full ANSI render: **391.6 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
+Full ANSI render: **392.0 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -102,7 +102,7 @@ Causes: **29 falls** · **88 damage** · **0 mist**
 
 Run time: mean **22.05 s** · median **22.50 s** · p90 **25.07 s** · longest **2357 ticks**
 
-Mean simulation frame: **2.318 µs** · collections/run: **2.7/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.322 µs** · collections/run: **2.7/53 wisps**, **0.00 shards**
 
 Full ANSI render: **419.7 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
 
@@ -132,50 +132,50 @@ Most frequent death tiles (x, y / samples):
 
 *Carry the dawn beyond the weather*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **83** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **152** · crashes **0**
 
-Causes: **29 falls** · **54 damage** · **0 mist**
+Causes: **95 falls** · **57 damage** · **0 mist**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 83 |
-| steady | 64/64 | 100.0% | 0 |
+| novice | 64/64 | 100.0% | 85 |
+| steady | 64/64 | 100.0% | 67 |
 | expert | 64/64 | 100.0% | 0 |
 
-Run time: mean **20.77 s** · median **19.08 s** · p90 **24.72 s** · longest **1842 ticks**
+Run time: mean **21.88 s** · median **22.68 s** · p90 **24.72 s** · longest **1710 ticks**
 
-Mean simulation frame: **2.292 µs** · collections/run: **6.5/58 wisps**, **1.23 shards**
+Mean simulation frame: **2.249 µs** · collections/run: **8.6/58 wisps**, **0.92 shards**
 
-Full ANSI render: **384.6 µs/frame** · mean encoded frame: **11640 bytes** (120-frame sample)
+Full ANSI render: **384.2 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-All|     ..   ..     :   ::.    . @  ..:.   
+All|     ..   @.     .   ....   . *  ..:.   
 F  |     ^^   ^^     ^   ^^     ^    ^^     
-D  |                       ^      ^  ^^^^   
+D  |                       ^^     ^  ^^^^   
 M  |                                        
 ```
 
 Most frequent death tiles (x, y / samples):
 
+- `43,25` — 62
 - `120,19` — 20
-- `120,18` — 17
+- `120,18` — 19
 - `143,20` — 6
 - `90,25` — 6
 - `69,25` — 5
 - `86,25` — 5
+- `44,25` — 4
 - `26,25` — 3
-- `121,19` — 2
-- `138,19` — 2
-- `144,19` — 2
+- `135,25` — 3
 
 ## Summary
 
 - Every level finishable: **yes**
 - Overall completion: **100.0%** (768/768)
 - Crash/invariant failures: **0**
-- Deterministic mechanics checks: **16/16**
+- Deterministic mechanics checks: **20/20**
   - one-way drop-through: PASS
   - coyote-time jump: PASS
   - wall-kick: PASS
@@ -192,5 +192,9 @@ Most frequent death tiles (x, y / samples):
   - Spire high spring shard route: PASS
   - Spire final spring shard route: PASS
   - Gardens wall-kick chimney shard: PASS
+  - Causeway platform shard: PASS
+  - Causeway spring shard: PASS
+  - Underlight thin-platform shard: PASS
+  - Spire running-platform shard: PASS
 - Wall-clock suite time: **0.26 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

@@ -919,6 +919,33 @@ fn chimneyShardPassed() bool {
     return state.shards != 0;
 }
 
+fn jumpShardPassed(level: usize, start_x: i32, move_right: bool) bool {
+    var state = State.init(level);
+    state.entity_count = 0;
+    state.player.x = start_x * unit;
+    state.player.y = 21 * unit - player_h;
+    var target_x = start_x;
+    var closest: u32 = std.math.maxInt(u32);
+    for (state.shard_locations[0..state.shard_location_count]) |location| {
+        const distance = @abs(@as(i32, location.x) - start_x);
+        if (distance < closest) {
+            closest = distance;
+            target_x = location.x;
+        }
+    }
+    for (0..120) |_| {
+        const input = Input{
+            .right = move_right and state.player.x < target_x * unit,
+            .left = move_right and state.player.x > (target_x + 1) * unit,
+            .jump = true,
+            .jump_pressed = state.player.on_ground,
+        };
+        state.step(input);
+        if (state.shards != 0) return true;
+    }
+    return false;
+}
+
 fn springShardPassed(level: usize, start_x: i32, move_right: bool) bool {
     var state = State.init(level);
     state.entity_count = 0;
@@ -933,7 +960,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [16]MechanicResult {
+pub fn mechanicChecks() [20]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1055,5 +1082,9 @@ pub fn mechanicChecks() [16]MechanicResult {
         .{ .name = "Spire high spring shard route", .passed = springShardPassed(3, 77, false) },
         .{ .name = "Spire final spring shard route", .passed = springShardPassed(3, 149, true) },
         .{ .name = "Gardens wall-kick chimney shard", .passed = chimneyShardPassed() },
+        .{ .name = "Causeway platform shard", .passed = jumpShardPassed(1, 80, true) },
+        .{ .name = "Causeway spring shard", .passed = springShardPassed(1, 127, false) },
+        .{ .name = "Underlight thin-platform shard", .passed = jumpShardPassed(2, 112, false) },
+        .{ .name = "Spire running-platform shard", .passed = jumpShardPassed(3, 27, true) },
     };
 }

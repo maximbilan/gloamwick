@@ -296,7 +296,7 @@ fn spire(m: *Map) void {
     m.set(29, 20, .walker);
     m.set(33, 20, .spike);
     m.set(34, 20, .spike);
-    m.platform(29, 36, 17);
+    m.platform(29, 36, 18);
     m.set(32, 16, .shard);
     m.set(39, 18, .moving_h);
     m.wisps(38, 8, 16, 1);

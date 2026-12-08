@@ -1,8 +1,8 @@
 
-## Round 48 - validate and fix the wall-kick glass chimney
+## Round 49 - verify every shard through real movement
 
-Added a scripted chimney route using actual wall-jumps and a dash near the cap. The first trace climbed successfully but stalled below the glass; a dash pulse still could not break it because the glass sat one row above any possible horizontal contact. Moved both glass tiles from row 10 to row 11, into the wall-jump/dash contact plane.
+Completed deterministic coverage for all eight shards. Added running-platform, direct-platform, spring, and wall-kick routes. The running controller targets and settles over the shard instead of holding Right indefinitely. Lowered the Spire's early platform from row 17 to 18 so its running jump is physically reachable; corrected the Causeway test to use a running landing.
 
-The route now completes through wall-kicks, dash destruction, and shard collection. Full result: **768/768 finishes, 0 crashes, 16/16 mechanics checks**, including the Gardens chimney and all three spring-shard routes. Demo remains 20 seconds.
+All **20/20 mechanics checks pass**, including every shard in all four regions, and all **768/768 runs finish with zero crashes**. Expert traces remain zero-death. Demo remains a clean 20 seconds.
 
-Next: add the remaining normal-platform shard pickups to deterministic route checks for complete shard coverage.
+Next: run a final broad seed soak and inspect any remaining rare failures or unusual score distributions.
