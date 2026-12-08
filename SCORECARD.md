@@ -20,11 +20,11 @@ Causes: **15 falls** · **27 damage** · **0 mist**
 
 Run time: mean **18.68 s** · median **18.32 s** · p90 **18.68 s** · longest **2130 ticks**
 
-Mean simulation frame: **2.085 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.082 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
 
 Score: median **2550** · p90 **3400** · best **3800**
 
-Full ANSI render: **374.6 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
+Full ANSI render: **373.7 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -51,45 +51,45 @@ Most frequent death tiles (x, y / samples):
 
 *Ride the machinery above a sea of cloud*
 
-**FINISHABLE** · completion **100.0%** (384/384) · deaths **344** · crashes **0**
+**FINISHABLE** · completion **100.0%** (384/384) · deaths **192** · crashes **0**
 
-Causes: **339 falls** · **5 damage** · **0 mist**
+Causes: **171 falls** · **21 damage** · **0 mist**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 128/128 | 100.0% | 339 |
-| steady | 128/128 | 100.0% | 5 |
+| novice | 128/128 | 100.0% | 190 |
+| steady | 128/128 | 100.0% | 2 |
 | expert | 128/128 | 100.0% | 0 |
 
-Run time: mean **22.43 s** · median **20.25 s** · p90 **28.35 s** · longest **2180 ticks**
+Run time: mean **21.23 s** · median **20.25 s** · p90 **25.35 s** · longest **1685 ticks**
 
-Mean simulation frame: **2.279 µs** · collections/run: **13.4/60 wisps**, **0.03 shards**
+Mean simulation frame: **2.294 µs** · collections/run: **9.6/60 wisps**, **0.03 shards**
 
-Score: median **5150** · p90 **5450** · best **6350**
+Score: median **4150** · p90 **5450** · best **5500**
 
-Full ANSI render: **393.9 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
+Full ANSI render: **392.4 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-All|     .    .  .     .  -.    @.  .       
-F  |     ^    ^  ^     ^  ^^    ^^  ^       
-D  |                             ^          
+All|     .    =  .     :  @.     :. %. :    
+F  |     ^    ^  ^     ^  ^^     ^  ^^      
+D  |                             ^^    ^    
 M  |                                        
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `115,25` — 113
-- `116,25` — 103
 - `92,25` — 64
+- `134,25` — 53
 - `42,25` — 16
-- `118,25` — 10
+- `147,19` — 8
 - `41,25` — 8
 - `81,25` — 8
+- `135,25` — 7
+- `147,20` — 5
 - `24,25` — 5
 - `122,19` — 4
-- `135,25` — 4
 
 ## III - THE UNDERLIGHT
 
@@ -107,11 +107,11 @@ Causes: **20 falls** · **232 damage** · **0 mist**
 
 Run time: mean **21.63 s** · median **22.38 s** · p90 **23.77 s** · longest **1906 ticks**
 
-Mean simulation frame: **2.286 µs** · collections/run: **2.8/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.289 µs** · collections/run: **2.8/53 wisps**, **0.00 shards**
 
 Score: median **3450** · p90 **3700** · best **4200**
 
-Full ANSI render: **421.9 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
+Full ANSI render: **421.6 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -151,11 +151,11 @@ Causes: **146 falls** · **103 damage** · **0 mist**
 
 Run time: mean **21.32 s** · median **22.12 s** · p90 **23.17 s** · longest **1836 ticks**
 
-Mean simulation frame: **2.245 µs** · collections/run: **8.6/58 wisps**, **0.88 shards**
+Mean simulation frame: **2.247 µs** · collections/run: **8.6/58 wisps**, **0.88 shards**
 
 Score: median **4450** · p90 **5750** · best **5750**
 
-Full ANSI render: **386.8 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
+Full ANSI render: **387.5 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -184,7 +184,7 @@ Most frequent death tiles (x, y / samples):
 - Every level finishable: **yes**
 - Overall completion: **100.0%** (1536/1536)
 - Crash/invariant failures: **0**
-- Deterministic mechanics checks: **25/25**
+- Deterministic mechanics checks: **31/31**
   - one-way drop-through: PASS
   - coyote-time jump: PASS
   - wall-kick: PASS
@@ -210,5 +210,11 @@ Most frequent death tiles (x, y / samples):
   - all level data integrity: PASS
   - reduced-motion simulation parity: PASS
   - same-seed deterministic replay: PASS
-- Wall-clock suite time: **0.33 s**
+  - I - THE DRIZZLE GARDENS: PASS
+  - II - THE COPPERWIND CAUSEWAY: PASS
+  - III - THE UNDERLIGHT: PASS
+  - IV - THE AURORA SPIRE: PASS
+  - title frame invariants: PASS
+  - ending frame invariants: PASS
+- Wall-clock suite time: **0.38 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

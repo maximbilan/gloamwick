@@ -32,6 +32,11 @@ pub const EndingStats = struct {
     deaths: u32,
 };
 
+pub const CheckResult = struct {
+    name: []const u8,
+    passed: bool,
+};
+
 pub const Renderer = struct {
     cells: [rows][columns]Cell = undefined,
     storage: [262144]u8 = undefined,
@@ -331,6 +336,37 @@ pub const Renderer = struct {
         self.text(mx, 13, message, color, 17);
         const dx = start + @divTrunc(width - @as(i32, @intCast(detail.len)), 2);
         self.text(dx, 14, detail, 250, 17);
+    }
+
+    fn validateFrame(self: *Renderer, frame: []const u8) bool {
+        if (columns != 100 or rows != 32) return false;
+        if (!std.mem.startsWith(u8, frame, "\x1b[H") or !std.unicode.utf8ValidateSlice(frame)) return false;
+        for (self.cells) |line| for (line) |cell| {
+            if (cell.char > 127) return false;
+            if (cell.char == 0 and cell.text.len == 0) return false;
+            if (!std.unicode.utf8ValidateSlice(cell.text)) return false;
+        };
+        for (2..rows + 1) |row| {
+            var buffer: [24]u8 = undefined;
+            var cursor = util.Buffer.init(&buffer);
+            cursor.print("\x1b[{d};1H", .{row});
+            if (std.mem.indexOf(u8, frame, cursor.slice()) == null) return false;
+        }
+        return true;
+    }
+
+    pub fn mechanicChecks(self: *Renderer) [6]CheckResult {
+        var results: [6]CheckResult = undefined;
+        for (0..4) |level| {
+            var state = game.State.init(level);
+            const frame = self.render(&state, false, false);
+            results[level] = .{ .name = state.map.name, .passed = self.validateFrame(frame) };
+        }
+        const title_frame = self.title(42, 0, .{});
+        results[4] = .{ .name = "title frame invariants", .passed = self.validateFrame(title_frame) };
+        const ending_frame = self.ending(.{ .score = 12345, .ticks = 5432, .wisps = 184, .total_wisps = 224, .shards = 5, .total_shards = 8, .deaths = 0 });
+        results[5] = .{ .name = "ending frame invariants", .passed = self.validateFrame(ending_frame) };
+        return results;
     }
 
     fn encode(self: *Renderer) []const u8 {

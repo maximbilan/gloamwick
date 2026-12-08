@@ -63,8 +63,14 @@ pub fn run(io: std.Io) !void {
     }
     for (threads[0..spawned]) |thread| thread.join();
     const mechanics = game.mechanicChecks();
+    var check_renderer = render.Renderer{};
+    const frame_checks = check_renderer.mechanicChecks();
+    const mechanic_count = mechanics.len + frame_checks.len;
     var mechanic_passes: usize = 0;
     for (mechanics) |check| if (check.passed) {
+        mechanic_passes += 1;
+    };
+    for (frame_checks) |check| if (check.passed) {
         mechanic_passes += 1;
     };
 
@@ -239,8 +245,9 @@ pub fn run(io: std.Io) !void {
     out.print("- Every level finishable: **{s}**\n", .{if (all_finished) "yes" else "NO"});
     out.print("- Overall completion: **{d:.1}%** ({d}/{d})\n", .{ @as(f64, @floatFromInt(grand_wins)) * 100.0 / @as(f64, @floatFromInt(grand_runs)), grand_wins, grand_runs });
     out.print("- Crash/invariant failures: **{d}**\n", .{all_crashes});
-    out.print("- Deterministic mechanics checks: **{d}/{d}**\n", .{ mechanic_passes, mechanics.len });
+    out.print("- Deterministic mechanics checks: **{d}/{d}**\n", .{ mechanic_passes, mechanic_count });
     for (mechanics) |check| out.print("  - {s}: {s}\n", .{ check.name, if (check.passed) "PASS" else "FAIL" });
+    for (frame_checks) |check| out.print("  - {s}: {s}\n", .{ check.name, if (check.passed) "PASS" else "FAIL" });
     out.print("- Wall-clock suite time: **{d:.2} s**\n", .{@as(f64, @floatFromInt(total_ns)) / std.time.ns_per_s});
     out.write("- Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.\n");
     try std.Io.Dir.cwd().writeFile(io, .{ .sub_path = "SCORECARD.md", .data = out.slice() });
@@ -254,7 +261,7 @@ pub fn run(io: std.Io) !void {
         grand_runs,
         all_crashes,
         mechanic_passes,
-        mechanics.len,
+        mechanic_count,
         @as(f64, @floatFromInt(total_ns)) / std.time.ns_per_s,
     });
     try stdout_writer.interface.flush();
