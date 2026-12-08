@@ -16,6 +16,15 @@ const Cell = struct {
     char: u8 = 0,
 };
 
+pub const EndingStats = struct {
+    score: u32,
+    ticks: u64,
+    wisps: u32,
+    total_wisps: u32,
+    shards: u32,
+    total_shards: u32,
+};
+
 pub const Renderer = struct {
     cells: [rows][columns]Cell = undefined,
     storage: [262144]u8 = undefined,
@@ -402,7 +411,7 @@ pub const Renderer = struct {
         return self.encode();
     }
 
-    pub fn ending(self: *Renderer, score: u32, ticks: u64) []const u8 {
+    pub fn ending(self: *Renderer, stats: EndingStats) []const u8 {
         self.screenBase(0, 219);
         for (9..23) |x| self.put(@intCast(x), 5, "·", 183, 17);
         self.putBold(50, 6, "◆", 231, 17);
@@ -410,8 +419,9 @@ pub const Renderer = struct {
         self.put(46, 6, "·", 183, 17);
         self.text(29, 9, "THE DAWN REMEMBERS YOUR NAME", 230, 17);
         self.text(35, 11, "ALL FOUR SKYWAYS REKINDLED", 219, 17);
-        self.number(36, 14, "FINAL SCORE  {d:0>8}", .{score}, 231, 17);
-        self.number(38, 16, "JOURNEY  {d:0>2}:{d:0>2}", .{ ticks / 3600, (ticks / 60) % 60 }, 250, 17);
+        self.number(36, 14, "FINAL SCORE  {d:0>8}", .{stats.score}, 231, 17);
+        self.number(38, 16, "JOURNEY  {d:0>2}:{d:0>2}", .{ stats.ticks / 3600, (stats.ticks / 60) % 60 }, 250, 17);
+        self.number(27, 18, "WISPS {d}/{d}  |  SHARDS {d}/{d}", .{ stats.wisps, stats.total_wisps, stats.shards, stats.total_shards }, 230, 17);
         self.text(24, 19, "Somewhere below, a garden catches the first", 249, 17);
         self.text(34, 20, "gold-edged drop of morning rain.", 249, 17);
         self.text(35, 23, "PRESS ANY KEY TO RETURN", 231, 17);

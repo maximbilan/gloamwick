@@ -1,8 +1,8 @@
 
-## Round 40 - recovery space before the final Spire thorn
+## Round 41 - journey-wide collection summary
 
-Removed the first of two spikes immediately after the final Spire sentry. This leaves a sentry, one clearly readable thorn, and the final spring, but gives players recovery space between the sentry jump and the remaining hazard.
+Reverted unsuccessful moving-platform-aware bot probes and additional Underlight/Spire geometry experiments; their measured results were unchanged or worse. Improved completionist feedback instead: the ending now reports exact wisps and shards gathered across all four levels, alongside score and journey time.
 
-Spire deaths **143 -> 83 (-42.0%)**, damage deaths **79 -> 19**, steady deaths **63 -> 3**. Mean clear improved to **20.02 s**, with zero expert deaths. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains a clean 20 seconds.
+Refactored ending data into a typed stats struct and verified a 100x32 snapshot showing `WISPS 184/224 | SHARDS 5/8`. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
 
-Next: inspect the remaining Spire fall at tile 87 and the Underlight's tile-51 pit with accurate data.
+Next: add per-beacon collection details so players can decide whether to explore before leaving a level.
