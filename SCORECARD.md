@@ -20,11 +20,11 @@ Causes: **17 falls** · **30 damage** · **0 mist**
 
 Run time: mean **18.78 s** · median **18.32 s** · p90 **18.68 s** · longest **2447 ticks**
 
-Mean simulation frame: **2.085 µs** · collections/run: **3.5/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.084 µs** · collections/run: **3.5/53 wisps**, **0.00 shards**
 
 Score: median **2550** · p90 **3400** · best **3800**
 
-Full ANSI render: **375.7 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
+Full ANSI render: **371.9 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -68,7 +68,7 @@ Mean simulation frame: **2.304 µs** · collections/run: **10.5/60 wisps**, **0.
 
 Score: median **4300** · p90 **5450** · best **5450**
 
-Full ANSI render: **394.4 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
+Full ANSI render: **390.5 µs/frame** · mean encoded frame: **12045 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -112,7 +112,7 @@ Mean simulation frame: **2.306 µs** · collections/run: **2.7/53 wisps**, **0.0
 
 Score: median **3450** · p90 **3700** · best **4000**
 
-Full ANSI render: **424.1 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
+Full ANSI render: **419.7 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -152,11 +152,11 @@ Causes: **182 falls** · **111 damage** · **0 mist**
 
 Run time: mean **21.72 s** · median **22.12 s** · p90 **24.48 s** · longest **1886 ticks**
 
-Mean simulation frame: **2.240 µs** · collections/run: **8.4/58 wisps**, **0.94 shards**
+Mean simulation frame: **2.241 µs** · collections/run: **8.4/58 wisps**, **0.94 shards**
 
 Score: median **4450** · p90 **5750** · best **5750**
 
-Full ANSI render: **389.2 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
+Full ANSI render: **385.3 µs/frame** · mean encoded frame: **11639 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 

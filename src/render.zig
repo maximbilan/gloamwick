@@ -233,7 +233,7 @@ pub const Renderer = struct {
                 self.put(px - p.facing, py, "•", 159, 16);
             }
             self.put(px - p.facing, py, if (@abs(p.vx) > 5) "∙" else "·", 117, 16);
-            const body = if (p.dash_time != 0) "✦" else if (p.land_timer != 0) "●" else if (p.on_ground) "◆" else "◇";
+            const body = if (p.dash_time != 0) "◉" else if (p.land_timer != 0) "●" else if (p.on_ground) "◆" else "◇";
             if (p.invulnerable != 0) {
                 const shield_bg = skyColor(state.map.theme, @intCast(std.math.clamp(py - world_top, 0, world_height - 1)));
                 self.put(px - 1, py, "(", 117, shield_bg);
