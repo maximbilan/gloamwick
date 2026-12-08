@@ -218,6 +218,12 @@ pub const Renderer = struct {
             }
             self.put(px - p.facing, py, if (@abs(p.vx) > 5) "∙" else "·", 117, 16);
             const body = if (p.dash_time != 0) "✦" else if (p.land_timer != 0) "●" else if (p.on_ground) "◆" else "◇";
+            if (p.invulnerable != 0) {
+                const shield_bg = skyColor(state.map.theme, @intCast(std.math.clamp(py - world_top, 0, world_height - 1)));
+                self.put(px - 1, py, "(", 117, shield_bg);
+                self.put(px + 1, py, ")", 117, shield_bg);
+                self.put(px, py - 1, "·", 230, shield_bg);
+            }
             self.putBold(px, py, body, 231, 16);
             self.put(px, py + 1, if (p.land_timer != 0) "–" else if (p.on_ground and @abs(p.vx) > 4) "¨" else " ", 159, 16);
             if (p.on_ground and @abs(p.vx) < 3 and state.tick % 90 < 15) self.put(px + 1, py - 1, "·", 230, skyColor(state.map.theme, @intCast(std.math.clamp(py - world_top - 1, 0, world_height - 1))));

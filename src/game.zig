@@ -343,6 +343,9 @@ pub const State = struct {
         self.hearts = 3;
         self.dead_timer = 0;
         self.shake = 0;
+        const max_camera = @as(i32, @intCast(self.map.length)) * unit - 100 * unit;
+        self.camera_x = std.math.clamp(self.checkpoint_x - 31 * unit, 0, @max(0, max_camera));
+        self.camera_y = 0;
     }
 
     fn kill(self: *State) void {
@@ -861,7 +864,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [11]MechanicResult {
+pub fn mechanicChecks() [12]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -960,6 +963,12 @@ pub fn mechanicChecks() [11]MechanicResult {
     spike.step(.{});
     const spike_passed = spike.hearts == 2 and spike.deaths == 0 and spike.player.invulnerable != 0;
 
+    var respawn = State.init(0);
+    respawn.camera_x = 100 * unit;
+    respawn.dead_timer = 1;
+    respawn.step(.{});
+    const respawn_passed = respawn.player.invulnerable != 0 and respawn.camera_x < 10 * unit;
+
     return .{
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
@@ -972,5 +981,6 @@ pub fn mechanicChecks() [11]MechanicResult {
         .{ .name = "moving-platform carry", .passed = carry_passed },
         .{ .name = "one-way upward passage", .passed = upward_passed },
         .{ .name = "spike damage and invulnerability", .passed = spike_passed },
+        .{ .name = "checkpoint camera respawn", .passed = respawn_passed },
     };
 }
