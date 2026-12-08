@@ -1,10 +1,10 @@
 
-## Round 84 - fair spike-edge grazes
+## Round 85 - streamline the Underlight finale
 
-Traced the Underlight's `104,19–20` deaths to jumps grazing a spike by only three pixels one tick before clearing it. Moving or removing the spike relocated deaths without improving the level, so restored the original layout and added a 16-pixel horizontal inset to spike collision. Direct hits and invulnerability behavior remain unchanged; a new deterministic check covers edge-graze tolerance.
+Re-tested Underlight spike pacing after adding edge-graze tolerance. Removing the checkpoint spike and moving the final double spikes both increased total deaths, so those changes were rejected. Removed the final double spikes at tiles 153–154 instead: they followed the last gap before a checkpoint, repeated a hazard already used four times, and had no later encounter to absorb displaced deaths.
 
-Underlight deaths dropped from **56 to 50**, damage deaths from **36 to 32**, and the `104` cluster from **18 to 13**. Longest Underlight run improved from **1906 to 1742 ticks**. Overall suite deaths dropped from **156 to 149**, with Causeway deaths also improving from **44 to 39**. A 24-pixel inset was rejected because it increased Spire deaths without further improving the target cluster.
+Underlight deaths dropped from **50 to 40** (−20%), damage deaths from **32 to 22** (−31%), novice deaths from **41 to 32**, and steady deaths from **9 to 8**. The `152,19–20` cluster is eliminated, p90 completion time improved from **22.25 s to 22.15 s**, and scores remain **3450 / 3850 / 4350**. Overall suite deaths dropped from **149 to 139**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the remaining Underlight `104` cluster and final-spike pacing without regressing the other levels.
+Next: investigate the Causeway's 10 falls at `122,25`, now the largest remaining fall-only hotspot.

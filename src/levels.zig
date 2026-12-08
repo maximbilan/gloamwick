@@ -270,8 +270,6 @@ fn underlight(m: *Map) void {
     m.set(131, 20, .floater);
     m.set(136, 20, .checkpoint);
     m.wisps(139, 7, 16, 1);
-    m.set(153, 20, .spike);
-    m.set(154, 20, .spike);
     m.set(158, 20, .checkpoint);
     m.set(164, 20, .exit);
 }
