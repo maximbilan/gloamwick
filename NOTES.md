@@ -1,8 +1,8 @@
 
-## Round 71 - reduced-motion simulation parity
+## Round 72 - same-seed deterministic replay
 
-Added a 600-tick parity check with identical inputs in normal and reduced-motion instances. Player position/velocity, map tiles, entity activity/positions, score, deaths, and collectibles all match exactly. This proves the accessibility toggle is display-only.
+Added independent same-seed replay verification for the Causeway. Completion, crash state, ticks, deaths, score, collectibles, furthest position, combined heat, and every exact death-tile count match. This strengthens the reproducibility guarantee behind bot reports and snapshots.
 
-Full suite: **1536/1536 finishes, 0 crashes, 24/24 mechanics checks**. Demo remains 20 seconds.
+Full suite: **1536/1536 finishes, 0 crashes, 25/25 mechanics checks**. Demo remains 20 seconds.
 
-Next: add equivalent deterministic replay verification for identical bot seeds.
+Next: add renderer invariants for row/column counts and valid UTF-8 output to the automated checks.

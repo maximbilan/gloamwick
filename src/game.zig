@@ -998,6 +998,18 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
+fn seededReplayPassed() bool {
+    const a = simulate(1, .steady, 0x51ed1234, 2400);
+    const b = simulate(1, .steady, 0x51ed1234, 2400);
+    if (a.finished != b.finished or a.crashed != b.crashed or a.ticks != b.ticks or a.deaths != b.deaths) return false;
+    if (a.score != b.score or a.wisps != b.wisps or a.shards != b.shards or a.furthest_x != b.furthest_x) return false;
+    for (0..40) |i| if (a.death_heat[i] != b.death_heat[i]) return false;
+    for (0..death_rows) |y| for (0..levels.width) |x| {
+        if (a.death_tiles[y][x] != b.death_tiles[y][x]) return false;
+    };
+    return true;
+}
+
 fn reducedMotionPassed() bool {
     var normal = State.init(0);
     var reduced = State.init(0);
@@ -1040,7 +1052,7 @@ fn levelDataPassed() bool {
     return true;
 }
 
-pub fn mechanicChecks() [24]MechanicResult {
+pub fn mechanicChecks() [25]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1187,5 +1199,6 @@ pub fn mechanicChecks() [24]MechanicResult {
         .{ .name = "shard light restoration", .passed = heal_passed },
         .{ .name = "all level data integrity", .passed = levelDataPassed() },
         .{ .name = "reduced-motion simulation parity", .passed = reducedMotionPassed() },
+        .{ .name = "same-seed deterministic replay", .passed = seededReplayPassed() },
     };
 }
