@@ -1,8 +1,8 @@
 
-## Round 61 - give the chimney-to-beacon sequence time on film
+## Round 62 - latest-death route marker
 
-Moved the demo opening to tile 132, leaving enough time for wall-kicks, glass-breaking, shard pickup, and the beacon rank panel before the first wipe. The film now shows `shards 1/1` for 47 frames and includes multiple A-rank panels instead of cutting away immediately after pickup.
+Added a red × to the route bar at the current level's latest death position. It coexists with the player and uncollected-shard markers and never hides the player position. This gives immediate retry guidance without another overlay.
 
-Full suite remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains a clean 20 seconds.
+Full suite remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains 20 seconds.
 
-Next: review whether the other three demo scenes reach their intended highlights before their transitions.
+Next: add a compact legend for the route bar's player, shard, and death markers.

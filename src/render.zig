@@ -283,6 +283,11 @@ pub const Renderer = struct {
             const marker = @as(usize, location.x) * (bar_width - 1) / state.map.length;
             if (marker != progress) self.put(23 + @as(i32, @intCast(marker)), 30, "◆", 213, 16);
         }
+        if (state.deaths != 0) {
+            const death_tile: usize = @intCast(@max(0, @divTrunc(state.last_death_x, game.unit)));
+            const marker = @min(state.map.length - 1, death_tile) * (bar_width - 1) / state.map.length;
+            if (marker != progress) self.put(23 + @as(i32, @intCast(marker)), 30, "×", 203, 16);
+        }
         self.text(2, 31, if (demo) "Autonomous courier | deterministic 60 Hz simulation" else if (state.reduce_motion) "Reduced motion | M restores screen shake" else "Carry the last light. Every checkpoint rekindles you.", state.map.theme.accent, 16);
         self.text(80, 31, "100x32 | 256 colours", 240, 16);
     }
