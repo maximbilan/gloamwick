@@ -1,8 +1,8 @@
 
-## Round 4 - one-way routes and verified movement mechanics
+## Round 5 - telegraphed sentries and dash combat
 
-Added one-way platforms and S+SPACE drop-through, including an optional wall-kick chimney with a shard near the Gardens exit. Kept main-route spring ceilings solid after traces showed that changing them altered traversal, and moved optional geometry away from enemy encounters. Added a raised thin platform to the Spire's wind gap, cutting its expert trace from six deaths to one.
+Added gloam sentries to all four regions. A sentry wakes within 22 tiles, flashes for 30 ticks, then fires a slow mote that expires after four seconds or on terrain. Motes can be jumped or dashed through; sentries can be stomped or dashed. Dashing into any shade now defeats it and restores dash, making dash an offensive choice as well as traversal. Projectiles clear on checkpoint respawn to prevent cheap deaths.
 
-The playtest command now also checks drop-through, coyote time, wall-kicks, air-dash state, and checkpoint column crossing. Current scorecard: **192/192 finishes, 0 crashes, 5/5 mechanics checks**. All four expert traces complete; the demo remains a clean 20 seconds.
+Added a deterministic sentry-cycle mechanics check and taught bots to jump incoming shots. Current scorecard: **192/192 finishes, 0 crashes, 6/6 mechanics checks**. The 20-second demo still exits cleanly and its final Spire scene includes a sentry.
 
-Next: add a second enemy behavior with readable telegraphs, while preserving the fully passing suite.
+Next: improve presentation with a proper opening title, richer region scenery, and a satisfying final completion screen.

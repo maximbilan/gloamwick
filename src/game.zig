@@ -35,7 +35,7 @@ pub const Player = struct {
     invulnerable: u16 = 0,
 };
 
-pub const EntityKind = enum { walker, floater, moving_h, moving_v };
+pub const EntityKind = enum { walker, floater, sentry, moving_h, moving_v };
 pub const Entity = struct {
     kind: EntityKind,
     active: bool = true,
@@ -59,6 +59,14 @@ pub const Particle = struct {
     color: u8 = 255,
 };
 
+pub const Projectile = struct {
+    active: bool = false,
+    x: i32 = 0,
+    y: i32 = 0,
+    vx: i32 = 0,
+    life: u16 = 0,
+};
+
 pub const State = struct {
     map: levels.Map,
     level_index: usize,
@@ -66,6 +74,7 @@ pub const State = struct {
     entities: [max_entities]Entity = undefined,
     entity_count: usize = 0,
     particles: [48]Particle = std.mem.zeroes([48]Particle),
+    projectiles: [24]Projectile = std.mem.zeroes([24]Projectile),
     tick: u64 = 0,
     score: u32 = 0,
     wisps: u16 = 0,
@@ -109,15 +118,16 @@ pub const State = struct {
                         state.checkpoint_y = state.player.y;
                         state.map.tiles[y][x] = .empty;
                     },
-                    .walker, .floater, .moving_h, .moving_v => {
+                    .walker, .floater, .sentry, .moving_h, .moving_v => {
                         if (state.entity_count < max_entities) {
                             const kind: EntityKind = switch (marker) {
                                 .walker => .walker,
                                 .floater => .floater,
+                                .sentry => .sentry,
                                 .moving_h => .moving_h,
                                 else => .moving_v,
                             };
-                            const ey = if (kind == .walker)
+                            const ey = if (kind == .walker or kind == .sentry)
                                 @as(i32, @intCast(y + 1)) * unit - 190
                             else
                                 @as(i32, @intCast(y)) * unit;
@@ -208,6 +218,7 @@ pub const State = struct {
             const old_x = e.x;
             const old_y = e.y;
             switch (e.kind) {
+                .sentry => e.direction = if (self.player.x < e.x) -1 else 1,
                 .moving_h => e.x = e.ox + @divTrunc(triangle(self.tick, e.phase) * 3 * unit, 60),
                 .moving_v => e.y = e.oy - @divTrunc(triangle(self.tick, e.phase) * 3 * unit, 60),
                 .floater => e.y = e.oy - @divTrunc(triangle(self.tick, e.phase) * unit, 60),
@@ -224,8 +235,35 @@ pub const State = struct {
         }
     }
 
+    fn updateProjectiles(self: *State) void {
+        for (&self.projectiles) |*shot| {
+            if (!shot.active) continue;
+            shot.x += shot.vx;
+            if (shot.life == 0 or self.solidPixel(shot.x, shot.y)) {
+                shot.active = false;
+            } else shot.life -= 1;
+        }
+        for (self.entities[0..self.entity_count]) |*e| {
+            if (!e.active or e.kind != .sentry) continue;
+            if (@abs(self.player.x - e.x) > 22 * unit) continue;
+            if ((self.tick + e.phase) % 180 != 0) continue;
+            for (&self.projectiles) |*shot| {
+                if (shot.active) continue;
+                shot.* = .{
+                    .active = true,
+                    .x = e.x + 95,
+                    .y = e.y + 65,
+                    .vx = e.direction * 11,
+                    .life = 240,
+                };
+                break;
+            }
+        }
+    }
+
     fn respawn(self: *State) void {
         self.player = .{ .x = self.checkpoint_x, .y = self.checkpoint_y, .invulnerable = 75 };
+        self.projectiles = std.mem.zeroes([24]Projectile);
         self.hearts = 3;
         self.dead_timer = 0;
         self.shake = 0;
@@ -402,19 +440,32 @@ pub const State = struct {
     fn enemyCollisions(self: *State) void {
         const p = &self.player;
         for (self.entities[0..self.entity_count]) |*e| {
-            if (!e.active or (e.kind != .walker and e.kind != .floater)) continue;
-            const ew: i32 = if (e.kind == .walker) 190 else 170;
-            const eh: i32 = if (e.kind == .walker) 190 else 150;
+            if (!e.active or (e.kind != .walker and e.kind != .floater and e.kind != .sentry)) continue;
+            const ew: i32 = if (e.kind == .walker or e.kind == .sentry) 190 else 170;
+            const eh: i32 = if (e.kind == .walker or e.kind == .sentry) 190 else 150;
             if (p.x + player_w <= e.x or p.x >= e.x + ew or p.y + player_h <= e.y or p.y >= e.y + eh) continue;
-            if (p.vy > 8 and p.y + player_h - p.vy <= e.y + 55) {
+            if (p.dash_time != 0 or (p.vy > 8 and p.y + player_h - p.vy <= e.y + 55)) {
                 e.active = false;
-                p.vy = -42;
+                if (p.dash_time == 0) p.vy = -42 else p.dash_time = 0;
                 p.dash_ready = true;
                 self.score += 200;
                 self.spawnParticles(e.x + @divTrunc(ew, 2), e.y + @divTrunc(eh, 2), 175, 12, 9);
             } else {
                 self.hurt(if (p.x < e.x) -1 else 1);
             }
+        }
+    }
+
+    fn projectileCollisions(self: *State) void {
+        const p = &self.player;
+        for (&self.projectiles) |*shot| {
+            if (!shot.active) continue;
+            if (p.x + player_w <= shot.x - 35 or p.x >= shot.x + 35 or p.y + player_h <= shot.y - 35 or p.y >= shot.y + 35) continue;
+            shot.active = false;
+            if (p.dash_time != 0) {
+                self.score += 50;
+                self.spawnParticles(shot.x, shot.y, 213, 6, 5);
+            } else self.hurt(if (shot.vx > 0) 1 else -1);
         }
     }
 
@@ -429,6 +480,7 @@ pub const State = struct {
             return;
         }
         self.updateEntities();
+        self.updateProjectiles();
         const p = &self.player;
         if (p.riding) |index| {
             if (index < self.entity_count and self.entities[index].active) {
@@ -505,6 +557,7 @@ pub const State = struct {
         self.moveY(old_bottom);
         self.interactions();
         self.enemyCollisions();
+        self.projectileCollisions();
         self.previous_dash = input.dash;
 
         const target_x = p.x - 36 * unit + p.facing * 5 * unit;
@@ -570,8 +623,12 @@ pub const Bot = struct {
         }
         var enemy_ahead = false;
         for (state.entities[0..state.entity_count]) |e| {
-            if (!e.active or (e.kind != .walker and e.kind != .floater)) continue;
+            if (!e.active or (e.kind != .walker and e.kind != .floater and e.kind != .sentry)) continue;
             if (e.x > p.x and e.x - p.x < 2 * unit and @abs(e.y - p.y) < 2 * unit) enemy_ahead = true;
+        }
+        for (state.projectiles) |shot| {
+            if (!shot.active) continue;
+            if (shot.x > p.x and shot.x - p.x < 4 * unit and @abs(shot.y - p.y - player_h / 2) < unit) enemy_ahead = true;
         }
         if ((p.on_ground or p.coyote != 0) and (!floor_ahead or wall_ahead or danger or enemy_ahead)) wants_jump = true;
         if (!p.on_ground and p.touch_wall != 0 and p.vy > 0) wants_jump = true;
@@ -663,7 +720,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [5]MechanicResult {
+pub fn mechanicChecks() [6]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -704,11 +761,26 @@ pub fn mechanicChecks() [5]MechanicResult {
     checkpoint.step(.{});
     const checkpoint_passed = checkpoint.checkpoint_x == 79 * unit;
 
+    var sentry = State.init(0);
+    sentry.entity_count = 1;
+    sentry.entities[0] = .{
+        .kind = .sentry,
+        .x = sentry.player.x + 5 * unit,
+        .y = sentry.player.y,
+        .ox = sentry.player.x + 5 * unit,
+        .oy = sentry.player.y,
+        .phase = 179,
+    };
+    sentry.step(.{});
+    var shot_spawned = false;
+    for (sentry.projectiles) |shot| if (shot.active) { shot_spawned = true; };
+
     return .{
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
         .{ .name = "wall-kick", .passed = wall_passed },
         .{ .name = "air-dash state", .passed = dash_passed },
         .{ .name = "checkpoint column crossing", .passed = checkpoint_passed },
+        .{ .name = "sentry projectile cycle", .passed = shot_spawned },
     };
 }

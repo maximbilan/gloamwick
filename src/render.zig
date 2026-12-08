@@ -85,7 +85,7 @@ pub const Renderer = struct {
         const theme = state.map.theme;
         const bg = skyColor(theme, wy);
         switch (t) {
-            .empty, .spawn, .walker, .floater, .moving_h, .moving_v => {},
+            .empty, .spawn, .walker, .floater, .sentry, .moving_h, .moving_v => {},
             .stone => {
                 const above = if (wy == 0) levels.Tile.empty else state.map.tiles[wy - 1][wx];
                 if (above != .stone and above != .brick)
@@ -133,10 +133,22 @@ pub const Renderer = struct {
                     self.put(ex + e.direction, ey, "·", 245, skyColor(state.map.theme, @intCast(@max(0, ey - world_top))));
                 },
                 .floater => self.put(ex, ey, "⌁", 168, skyColor(state.map.theme, @intCast(@max(0, ey - world_top)))),
+                .sentry => {
+                    const charging = (state.tick + e.phase) % 180 > 150 and @abs(state.player.x - e.x) < 22 * game.unit;
+                    self.putBold(ex, ey, "Ψ", if (charging) 226 else 177, skyColor(state.map.theme, @intCast(@max(0, ey - world_top))));
+                    if (charging) self.put(ex + e.direction, ey - 1, "•", 213, skyColor(state.map.theme, @intCast(@max(0, ey - world_top - 1))));
+                },
                 .moving_h, .moving_v => {
                     for (0..3) |i| self.put(ex + @as(i32, @intCast(i)), ey, "▄", 222, 238);
                 },
             }
+        }
+        for (state.projectiles) |shot| {
+            if (!shot.active) continue;
+            const sx = @divTrunc(shot.x, game.unit) - @divTrunc(camera, game.unit);
+            const sy = world_top + @divTrunc(shot.y, game.unit);
+            self.put(sx - (if (shot.vx > 0) @as(i32, 1) else -1), sy, "·", 177, 16);
+            self.putBold(sx, sy, "•", 213, 16);
         }
         for (state.particles) |p| {
             if (!p.active) continue;

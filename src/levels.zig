@@ -20,6 +20,7 @@ pub const Tile = enum(u8) {
     spawn,
     walker,
     floater,
+    sentry,
     moving_h,
     moving_v,
 };
@@ -123,7 +124,7 @@ fn garden(m: *Map) void {
     m.set(93, 20, .spike);
     m.set(94, 20, .spike);
     m.wisps(101, 7, 16, 1);
-    m.set(110, 20, .walker);
+    m.set(110, 20, .sentry);
     m.set(121, 20, .floater);
     m.platform(114, 120, 17);
     m.set(117, 16, .wisp);
@@ -169,7 +170,7 @@ fn causeway(m: *Map) void {
     m.row(48, 51, 19, .wind_right);
     m.wisps(51, 9, 17, 1);
     m.set(58, 20, .checkpoint);
-    m.set(64, 20, .walker);
+    m.set(64, 20, .sentry);
     m.set(68, 20, .spike);
     m.set(69, 20, .spike);
     m.set(74, 18, .moving_h);
@@ -247,7 +248,7 @@ fn underlight(m: *Map) void {
     m.wisps(92, 7, 16, 1);
     m.set(101, 20, .checkpoint);
     m.set(105, 20, .spike);
-    m.set(109, 20, .walker);
+    m.set(109, 20, .sentry);
     m.row(109, 115, 18, .oneway);
     m.set(112, 17, .shard);
     m.wisps(117, 7, 15, 1);
@@ -304,7 +305,7 @@ fn spire(m: *Map) void {
     m.wisps(82, 8, 16, 1);
     m.set(94, 20, .spike);
     m.set(95, 20, .spike);
-    m.set(99, 20, .walker);
+    m.set(99, 20, .sentry);
     m.platform(98, 105, 17);
     m.set(101, 16, .wisp);
     m.set(107, 18, .moving_h);
@@ -315,7 +316,7 @@ fn spire(m: *Map) void {
     m.platform(128, 134, 15);
     m.wisps(128, 7, 13, 1);
     m.set(135, 20, .checkpoint);
-    m.set(139, 20, .walker);
+    m.set(139, 20, .sentry);
     m.set(143, 20, .spike);
     m.set(144, 20, .spike);
     m.set(149, 20, .spring);
