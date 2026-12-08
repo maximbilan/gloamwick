@@ -1,8 +1,8 @@
 
-## Round 59 - consistency and clean dual-mode builds
+## Round 60 - show the wall-kick chimney in the demo
 
-Updated help to the 1,536-run suite and aligned trace/watch limits with the 90-second playtest allowance. Applied canonical `zig fmt`; formatting checks now pass.
+Added a demo-only chimney controller using actual wall-kicks and dash pulses, then moved the opening scene from the level start to tile 126 so the climb has time to complete. Scored bots and normal keyboard play are unchanged.
 
-Deleted generated outputs and verified clean Debug and ReleaseFast builds, test steps, expert traces, full playtests, and timed demos. Both modes report **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Debug suite time is 0.32 seconds, ReleaseFast 0.03 seconds, and both demos exit at 20 seconds.
+Verified the film contains `shards 1/1`, proving the demo earns the chimney reward rather than merely displaying its geometry. Full suite remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**, and the demo exits at 20 seconds.
 
-Next: continue with any remaining player-facing weakness; the required build and test paths are stable.
+Next: ensure the opening demo scene also preserves a clear view of the glass break and final rank panel.

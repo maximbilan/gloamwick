@@ -170,7 +170,7 @@ fn updateBestView(state: *game.State, best: Best) void {
 
 fn demoScene(level: usize) game.State {
     var state = game.State.init(level);
-    const starts = [4]i32{ 2, 80, 98, 134 };
+    const starts = [4]i32{ 126, 80, 98, 134 };
     const start = starts[level];
     if (start > 2) {
         state.player.x = start * game.unit;

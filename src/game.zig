@@ -746,6 +746,7 @@ pub const Bot = struct {
     retry_x: i32 = 0,
     recovering: bool = false,
     collects: bool = false,
+    chimney_direction: i32 = 0,
 
     pub fn init(skill: Skill, seed: u32) Bot {
         return .{ .skill = skill, .rng = seed | 1 };
@@ -772,6 +773,20 @@ pub const Bot = struct {
             return .{};
         }
         const p = state.player;
+        if (self.collects and state.level_index == 0 and state.map.tiles[10][140] == .shard and p.x > 136 * unit and p.x < 143 * unit) {
+            if (p.touch_wall != 0) {
+                self.chimney_direction = -p.touch_wall;
+            } else if (p.on_ground or self.chimney_direction == 0) {
+                self.chimney_direction = if (p.x < 140 * unit) 1 else -1;
+            }
+            return .{
+                .left = self.chimney_direction < 0,
+                .right = self.chimney_direction > 0,
+                .jump = true,
+                .jump_pressed = p.on_ground or p.touch_wall != 0,
+                .dash = p.y < 12 * unit and p.dash_ready and state.tick % 6 == 0,
+            };
+        }
         if (self.recovering and p.x > self.retry_x + 3 * unit) self.recovering = false;
         const learning = self.recovering and p.x > self.retry_x - 6 * unit;
         const interval: u64 = if (learning) 1 else switch (self.skill) {
