@@ -66,7 +66,7 @@ wisps and shards, reach the end, get a rank.
 | Machine | AWS `c8g.16xlarge`: 64 Graviton4 cores, 128 GB |
 | Time | 180 minutes, 31 rounds, 8 December 2026 |
 | Result | 2,808 lines of Zig, standard library only, 100 commits |
-| Cost | about $93 in model tokens and $8.50 of compute |
+| Cost | $92.51 in model tokens (1,495 calls) and about $8.50 of compute |
 
 A bash loop was the clock ([`harness/keeper/keeper.sh`](harness/keeper/keeper.sh)). Each round was one
 headless run of the agent, capped at 40 minutes. When a run ended, the loop started the next one with
@@ -81,7 +81,34 @@ the latest commit was built and its `--demo` recorded as text frames, for the ti
 | 2:00 | 73 | 2,751 | Verify same seed deterministic replay |
 | 3:00 | 100 | 2,808 | Add recovery to the Gardens late gap |
 
-What stood out:
+## The self-improvement loop
+
+The brief ([`TASK.md`](TASK.md)) asks for rounds: read `NOTES.md` and `SCORECARD.md`, play the game, pick the
+single weakest thing ("broken, unfair, boring, ugly, or slow"), fix it, check that the build, the demo and
+the playtest still work, commit, update the notes. "When you think you're done, you aren't."
+
+- **The measurement came first.** The first commit, 5 minutes in, was 1,901 lines including the parallel
+  bot playtester.
+- **The measurement improved too:** 768 bot runs per check by minute 30, 1,536 by 1 h 30, then same-seed
+  replay checks.
+- **259 playtest runs in 3 hours**, about one every 40 seconds, inside 1,770 tool calls (611 shell commands,
+  583 edits, 124 file writes).
+- **It optimized what the bots can see.** Bots can tell broken and unfair, not boring or ugly, so the last
+  hour went to recovery platforms, fewer spikes and forgiving spike grazes.
+
+## The money
+
+| | |
+|---|---|
+| Re-reading its own context (401 million cached tokens) | $80.14 |
+| Writing, code and thinking included (396 thousand output tokens) | $7.92 |
+| Cache writes and uncached input | $4.45 |
+| The 64-core machine (average CPU 0.35%) | about $8.50 |
+
+About 1,000 tokens read for every token written. Without prompt caching the same run would have cost about
+$1,600. By hour: $28, $38, $26, for 2,464, 287 and 57 net new lines of Zig.
+
+## What stood out
 
 - **Most of the game existed by minute 15**, all four levels included. The code stopped growing after about
   2 h 15 min.
