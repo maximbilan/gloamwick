@@ -91,8 +91,11 @@ the playtest still work, commit, update the notes. "When you think you're done, 
   bot playtester.
 - **The measurement improved too:** 768 bot runs per check by minute 30, 1,536 by 1 h 30, then same-seed
   replay checks.
-- **259 playtest runs in 3 hours**, about one every 40 seconds, inside 1,770 tool calls (611 shell commands,
-  583 edits, 124 file writes).
+- **259 playtest runs in 3 hours**, about one every 40 seconds, inside 1,725 tool calls (611 shell commands,
+  564 edits, 124 file writes).
+- **The scores:** at minute 5 the bots finished 22% of their runs with about 15 deaths per run; by minute 12,
+  100%. It then made the test harder (768 runs per check at minute 28, 1,536 at 1 h 30) and ended at 23 deaths
+  in 1,536 runs, 0.015 per run.
 - **It optimized what the bots can see.** Bots can tell broken and unfair, not boring or ugly, so the last
   hour went to recovery platforms, fewer spikes and forgiving spike grazes.
 
@@ -116,7 +119,7 @@ $1,600. By hour: $28, $38, $26, for 2,464, 287 and 57 net new lines of Zig.
   runs per check on 64 cores, and writes a scorecard with deaths by cause and a death heatmap.
 - **Then it optimized the scorecard.** The last hour is mostly levels getting easier ("Add recovery to the
   Spire vertical gap", "Remove the redundant final Spire spike"). Bot deaths on the first level went from
-  75 in 192 runs at the 1-hour mark to 22 in 384 at the end. Every bot finishes every level.
+  75 in 192 runs at the 1-hour mark to 8 in 384 at the end. Every bot finishes every level.
 - **The first two hours were three rounds**: it never stopped on its own and was cut off by the 40-minute cap
   each time. After a fresh session at 2:00 it declared itself done 27 times in the last hour, about every two
   minutes, and the clock sent it back each time.
