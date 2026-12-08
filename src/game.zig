@@ -998,6 +998,28 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
+fn reducedMotionPassed() bool {
+    var normal = State.init(0);
+    var reduced = State.init(0);
+    reduced.reduce_motion = true;
+    var bot = Bot.init(.expert, 0x715517);
+    for (0..600) |_| {
+        const input = bot.input(&normal);
+        normal.step(input);
+        reduced.step(input);
+        if (normal.player.x != reduced.player.x or normal.player.y != reduced.player.y or normal.player.vx != reduced.player.vx or normal.player.vy != reduced.player.vy) return false;
+        if (normal.score != reduced.score or normal.deaths != reduced.deaths or normal.wisps != reduced.wisps or normal.shards != reduced.shards) return false;
+        if (normal.entity_count != reduced.entity_count) return false;
+        for (normal.entities[0..normal.entity_count], reduced.entities[0..reduced.entity_count]) |a, b| {
+            if (a.active != b.active or a.x != b.x or a.y != b.y) return false;
+        }
+        for (0..levels.height) |y| for (0..levels.width) |x| {
+            if (normal.map.tiles[y][x] != reduced.map.tiles[y][x]) return false;
+        };
+    }
+    return true;
+}
+
 fn levelDataPassed() bool {
     for (0..4) |level| {
         const state = State.init(level);
@@ -1018,7 +1040,7 @@ fn levelDataPassed() bool {
     return true;
 }
 
-pub fn mechanicChecks() [23]MechanicResult {
+pub fn mechanicChecks() [24]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1164,5 +1186,6 @@ pub fn mechanicChecks() [23]MechanicResult {
         .{ .name = "Spire running-platform shard", .passed = jumpShardPassed(3, 27, true) },
         .{ .name = "shard light restoration", .passed = heal_passed },
         .{ .name = "all level data integrity", .passed = levelDataPassed() },
+        .{ .name = "reduced-motion simulation parity", .passed = reducedMotionPassed() },
     };
 }

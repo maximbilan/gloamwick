@@ -1,8 +1,8 @@
 
-## Round 70 - level-data integrity checks
+## Round 71 - reduced-motion simulation parity
 
-Added structural validation for every region: exactly one exit, at least one checkpoint, bounded level length, entity capacity, nonempty wisp data, and shard totals matching their route-marker metadata. This protects future level edits from silent structural regressions.
+Added a 600-tick parity check with identical inputs in normal and reduced-motion instances. Player position/velocity, map tiles, entity activity/positions, score, deaths, and collectibles all match exactly. This proves the accessibility toggle is display-only.
 
-Full suite: **1536/1536 finishes, 0 crashes, 23/23 mechanics checks**. Demo remains 20 seconds.
+Full suite: **1536/1536 finishes, 0 crashes, 24/24 mechanics checks**. Demo remains 20 seconds.
 
-Next: add deterministic verification that reduced motion leaves simulation results byte-for-byte unchanged.
+Next: add equivalent deterministic replay verification for identical bot seeds.
