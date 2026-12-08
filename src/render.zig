@@ -268,7 +268,7 @@ pub const Renderer = struct {
             if (px >= 12 and px < 28) tip = "Hold SPACE to rise higher. A late edge-jump still counts.";
             if (px >= 28 and px < 50) tip = "Thorns cost one light. Jump them; press X in the air to dash.";
             if (px >= 50 and px < 75) tip = "Amber springs throw you high. Stomping shades restores dash too.";
-            if (px >= 132 and px < 146) tip = "Bonus chimney: wall-kick upward, then dash the glass. S+SPACE drops thin floors.";
+            if (px >= 132 and px < 146) tip = "Wall-kick up; dash glass. Shard heals. S+SPACE drops thin floors.";
         }
         self.text(2, 29, tip, 249, 16);
         self.text(2, 30, "DASH ", if (state.player.dash_ready) 117 else 238, 16);
@@ -403,7 +403,7 @@ pub const Renderer = struct {
         self.put(46, 14 + bob, "·", 75, 17);
         self.text(27, 17, "The skyways have forgotten the dawn.", 250, 17);
         self.text(23, 19, "Guide Nix through rain, rust, roots and aurora.", 249, 17);
-        self.text(30, 20, "Rekindle every checkpoint. Carry the light.", 249, 17);
+        self.text(30, 20, "Wisps fuel dashes. Shards restore light.", 249, 17);
         if (best.initialized) {
             self.number(32, 21, "BEST {d:0>6} | TIME {d:0>2}:{d:0>2}", .{ best.score, best.ticks / 3600, (best.ticks / 60) % 60 }, 230, 17);
         } else {

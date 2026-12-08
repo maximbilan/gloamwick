@@ -1,8 +1,8 @@
 
-## Round 53 - shards restore light
+## Round 54 - teach the shard rule
 
-Made optional shards mechanically valuable: a shard restores one light, or grants an additional 250 points at full light (1,000 total). Popups distinguish +LIGHT from the full-light +1000 award. Added a dedicated healing-branch mechanics check.
+Updated title text to explain that wisps fuel dashes and shards restore light. The chimney tutorial now explicitly mentions the shard heal alongside wall-kicks, glass, and drop-through controls. Checked that the revised strings fit the existing 100-cell layout.
 
-All **1536/1536 runs finish**, with zero crashes and **21/21 mechanics checks**. Death rates remain stable, completionist scores improve, and the demo remains 20 seconds.
+Verification remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**, with a clean 20-second demo.
 
-Next: expose the shard healing rule in the title/tutorial text and inspect the final HUD for clarity.
+Next: perform a final visual and input review, then keep improving any remaining weak spot rather than stopping at the passing metrics.
