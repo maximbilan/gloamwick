@@ -317,7 +317,7 @@ pub const Renderer = struct {
         }
     }
 
-    pub fn title(self: *Renderer, tick: u64) []const u8 {
+    pub fn title(self: *Renderer, tick: u64, selected: usize) []const u8 {
         self.screenBase(tick, 155);
         const logo = [5][]const u8{
             " GGGG  L      OOO   AAA  M   M W   W III  CCC K  K",
@@ -335,7 +335,12 @@ pub const Renderer = struct {
         self.text(27, 17, "The skyways have forgotten the dawn.", 250, 17);
         self.text(23, 19, "Guide Nix through rain, rust, roots and aurora.", 249, 17);
         self.text(30, 20, "Rekindle every checkpoint. Carry the light.", 249, 17);
-        if (tick % 80 < 55) self.text(35, 23, "PRESS ENTER OR SPACE TO BEGIN", 231, 17);
+        const choices = [4][]const u8{ "I", "II", "III", "IV" };
+        const choice_x = [4]i32{ 38, 45, 53, 62 };
+        for (choices, 0..) |choice, i| self.text(choice_x[i], 22, choice, if (i == selected) 231 else 240, 17);
+        const selected_map = levels.get(selected);
+        self.text(50 - @as(i32, @intCast(selected_map.name.len / 2)), 23, selected_map.name, selected_map.theme.accent, 17);
+        if (tick % 80 < 55) self.text(30, 24, "A/D CHOOSE | ENTER OR SPACE TO BEGIN", 231, 17);
         self.text(22, 25, "A/D move   SPACE jump / wall-kick   X dash", 246, 17);
         self.text(27, 26, "S+SPACE drop   R retry   P pause   Q quit", 246, 17);
         self.text(30, 29, "4 skyways | 256 colours | 60 Hz", 155, 16);

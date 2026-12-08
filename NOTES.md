@@ -1,8 +1,8 @@
 
-## Round 17 - per-level personal bests
+## Round 18 - title-screen level select
 
-Added in-session highest-score and fastest-clear records for every level, tracked independently across retries. Records update only when a beacon clear is confirmed. Goal panels now show previous best score/time, current score, clear time, and NEW BEST status. Demo and scorecard simulations are unchanged.
+Reworked the title into a functional four-level menu. A/D or arrows wrap between regions, the selected skyway name is displayed, and Enter or Space starts it. Held inputs reset when gameplay begins, and direct `--level` starts still bypass the title.
 
-Current verification: **768/768 finishes, 0 crashes, 10/10 mechanics checks**, clean 20-second demo.
+Verified with a pseudo-terminal: D, Space, Q produced actual Copperwind gameplay frames and exit code 0. Scorecard remains **768/768 finishes, 0 crashes, 10/10 mechanics checks**; demo remains 20 seconds.
 
-Next: make restarts and pause behavior clearer, and verify every command-line mode from a clean build.
+Next: clean up command-line help and perform a clean rebuild of every public mode.

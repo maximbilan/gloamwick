@@ -7,6 +7,8 @@ const util = @import("util.zig");
 const Keyboard = struct {
     left: u8 = 0,
     right: u8 = 0,
+    left_pressed: bool = false,
+    right_pressed: bool = false,
     down: u8 = 0,
     jump: u8 = 0,
     jump_pressed: bool = false,
@@ -21,10 +23,12 @@ const Keyboard = struct {
         self.any_key = true;
         switch (char) {
             'a', 'A' => {
+                if (self.left == 0) self.left_pressed = true;
                 self.right = 0;
                 self.left = 18;
             },
             'd', 'D' => {
+                if (self.right == 0) self.right_pressed = true;
                 self.left = 0;
                 self.right = 18;
             },
@@ -45,6 +49,8 @@ const Keyboard = struct {
 
     fn poll(self: *Keyboard) void {
         self.jump_pressed = false;
+        self.left_pressed = false;
+        self.right_pressed = false;
         self.dash = false;
         self.restart = false;
         self.pause = false;
@@ -188,14 +194,17 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     if (!demo and start_level == 0) {
         const title_started = util.monotonicNs();
         var title_frame: u64 = 0;
-        while (!keyboard.any_key and !keyboard.quit) : (title_frame += 1) {
+        while (!keyboard.enter and !keyboard.jump_pressed and !keyboard.quit) : (title_frame += 1) {
             keyboard.poll();
-            output(io, renderer.title(title_frame));
+            if (keyboard.left_pressed) level_index = if (level_index == 0) 3 else level_index - 1;
+            if (keyboard.right_pressed) level_index = if (level_index == 3) 0 else level_index + 1;
+            output(io, renderer.title(title_frame, level_index));
             const deadline = title_started + @as(i64, @intCast(title_frame + 1)) * (std.time.ns_per_s / 60);
             const now = util.monotonicNs();
             if (deadline > now) util.sleepNs(@intCast(deadline - now));
         }
         keyboard = Keyboard{};
+        state = game.State.init(level_index);
     }
     const started = util.monotonicNs();
     const max_frames: u64 = if (demo) 1200 else std.math.maxInt(u64);
@@ -308,7 +317,7 @@ pub fn main(init: std.process.Init) !void {
     }
     if (title_snapshot) {
         var renderer = render.Renderer{};
-        output(init.io, renderer.title(42));
+        output(init.io, renderer.title(42, 0));
         return;
     }
     if (ending_snapshot) {
