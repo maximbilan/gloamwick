@@ -20,9 +20,9 @@ Causes: **41 falls** · **34 damage** · **0 mist**
 
 Run time: mean **21.40 s** · median **19.45 s** · p90 **27.98 s** · longest **3520 ticks**
 
-Mean simulation frame: **2.033 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.038 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
 
-Full ANSI render: **371.0 µs/frame** · mean encoded frame: **11543 bytes** (120-frame sample)
+Full ANSI render: **375.7 µs/frame** · mean encoded frame: **11543 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -35,11 +35,16 @@ M  |
 
 Most frequent death tiles (x, y / samples):
 
+- `106,25` — 23
 - `120,18` — 15
 - `125,20` — 9
 - `125,19` — 6
+- `110,25` — 6
+- `28,25` — 4
+- `109,25` — 4
 - `120,19` — 3
 - `107,19` — 1
+- `49,25` — 1
 
 ## II - THE COPPERWIND CAUSEWAY
 
@@ -57,9 +62,9 @@ Causes: **435 falls** · **3 damage** · **0 mist**
 
 Run time: mean **26.43 s** · median **24.95 s** · p90 **32.05 s** · longest **2674 ticks**
 
-Mean simulation frame: **2.213 µs** · collections/run: **10.5/60 wisps**, **0.73 shards**
+Mean simulation frame: **2.218 µs** · collections/run: **10.5/60 wisps**, **0.73 shards**
 
-Full ANSI render: **391.6 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
+Full ANSI render: **397.9 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -72,8 +77,16 @@ M  |
 
 Most frequent death tiles (x, y / samples):
 
-- `125,19` — 2
-- `147,19` — 1
+- `134,25` — 125
+- `116,25` — 72
+- `93,25` — 64
+- `94,25` — 64
+- `115,25` — 42
+- `135,25` — 14
+- `95,25` — 10
+- `41,25` — 9
+- `118,25` — 7
+- `96,25` — 6
 
 ## III - THE UNDERLIGHT
 
@@ -91,9 +104,9 @@ Causes: **338 falls** · **24 damage** · **0 mist**
 
 Run time: mean **30.88 s** · median **31.22 s** · p90 **34.32 s** · longest **2511 ticks**
 
-Mean simulation frame: **2.260 µs** · collections/run: **5.4/53 wisps**, **0.33 shards**
+Mean simulation frame: **2.262 µs** · collections/run: **5.4/53 wisps**, **0.33 shards**
 
-Full ANSI render: **422.0 µs/frame** · mean encoded frame: **13229 bytes** (120-frame sample)
+Full ANSI render: **426.4 µs/frame** · mean encoded frame: **13229 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -106,13 +119,16 @@ M  |
 
 Most frequent death tiles (x, y / samples):
 
+- `51,25` — 129
+- `28,25` — 64
+- `29,25` — 64
+- `96,25` — 49
+- `71,25` — 17
 - `152,19` — 8
+- `52,25` — 6
 - `87,19` — 5
 - `130,19` — 4
 - `152,20` — 4
-- `159,19` — 1
-- `163,19` — 1
-- `163,20` — 1
 
 ## IV - THE AURORA SPIRE
 
@@ -130,9 +146,9 @@ Causes: **160 falls** · **61 damage** · **0 mist**
 
 Run time: mean **22.45 s** · median **22.57 s** · p90 **24.22 s** · longest **2375 ticks**
 
-Mean simulation frame: **2.213 µs** · collections/run: **4.8/58 wisps**, **0.00 shards**
+Mean simulation frame: **2.217 µs** · collections/run: **4.8/58 wisps**, **0.00 shards**
 
-Full ANSI render: **386.8 µs/frame** · mean encoded frame: **11681 bytes** (120-frame sample)
+Full ANSI render: **390.8 µs/frame** · mean encoded frame: **11681 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -145,16 +161,16 @@ M  |
 
 Most frequent death tiles (x, y / samples):
 
+- `24,25` — 64
+- `44,25` — 62
 - `120,18` — 35
+- `86,25` — 11
 - `120,19` — 9
+- `87,25` — 7
+- `114,25` — 6
 - `93,19` — 4
+- `135,25` — 4
 - `142,19` — 3
-- `143,19` — 3
-- `144,19` — 2
-- `93,20` — 2
-- `120,20` — 1
-- `143,20` — 1
-- `144,20` — 1
 
 ## Summary
 
@@ -174,5 +190,5 @@ Most frequent death tiles (x, y / samples):
   - one-way upward passage: PASS
   - spike damage and invulnerability: PASS
   - checkpoint camera respawn: PASS
-- Wall-clock suite time: **0.24 s**
+- Wall-clock suite time: **0.26 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

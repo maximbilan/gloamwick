@@ -2,6 +2,7 @@ const std = @import("std");
 const levels = @import("levels.zig");
 
 pub const unit = 256;
+pub const death_rows = levels.height + 4;
 pub const player_w = 176;
 pub const player_h = 216;
 pub const max_entities = 40;
@@ -117,13 +118,14 @@ pub const State = struct {
     shake: u8 = 0,
     last_death_x: i32 = 0,
     last_death_y: i32 = 0,
-    death_log_x: [16]u16 = std.mem.zeroes([16]u16),
-    death_log_y: [16]u16 = std.mem.zeroes([16]u16),
-    death_cause_log: [16]DeathCause = std.mem.zeroes([16]DeathCause),
+    death_tiles: [death_rows][levels.width]u16 = std.mem.zeroes([death_rows][levels.width]u16),
+    death_heat: [40]u16 = std.mem.zeroes([40]u16),
+    fall_heat: [40]u16 = std.mem.zeroes([40]u16),
+    mist_heat: [40]u16 = std.mem.zeroes([40]u16),
+    damage_heat: [40]u16 = std.mem.zeroes([40]u16),
     fall_deaths: u16 = 0,
     mist_deaths: u16 = 0,
     damage_deaths: u16 = 0,
-    death_logged: u8 = 0,
     rng: u32 = 0x91e10da5,
 
     pub fn init(level_index: usize) State {
@@ -357,17 +359,24 @@ pub const State = struct {
         if (self.dead_timer != 0 or self.won) return;
         self.last_death_x = self.player.x;
         self.last_death_y = self.player.y;
-        if (self.death_logged < 16) {
-            const i = self.death_logged;
-            self.death_log_x[i] = @intCast(@max(0, @divTrunc(self.player.x, unit)));
-            self.death_log_y[i] = @intCast(@max(0, @divTrunc(self.player.y, unit)));
-            self.death_cause_log[i] = cause;
-            self.death_logged += 1;
-        }
+        const ux: usize = @intCast(std.math.clamp(@divFloor(self.player.x, unit), 0, levels.width - 1));
+        const uy: usize = @intCast(std.math.clamp(@divFloor(self.player.y, unit), 0, death_rows - 1));
+        const bin = @min(39, ux * 40 / self.map.length);
+        self.death_tiles[uy][ux] +|= 1;
+        self.death_heat[bin] +|= 1;
         switch (cause) {
-            .fall => self.fall_deaths += 1,
-            .mist => self.mist_deaths += 1,
-            .damage => self.damage_deaths += 1,
+            .fall => {
+                self.fall_deaths += 1;
+                self.fall_heat[bin] +|= 1;
+            },
+            .mist => {
+                self.mist_deaths += 1;
+                self.mist_heat[bin] +|= 1;
+            },
+            .damage => {
+                self.damage_deaths += 1;
+                self.damage_heat[bin] +|= 1;
+            },
             .none => {},
         }
         self.deaths += 1;
@@ -850,9 +859,11 @@ pub const RunResult = struct {
     shards: u16 = 0,
     score: u32 = 0,
     furthest_x: u16 = 0,
-    death_x: [16]u16 = std.mem.zeroes([16]u16),
-    death_y: [16]u16 = std.mem.zeroes([16]u16),
-    death_cause: [16]DeathCause = std.mem.zeroes([16]DeathCause),
+    death_tiles: [death_rows][levels.width]u16 = std.mem.zeroes([death_rows][levels.width]u16),
+    death_heat: [40]u16 = std.mem.zeroes([40]u16),
+    fall_heat: [40]u16 = std.mem.zeroes([40]u16),
+    mist_heat: [40]u16 = std.mem.zeroes([40]u16),
+    damage_heat: [40]u16 = std.mem.zeroes([40]u16),
 };
 
 pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) RunResult {
@@ -877,9 +888,11 @@ pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) Run
     result.wisps = state.wisps;
     result.shards = state.shards;
     result.score = state.score;
-    result.death_x = state.death_log_x;
-    result.death_y = state.death_log_y;
-    result.death_cause = state.death_cause_log;
+    result.death_tiles = state.death_tiles;
+    result.death_heat = state.death_heat;
+    result.fall_heat = state.fall_heat;
+    result.mist_heat = state.mist_heat;
+    result.damage_heat = state.damage_heat;
     return result;
 }
 

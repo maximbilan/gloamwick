@@ -51,13 +51,15 @@ fn skillName(skill: game.Skill) []const u8 {
 
 pub fn run(io: std.Io) !void {
     const started = util.monotonicNs();
-    var shared = Shared{};
+    const shared = try std.heap.page_allocator.create(Shared);
+    defer std.heap.page_allocator.destroy(shared);
+    shared.* = .{};
     const cpu_count = std.Thread.getCpuCount() catch 1;
     const thread_count = @min(@max(cpu_count, 1), job_count);
     var threads: [job_count]std.Thread = undefined;
     var spawned: usize = 0;
     while (spawned < thread_count) : (spawned += 1) {
-        threads[spawned] = try std.Thread.spawn(.{ .stack_size = 2 * 1024 * 1024 }, worker, .{&shared});
+        threads[spawned] = try std.Thread.spawn(.{ .stack_size = 2 * 1024 * 1024 }, worker, .{shared});
     }
     for (threads[0..spawned]) |thread| thread.join();
     const mechanics = game.mechanicChecks();
@@ -106,7 +108,7 @@ pub fn run(io: std.Io) !void {
         var fall_bins = std.mem.zeroes([40]u16);
         var mist_bins = std.mem.zeroes([40]u16);
         var damage_bins = std.mem.zeroes([40]u16);
-        var death_counts = std.mem.zeroes([levels.height][levels.width]u32);
+        var death_counts = std.mem.zeroes([game.death_rows][levels.width]u32);
         for (0..runs_per_level) |run_index| {
             const timed = shared.results[level * runs_per_level + run_index];
             const result = timed.run;
@@ -125,20 +127,15 @@ pub fn run(io: std.Io) !void {
             skill_deaths[run_index % 3] += result.deaths;
             ticks_sum += result.ticks;
             elapsed_sum += timed.elapsed_ns;
-            const death_samples = @min(@as(usize, result.deaths), 16);
-            for (0..death_samples) |i| {
-                const x = result.death_x[i];
-                const y = result.death_y[i];
-                const bin = @min(39, @as(usize, x) * 40 / map.length);
-                bins[bin] +|= 1;
-                switch (result.death_cause[i]) {
-                    .fall => fall_bins[bin] +|= 1,
-                    .mist => mist_bins[bin] +|= 1,
-                    .damage => damage_bins[bin] +|= 1,
-                    .none => {},
-                }
-                if (x < levels.width and y < levels.height) death_counts[y][x] += 1;
+            for (0..40) |i| {
+                bins[i] +|= result.death_heat[i];
+                fall_bins[i] +|= result.fall_heat[i];
+                mist_bins[i] +|= result.mist_heat[i];
+                damage_bins[i] +|= result.damage_heat[i];
             }
+            for (0..game.death_rows) |y| for (0..levels.width) |x| {
+                death_counts[y][x] += result.death_tiles[y][x];
+            };
         }
         all_crashes += crashes;
         grand_runs += runs_per_level;
@@ -199,7 +196,7 @@ pub fn run(io: std.Io) !void {
             var best_count: u32 = 0;
             var best_x: usize = 0;
             var best_y: usize = 0;
-            for (0..levels.height) |y| for (0..levels.width) |x| {
+            for (0..game.death_rows) |y| for (0..levels.width) |x| {
                 if (death_counts[y][x] > best_count) {
                     best_count = death_counts[y][x];
                     best_x = x;
