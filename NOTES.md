@@ -1,8 +1,10 @@
 
-## Round 46 - place the Causeway bank at the real fall tile
+## Round 47 - make spring reward routes physically reachable
 
-Evaluated the tailwind bank at tiles 95, 94, and 93 with the full 768-run suite. Tile 95 reduced deaths to 327 and tile 94 to 323, but tile 93 addressed the actual failed trajectory and also improved downstream moving-platform timing.
+Added three deterministic spring-shard route checks and discovered two real bugs: springs launched only about four tiles into rewards five to six tiles high, and jump-release clamped spring velocity on the next tick. Springs now have a stronger launch and a protected 35-tick ascent independent of jump release. Three reward platforms became one-way.
 
-Causeway deaths **323 -> 88 (-72.8%)**; from the earlier 438 baseline, this is an **79.9% reduction**. Steady deaths **114 -> 8**, expert **128 -> 0**, and mean clear **24.68 -> 21.75 s**. The expert trace is zero-death at 1,215 ticks. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains a clean 20 seconds.
+The stronger trajectory required landing adjustments: Spire banks moved from 24 to 23 and 88 to 87. These restored Spire deaths to **83**, with zero steady/expert deaths and **1.23 shards/run** instead of 0.67. Moving its floater later caused failures and was reverted. Underlight improved to **117 deaths**, Causeway is **96**, Gardens **21**. All expert traces are zero-death.
 
-Next: improve collection-route validation and presentation now that all regions have low death rates.
+Final result: **768/768 finishes, 0 crashes, 15/15 mechanics checks**, including all three real spring-shard routes. Demo remains a clean 20 seconds.
+
+Next: improve shard-route feedback and verify the chimney's wall-kick shard with a scripted movement check.

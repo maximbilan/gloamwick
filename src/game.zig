@@ -28,6 +28,7 @@ pub const Player = struct {
     on_one_way: bool = false,
     drop_timer: u8 = 0,
     land_timer: u8 = 0,
+    spring_time: u8 = 0,
     coyote: u8 = 0,
     jump_buffer: u8 = 0,
     jump_hold: u8 = 0,
@@ -517,7 +518,8 @@ pub const State = struct {
             return;
         }
         if ((here == .spring or feet == .spring) and p.vy >= 0) {
-            p.vy = -78;
+            p.vy = -98;
+            p.spring_time = 35;
             p.on_ground = false;
             p.dash_ready = true;
             self.spawnPopup(cx, p.y, "LIFT!", 222);
@@ -628,6 +630,7 @@ pub const State = struct {
         if (p.invulnerable != 0) p.invulnerable -= 1;
         if (p.drop_timer != 0) p.drop_timer -= 1;
         if (p.land_timer != 0) p.land_timer -= 1;
+        if (p.spring_time != 0) p.spring_time -= 1;
         if (p.on_ground) p.coyote = 6 else if (p.coyote != 0) p.coyote -= 1;
         if (input.jump_pressed) p.jump_buffer = 6 else if (p.jump_buffer != 0) p.jump_buffer -= 1;
 
@@ -688,7 +691,7 @@ pub const State = struct {
             const gravity: i32 = if (input.jump and p.jump_hold != 0 and p.vy < 0) 1 else 3;
             p.vy = @min(p.vy + gravity, 55);
             if (p.jump_hold != 0) p.jump_hold -= 1;
-            if (!input.jump and p.vy < -20) p.vy = -20;
+            if (!input.jump and p.spring_time == 0 and p.vy < -20) p.vy = -20;
         }
         const old_bottom = p.y + player_h;
         const was_on_ground = p.on_ground;
@@ -896,12 +899,21 @@ pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) Run
     return result;
 }
 
+fn springShardPassed(level: usize, start_x: i32, move_right: bool) bool {
+    var state = State.init(level);
+    state.entity_count = 0;
+    state.player.x = start_x * unit;
+    state.player.y = 21 * unit - player_h;
+    for (0..90) |_| state.step(.{ .right = move_right });
+    return state.shards >= 1;
+}
+
 pub const MechanicResult = struct {
     name: []const u8,
     passed: bool,
 };
 
-pub fn mechanicChecks() [12]MechanicResult {
+pub fn mechanicChecks() [15]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1019,5 +1031,8 @@ pub fn mechanicChecks() [12]MechanicResult {
         .{ .name = "one-way upward passage", .passed = upward_passed },
         .{ .name = "spike damage and invulnerability", .passed = spike_passed },
         .{ .name = "checkpoint camera respawn", .passed = respawn_passed },
+        .{ .name = "Underlight spring shard route", .passed = springShardPassed(2, 44, false) },
+        .{ .name = "Spire high spring shard route", .passed = springShardPassed(3, 77, false) },
+        .{ .name = "Spire final spring shard route", .passed = springShardPassed(3, 149, true) },
     };
 }

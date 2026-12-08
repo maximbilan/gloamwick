@@ -235,7 +235,7 @@ fn underlight(m: *Map) void {
     m.set(39, 20, .spike);
     m.set(40, 20, .spike);
     m.set(44, 20, .spring);
-    m.platform(42, 47, 15);
+    m.row(42, 47, 15, .oneway);
     m.set(44, 14, .shard);
     m.row(34, 38, 13, .oneway);
     m.set(34, 12, .cracked);
@@ -280,10 +280,10 @@ fn spire(m: *Map) void {
     m.subtitle = "Carry the dawn beyond the weather";
     m.theme = base_themes[3];
     m.ground(0, 18, 21);
-    m.ground(24, 38, 21);
+    m.ground(23, 38, 21);
     m.ground(45, 61, 21);
     m.ground(68, 82, 21);
-    m.ground(88, 106, 21);
+    m.ground(87, 106, 21);
     m.ground(113, 127, 21);
     m.ground(134, 159, 21);
     m.set(2, 20, .spawn);
@@ -309,7 +309,7 @@ fn spire(m: *Map) void {
     m.set(73, 20, .walker);
     m.set(75, 20, .checkpoint);
     m.set(77, 20, .spring);
-    m.platform(74, 81, 15);
+    m.row(74, 81, 15, .oneway);
     m.set(77, 14, .shard);
     m.row(79, 88, 18, .wind_right);
     m.row(85, 87, 18, .oneway);
@@ -330,7 +330,7 @@ fn spire(m: *Map) void {
     m.set(139, 20, .sentry);
     m.set(144, 20, .spike);
     m.set(149, 20, .spring);
-    m.platform(147, 155, 16);
+    m.row(147, 155, 16, .oneway);
     m.set(151, 15, .shard);
     m.set(156, 20, .exit);
 }
