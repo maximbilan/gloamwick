@@ -112,6 +112,20 @@ fn watch(io: std.Io, level: usize) !void {
     }
 }
 
+fn demoScene(level: usize) game.State {
+    var state = game.State.init(level);
+    const starts = [4]i32{ 2, 80, 98, 134 };
+    const start = starts[level];
+    if (start > 2) {
+        state.player.x = start * game.unit;
+        state.player.y = 21 * game.unit - game.player_h;
+        state.checkpoint_x = state.player.x;
+        state.checkpoint_y = state.player.y;
+        state.camera_x = (start - 31) * game.unit;
+    }
+    return state;
+}
+
 fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var old_termios: ?std.posix.termios = null;
     if (!demo) {
@@ -135,7 +149,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     output(io, "\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H");
 
     var level_index = @min(start_level, 3);
-    var state = game.State.init(level_index);
+    var state = if (demo) demoScene(level_index) else game.State.init(level_index);
     var bot = game.Bot.init(.expert, 0x715517);
     var keyboard = Keyboard{};
     var renderer = render.Renderer{};
@@ -149,17 +163,14 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     while (frame < max_frames and !keyboard.quit) : (frame += 1) {
         var input: game.Input = undefined;
         if (demo) {
-            input = bot.input(&state);
-            if (state.won) {
-                won_ticks += 1;
-                if (won_ticks == 1) total_score += state.score;
-                if (won_ticks > 75 and level_index < 3) {
-                    level_index += 1;
-                    state = game.State.init(level_index);
-                    bot = game.Bot.init(.expert, 0x715517 + @as(u32, @intCast(level_index)));
-                    won_ticks = 0;
-                }
+            if (frame > 0 and frame % 300 == 0) {
+                total_score += state.score;
+                level_index = @intCast(frame / 300);
+                state = demoScene(level_index);
+                bot = game.Bot.init(.expert, 0x715517 + @as(u32, @intCast(level_index)));
+                won_ticks = 0;
             }
+            input = bot.input(&state);
         } else {
             keyboard.poll();
             if (keyboard.pause) paused = !paused;
@@ -187,7 +198,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var message: [160]u8 = undefined;
     var out = util.Buffer.init(&message);
     if (demo)
-        out.print("\r\nGloamwick demo complete · score {d} · {d} skyways visited.\r\n", .{ total_score + state.score, level_index + 1 })
+        out.print("\r\nGloamwick demo complete · score {d} · {d} skyways visited.\r\n", .{ @as(u64, total_score) + @as(u64, state.score), @as(u64, level_index) + 1 })
     else
         out.print("\r\nThe light travels on · final score {d}.\r\n", .{total_score + state.score});
     output(io, out.slice());

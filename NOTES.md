@@ -1,8 +1,8 @@
 
-## Round 1 - fair routes and reliable checkpoints
+## Round 2 - a better filming window and valid frames
 
-Moved bot hazard anticipation from roughly one tile to a short forward scan, reduced an unfair seven-cell headwind gap, and made exits impossible to skip by jumping over their tile. Headless watching then showed that checkpoints had the same overlap-only flaw: a jumping player could cross a flag without activating it. Checkpoints now activate on column crossing at any height.
+Changed `--demo` into a 20-second, four-scene showcase. The same expert bot and normal physics play five-second stretches of all four regions, ending at the Aurora Spire beacon. This exposes moving platforms, headwinds, springs, shades, checkpoints, and the goal in every filming window.
 
-Scorecard: **160/192 finishes (83.3%)**, all levels finishable, **16/16 expert finishes on every level**, zero crashes. Level 1 is 100% overall; the other levels are about 77-79% overall. The demo still exits normally at 20 seconds.
+Read actual rendered snapshots and fixed a UTF-8 separator that had been treated as individual bytes, plus a clipped footer. Snapshot output is now valid UTF-8 and fits the 100x32 frame. Final demo score arithmetic uses widened integers. Verified clean 20-second demo exit under `timeout` and reran the scorecard: still **160/192 finishes**, zero crashes.
 
-Next: reduce repeated deaths on later levels and make the 20-second demo showcase more than the opening level.
+Next: lower the later-level death counts and improve weak-bot success without removing the obstacles that make the game interesting.

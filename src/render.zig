@@ -167,8 +167,10 @@ pub const Renderer = struct {
         self.number(40, 1, "shards {d}", .{state.shards}, 213, 16);
         self.number(53, 1, "score {d:0>6}", .{state.score}, 250, 16);
         self.number(72, 1, "time {d:0>2}.{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60 }, 250, 16);
-        self.text(2, 2, "────────────────────────────────────────────────────────────────────────────────────────────────", state.map.theme.far, 16);
-        self.text(2, 27, "────────────────────────────────────────────────────────────────────────────────────────────────", state.map.theme.far, 16);
+        for (2..98) |x| {
+            self.put(@intCast(x), 2, "─", state.map.theme.far, 16);
+            self.put(@intCast(x), 27, "─", state.map.theme.far, 16);
+        }
         self.text(2, 28, "A/D or arrows move   SPACE jump / wall-kick   X dash   R retry   P pause   Q quit", 246, 16);
         const px = @divTrunc(state.player.x, game.unit);
         var tip: []const u8 = state.map.subtitle;
@@ -186,7 +188,7 @@ pub const Renderer = struct {
         const progress = @min(bar_width - 1, @as(usize, @intCast(@max(0, px))) * (bar_width - 1) / state.map.length);
         for (0..bar_width) |i| self.put(23 + @as(i32, @intCast(i)), 30, if (i == progress) "◆" else "─", if (i == progress) 231 else state.map.theme.far, 16);
         self.text(2, 31, if (demo) "Autonomous courier | deterministic 60 Hz simulation" else "Carry the last light. Every checkpoint rekindles you.", state.map.theme.accent, 16);
-        self.text(83, 31, "100x32 | 256 colours", 240, 16);
+        self.text(81, 31, "100x32 | 256 colours", 240, 16);
     }
 
     fn overlay(self: *Renderer, message: []const u8, detail: []const u8, color: u8) void {

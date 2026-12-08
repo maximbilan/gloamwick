@@ -54,7 +54,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% |
 | expert | 16/16 | 100.0% |
 
-Mean run: **60.18 s** · mean simulation frame: **1.662 µs** · longest run: **4500 ticks**
+Mean run: **60.18 s** · mean simulation frame: **1.668 µs** · longest run: **4500 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -102,7 +102,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% |
 | expert | 16/16 | 100.0% |
 
-Mean run: **54.10 s** · mean simulation frame: **1.763 µs** · longest run: **4500 ticks**
+Mean run: **54.10 s** · mean simulation frame: **1.758 µs** · longest run: **4500 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -150,7 +150,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 14/16 | 87.5% |
 | expert | 16/16 | 100.0% |
 
-Mean run: **55.68 s** · mean simulation frame: **1.633 µs** · longest run: **4500 ticks**
+Mean run: **55.68 s** · mean simulation frame: **1.631 µs** · longest run: **4500 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
