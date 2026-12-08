@@ -16,7 +16,7 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 | steady | 16/16 | 100.0% | 90 |
 | expert | 16/16 | 100.0% | 16 |
 
-Mean run: **32.08 s** · mean simulation frame: **1.914 µs** · longest run: **3036 ticks**
+Mean run: **32.08 s** · mean simulation frame: **1.916 µs** · longest run: **3036 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -57,7 +57,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% | 66 |
 | expert | 16/16 | 100.0% | 64 |
 
-Mean run: **35.08 s** · mean simulation frame: **2.027 µs** · longest run: **3438 ticks**
+Mean run: **35.08 s** · mean simulation frame: **2.030 µs** · longest run: **3438 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -105,7 +105,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% | 69 |
 | expert | 16/16 | 100.0% | 16 |
 
-Mean run: **34.95 s** · mean simulation frame: **2.146 µs** · longest run: **3115 ticks**
+Mean run: **34.95 s** · mean simulation frame: **2.141 µs** · longest run: **3115 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -148,7 +148,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% | 16 |
 | expert | 16/16 | 100.0% | 0 |
 
-Mean run: **22.63 s** · mean simulation frame: **2.148 µs** · longest run: **2246 ticks**
+Mean run: **22.63 s** · mean simulation frame: **2.146 µs** · longest run: **2246 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -178,12 +178,13 @@ Most frequent death tiles (x, y / samples):
 - Every level finishable: **yes**
 - Overall completion: **100.0%** (192/192)
 - Crash/invariant failures: **0**
-- Deterministic mechanics checks: **6/6**
+- Deterministic mechanics checks: **7/7**
   - one-way drop-through: PASS
   - coyote-time jump: PASS
   - wall-kick: PASS
   - air-dash state: PASS
   - checkpoint column crossing: PASS
   - sentry projectile cycle: PASS
+  - one-shot goal bonus: PASS
 - Wall-clock suite time: **0.02 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

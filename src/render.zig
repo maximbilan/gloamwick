@@ -286,8 +286,12 @@ pub const Renderer = struct {
         self.background(state, camera);
         self.world(state, camera);
         self.hud(state, demo);
+        if (!demo and state.tick < 80 and !state.won and state.dead_timer == 0) self.overlay(state.map.name, state.map.subtitle, state.map.theme.accent);
         if (paused) self.overlay("THE RAIN HOLDS ITS BREATH", "Press P to continue", 222);
-        if (state.won) self.overlay("SKYWAY REKINDLED", "ENTER to follow the light", 230);
+        if (state.won) {
+            self.overlay("SKYWAY REKINDLED", if (demo) "The spark carries on" else "ENTER to follow the light", 230);
+            self.number(41, 15, "SCORE {d:0>6}", .{state.score}, 230, 17);
+        }
         if (state.dead_timer > 25) self.overlay("A SPARK, NOT EXTINGUISHED", "Returning to the last flame...", 203);
         return self.encode();
     }

@@ -1,8 +1,8 @@
 
-## Round 8 - input feel and landing feedback
+## Round 9 - rewards and level transitions
 
-Extended terminal key-held windows to bridge initial keyboard auto-repeat, especially for full-height jumps. Opposite directions now take over immediately. Added fall-speed-driven landing dust, a short landing pose, hard-impact shake, running dust, a dash sprite, and an idle glint. These are cosmetic except for the keyboard input handling; fixed-step physics remains unchanged.
+Added one-shot goal scoring: 1,000 for the beacon, 150 per remaining light, 500 for no deaths, and 1,000 for every wisp. Goal overlays now show level score and use autonomous-specific text in demo mode. Added brief level-name intro cards for human play only, leaving every demo scene fully visible.
 
-Current scorecard: **192/192 finishes, 0 crashes, 6/6 mechanics checks**. Latest expert traces finish every level, including a zero-death Spire run. Demo still exits normally at 20 seconds.
+Added a mechanics check proving goal bonuses cannot be awarded twice. Scorecard: **192/192 finishes, 0 crashes, 7/7 mechanics checks**. Demo remains a clean 20 seconds.
 
-Next: reward clean and thorough play with goal bonuses, and add brief human-only level introductions.
+Next: broaden playtesting with longer runs and seed variety, then address any rare failures the larger sample reveals.

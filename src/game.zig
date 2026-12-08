@@ -375,6 +375,16 @@ pub const State = struct {
         }
     }
 
+    fn finish(self: *State) void {
+        if (self.won) return;
+        self.won = true;
+        self.score += 1000 + @as(u32, self.hearts) * 150;
+        if (self.deaths == 0) self.score += 500;
+        if (self.wisps == self.total_wisps) self.score += 1000;
+        self.shake = 4;
+        self.spawnParticles(self.player.x + player_w / 2, self.player.y + player_h / 2, 230, 24, 12);
+    }
+
     fn interactions(self: *State) void {
         const p = &self.player;
         const cx = p.x + player_w / 2;
@@ -430,11 +440,11 @@ pub const State = struct {
                         self.spawnParticles(x, y, 84, 14, 8);
                     }
                 },
-                .exit => self.won = true,
+                .exit => self.finish(),
                 else => {},
             }
         };
-        if (self.goal_x >= 0 and cx + player_w / 2 >= self.goal_x) self.won = true;
+        if (self.goal_x >= 0 and cx + player_w / 2 >= self.goal_x) self.finish();
         if (p.y > levels.height * unit + 400) self.kill();
     }
 
@@ -733,7 +743,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [6]MechanicResult {
+pub fn mechanicChecks() [7]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -788,6 +798,15 @@ pub fn mechanicChecks() [6]MechanicResult {
     var shot_spawned = false;
     for (sentry.projectiles) |shot| if (shot.active) { shot_spawned = true; };
 
+    var goal = State.init(0);
+    goal.entity_count = 0;
+    goal.goal_x = goal.player.x;
+    const score_before_goal = goal.score;
+    goal.step(.{});
+    const score_at_goal = goal.score;
+    goal.step(.{});
+    const goal_passed = goal.won and score_at_goal > score_before_goal and goal.score == score_at_goal;
+
     return .{
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
@@ -795,5 +814,6 @@ pub fn mechanicChecks() [6]MechanicResult {
         .{ .name = "air-dash state", .passed = dash_passed },
         .{ .name = "checkpoint column crossing", .passed = checkpoint_passed },
         .{ .name = "sentry projectile cycle", .passed = shot_spawned },
+        .{ .name = "one-shot goal bonus", .passed = goal_passed },
     };
 }
