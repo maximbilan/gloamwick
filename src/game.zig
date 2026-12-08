@@ -517,7 +517,8 @@ pub const State = struct {
         const feet = self.tilePixel(cx, p.y + player_h - 4);
         if (here == .wind_right or feet == .wind_right) p.vx = @min(p.vx + 3, 44);
         if (here == .wind_left or feet == .wind_left) p.vx = @max(p.vx - 3, -44);
-        if ((here == .spike or feet == .spike) and p.invulnerable == 0) {
+        const spike_edge = @mod(cx, unit);
+        if ((here == .spike or feet == .spike) and spike_edge >= 16 and spike_edge < unit - 16 and p.invulnerable == 0) {
             self.hurt(-p.facing);
             return;
         }
@@ -1052,7 +1053,7 @@ fn levelDataPassed() bool {
     return true;
 }
 
-pub fn mechanicChecks() [25]MechanicResult {
+pub fn mechanicChecks() [26]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -1159,6 +1160,14 @@ pub fn mechanicChecks() [25]MechanicResult {
     spike.step(.{});
     const spike_passed = spike.hearts == 2 and spike.deaths == 0 and spike.player.invulnerable != 0 and spike.player.dash_ready;
 
+    var graze = State.init(0);
+    graze.entity_count = 0;
+    graze.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    graze.map.tiles[11][4] = .spike;
+    graze.player = .{ .x = 4 * unit + 8 - player_w / 2, .y = 11 * unit };
+    graze.step(.{});
+    const graze_passed = graze.hearts == 3 and graze.deaths == 0;
+
     var respawn = State.init(0);
     respawn.camera_x = 100 * unit;
     respawn.dead_timer = 1;
@@ -1187,6 +1196,7 @@ pub fn mechanicChecks() [25]MechanicResult {
         .{ .name = "moving-platform carry", .passed = carry_passed },
         .{ .name = "one-way upward passage", .passed = upward_passed },
         .{ .name = "spike damage and invulnerability", .passed = spike_passed },
+        .{ .name = "spike edge graze tolerance", .passed = graze_passed },
         .{ .name = "checkpoint camera respawn", .passed = respawn_passed },
         .{ .name = "Underlight spring shard route", .passed = springShardPassed(2, 44, false) },
         .{ .name = "Spire high spring shard route", .passed = springShardPassed(3, 77, false) },
