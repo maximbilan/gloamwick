@@ -184,6 +184,7 @@ fn causeway(m: *Map) void {
     m.set(84, 17, .shard);
     m.set(86, 20, .walker);
     m.row(88, 95, 18, .wind_right);
+    m.row(89, 91, 21, .oneway);
     m.row(92, 93, 19, .oneway);
     m.wisps(88, 9, 15, 1);
     m.set(99, 20, .checkpoint);
