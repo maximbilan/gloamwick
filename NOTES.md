@@ -1,10 +1,10 @@
 
-## Round 90 - Causeway midair-platform recovery
+## Round 91 - Underlight horizontal-gap recovery
 
-Investigated the Causeway's nine falls at `81,25`. Moving the nearby checkpoint onto solid ground did not reduce deaths, so restored it and added a compact low recovery platform at tiles 74–76 beneath the horizontal moving platform. The final jump to tile 80 and elevated shard route remain intact.
+Added a compact low recovery platform at tiles 93–94 beneath the Underlight's horizontal moving platform, retaining a one-tile final jump to solid ground at 96 and the elevated wisp route.
 
-Causeway deaths dropped from **29 to 16** (−45%), fall deaths from **16 to 7**, and novice deaths from **27 to 14**. The `81,25` hotspot is eliminated and longest run improved from **1551 to 1494 ticks**. Wisp collection increased from **8.1 to 13.4/run**, shard collection from **0.02 to 0.71/run**, median score from **4150 to 5600**, and p90/best scores from **5450 to 7150**. Overall suite deaths dropped from **108 to 95**.
+Underlight deaths dropped from **29 to 23** (−21%), fall deaths from **22 to 16**, and steady deaths from **8 to 0**; novice deaths rose slightly from **21 to 23** through changed trajectories. The `96,25` hotspot is eliminated, p90 completion time improved from **21.92 s to 21.55 s**, and scores remain **3450 / 3850 / 4300**. Overall suite deaths dropped from **95 to 89**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Underlight's eight falls at `96,25`, tied for the largest remaining single-tile hotspot.
+Next: investigate the Underlight's eight falls at `125,25`, now tied for the largest remaining single-tile hotspot.
