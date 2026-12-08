@@ -16,9 +16,9 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 | steady | 64/64 | 100.0% | 361 |
 | expert | 64/64 | 100.0% | 64 |
 
-Mean run: **30.95 s** · mean simulation frame: **0.154 µs** · longest run: **3797 ticks**
+Mean run: **30.95 s** · mean simulation frame: **1.915 µs** · longest run: **3797 ticks**
 
-Full ANSI render: **33.5 µs/frame** · mean encoded frame: **11423 bytes** (120-frame sample)
+Full ANSI render: **367.5 µs/frame** · mean encoded frame: **11423 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -52,9 +52,9 @@ Most frequent death tiles (x, y / samples):
 | steady | 64/64 | 100.0% | 255 |
 | expert | 64/64 | 100.0% | 256 |
 
-Mean run: **34.57 s** · mean simulation frame: **0.165 µs** · longest run: **3831 ticks**
+Mean run: **34.57 s** · mean simulation frame: **2.032 µs** · longest run: **3831 ticks**
 
-Full ANSI render: **32.6 µs/frame** · mean encoded frame: **11944 bytes** (120-frame sample)
+Full ANSI render: **389.4 µs/frame** · mean encoded frame: **11944 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -88,9 +88,9 @@ Most frequent death tiles (x, y / samples):
 | steady | 64/64 | 100.0% | 282 |
 | expert | 64/64 | 100.0% | 64 |
 
-Mean run: **36.23 s** · mean simulation frame: **0.173 µs** · longest run: **4750 ticks**
+Mean run: **36.23 s** · mean simulation frame: **2.142 µs** · longest run: **4750 ticks**
 
-Full ANSI render: **34.8 µs/frame** · mean encoded frame: **13068 bytes** (120-frame sample)
+Full ANSI render: **417.4 µs/frame** · mean encoded frame: **13068 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -124,9 +124,9 @@ Most frequent death tiles (x, y / samples):
 | steady | 64/64 | 100.0% | 69 |
 | expert | 64/64 | 100.0% | 0 |
 
-Mean run: **22.92 s** · mean simulation frame: **0.179 µs** · longest run: **2583 ticks**
+Mean run: **22.92 s** · mean simulation frame: **2.145 µs** · longest run: **2583 ticks**
 
-Full ANSI render: **32.4 µs/frame** · mean encoded frame: **11417 bytes** (120-frame sample)
+Full ANSI render: **380.7 µs/frame** · mean encoded frame: **11417 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -153,7 +153,7 @@ Most frequent death tiles (x, y / samples):
 - Every level finishable: **yes**
 - Overall completion: **100.0%** (768/768)
 - Crash/invariant failures: **0**
-- Deterministic mechanics checks: **8/8**
+- Deterministic mechanics checks: **10/10**
   - one-way drop-through: PASS
   - coyote-time jump: PASS
   - wall-kick: PASS
@@ -162,5 +162,7 @@ Most frequent death tiles (x, y / samples):
   - sentry projectile cycle: PASS
   - one-shot goal bonus: PASS
   - dash-break brittle glass: PASS
-- Wall-clock suite time: **0.02 s**
+  - moving-platform carry: PASS
+  - one-way upward passage: PASS
+- Wall-clock suite time: **0.24 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

@@ -758,7 +758,7 @@ pub const MechanicResult = struct {
     passed: bool,
 };
 
-pub fn mechanicChecks() [8]MechanicResult {
+pub fn mechanicChecks() [10]MechanicResult {
     var drop = State.init(0);
     drop.entity_count = 0;
     drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
@@ -830,6 +830,25 @@ pub fn mechanicChecks() [8]MechanicResult {
     glass.step(.{ .dash = true });
     const glass_passed = glass.map.tiles[10][5] == .empty and glass.score >= 75;
 
+    var carry = State.init(0);
+    carry.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    carry.entity_count = 1;
+    carry.entities[0] = .{ .kind = .moving_h, .x = 4 * unit, .y = 10 * unit, .ox = 4 * unit, .oy = 10 * unit };
+    carry.player = .{ .x = 4 * unit + 20, .y = 10 * unit - player_h, .on_ground = true, .riding = 0 };
+    const carry_start_x = carry.player.x;
+    carry.step(.{});
+    const carry_passed = carry.player.x == carry_start_x + carry.entities[0].dx and carry.player.riding == 0 and carry.player.on_ground;
+
+    var upward = State.init(0);
+    upward.entity_count = 0;
+    upward.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    upward.map.tiles[10][5] = .oneway;
+    upward.player = .{ .x = 5 * unit + 20, .y = 11 * unit, .vy = -55 };
+    for (0..12) |_| upward.step(.{ .jump = true });
+    const passed_through = upward.player.y < 10 * unit;
+    for (0..100) |_| upward.step(.{});
+    const upward_passed = passed_through and upward.player.on_ground and upward.player.y == 10 * unit - player_h;
+
     return .{
         .{ .name = "one-way drop-through", .passed = drop_passed },
         .{ .name = "coyote-time jump", .passed = coyote_passed },
@@ -839,5 +858,7 @@ pub fn mechanicChecks() [8]MechanicResult {
         .{ .name = "sentry projectile cycle", .passed = shot_spawned },
         .{ .name = "one-shot goal bonus", .passed = goal_passed },
         .{ .name = "dash-break brittle glass", .passed = glass_passed },
+        .{ .name = "moving-platform carry", .passed = carry_passed },
+        .{ .name = "one-way upward passage", .passed = upward_passed },
     };
 }
