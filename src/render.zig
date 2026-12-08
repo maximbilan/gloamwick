@@ -271,6 +271,7 @@ pub const Renderer = struct {
             if (px >= 50 and px < 75) tip = "Amber springs throw you high. Stomping shades restores dash too.";
             if (px >= 132 and px < 146) tip = "Wall-kick up; dash glass. Shard heals. S+SPACE drops thin floors.";
         }
+        if (state.deaths != 0) tip = "X = last death | magenta diamond = shard | white diamond = you";
         self.text(2, 29, tip, 249, 16);
         self.text(2, 30, "DASH ", if (state.player.dash_ready) 117 else 238, 16);
         self.text(7, 30, if (state.player.dash_ready) "READY" else "SPENT", if (state.player.dash_ready) 231 else 242, 16);
