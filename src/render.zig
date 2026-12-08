@@ -241,6 +241,7 @@ pub const Renderer = struct {
                 self.put(px, py - 1, "·", 230, shield_bg);
             }
             self.putBold(px, py, body, 231, 16);
+            if (!p.on_ground and p.touch_wall != 0) self.put(px + p.touch_wall, py, "▏", 117, 16);
             self.put(px, py + 1, if (p.land_timer != 0) "–" else if (p.on_ground and @abs(p.vx) > 4) "¨" else " ", 159, 16);
             if (p.on_ground and @abs(p.vx) < 3 and state.tick % 90 < 15) self.put(px + 1, py - 1, "·", 230, skyColor(state.map.theme, @intCast(std.math.clamp(py - world_top - 1, 0, world_height - 1))));
         }
