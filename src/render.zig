@@ -171,7 +171,7 @@ pub const Renderer = struct {
             self.put(@intCast(x), 2, "─", state.map.theme.far, 16);
             self.put(@intCast(x), 27, "─", state.map.theme.far, 16);
         }
-        self.text(2, 28, "A/D or arrows move   SPACE jump / wall-kick   X dash   R retry   P pause   Q quit", 246, 16);
+        self.text(2, 28, "A/D move  SPACE jump/wall-kick  S+SPACE drop  X dash  R retry  P pause  Q quit", 246, 16);
         const px = @divTrunc(state.player.x, game.unit);
         var tip: []const u8 = state.map.subtitle;
         if (state.level_index == 0) {
@@ -179,6 +179,7 @@ pub const Renderer = struct {
             if (px >= 12 and px < 28) tip = "Hold SPACE to rise higher. A late edge-jump still counts.";
             if (px >= 28 and px < 50) tip = "Press X in the air to dash. Wisps restore your dash.";
             if (px >= 50 and px < 75) tip = "Amber springs throw you high. Stomping shades restores dash too.";
+            if (px >= 132 and px < 146) tip = "Bonus chimney: kick between the walls. S+SPACE drops through thin floors.";
         }
         self.text(2, 29, tip, 249, 16);
         self.text(2, 30, "DASH ", if (state.player.dash_ready) 117 else 238, 16);

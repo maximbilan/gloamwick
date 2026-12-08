@@ -23,6 +23,8 @@ pub const Player = struct {
     vy: i32 = 0,
     facing: i32 = 1,
     on_ground: bool = false,
+    on_one_way: bool = false,
+    drop_timer: u8 = 0,
     coyote: u8 = 0,
     jump_buffer: u8 = 0,
     jump_hold: u8 = 0,
@@ -288,6 +290,7 @@ pub const State = struct {
         const p = &self.player;
         p.y += p.vy;
         p.on_ground = false;
+        p.on_one_way = false;
         p.riding = null;
         if (p.vy >= 0) {
             const bottom = p.y + player_h;
@@ -297,7 +300,12 @@ pub const State = struct {
             const xs = [2]i32{ p.x + 5, p.x + player_w - 5 };
             for (xs) |x| {
                 const t = self.tilePixel(x, bottom);
-                if (solidTile(t) or (t == .oneway and old_bottom <= tx * unit + 4)) landed = true;
+                if (solidTile(t)) {
+                    landed = true;
+                } else if (t == .oneway and p.drop_timer == 0 and old_bottom <= tx * unit + 4) {
+                    landed = true;
+                    p.on_one_way = true;
+                }
             }
             for (self.entities[0..self.entity_count], 0..) |*e, i| {
                 if (!e.active or (e.kind != .moving_h and e.kind != .moving_v)) continue;
@@ -429,6 +437,7 @@ pub const State = struct {
             }
         }
         if (p.invulnerable != 0) p.invulnerable -= 1;
+        if (p.drop_timer != 0) p.drop_timer -= 1;
         if (p.on_ground) p.coyote = 6 else if (p.coyote != 0) p.coyote -= 1;
         if (input.jump_pressed) p.jump_buffer = 6 else if (p.jump_buffer != 0) p.jump_buffer -= 1;
 
@@ -460,7 +469,15 @@ pub const State = struct {
         }
 
         if (p.jump_buffer != 0) {
-            if (p.on_ground or p.coyote != 0) {
+            if (input.down and p.on_ground and p.on_one_way) {
+                p.drop_timer = 10;
+                p.y += 12;
+                p.vy = 18;
+                p.on_ground = false;
+                p.on_one_way = false;
+                p.jump_buffer = 0;
+                p.riding = null;
+            } else if (p.on_ground or p.coyote != 0) {
                 p.vy = -55;
                 p.on_ground = false;
                 p.coyote = 0;
@@ -639,4 +656,59 @@ pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) Run
     result.death_x = state.death_log_x;
     result.death_y = state.death_log_y;
     return result;
+}
+
+pub const MechanicResult = struct {
+    name: []const u8,
+    passed: bool,
+};
+
+pub fn mechanicChecks() [5]MechanicResult {
+    var drop = State.init(0);
+    drop.entity_count = 0;
+    drop.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    drop.map.tiles[10][4] = .oneway;
+    drop.player = .{ .x = 4 * unit + 20, .y = 10 * unit - player_h, .on_ground = true, .on_one_way = true };
+    drop.step(.{ .down = true, .jump = true, .jump_pressed = true });
+    const drop_started = drop.player.drop_timer != 0 and !drop.player.on_ground and drop.player.vy > 0;
+    for (0..12) |_| drop.step(.{ .down = true });
+    const drop_passed = drop_started and drop.player.y + player_h > 11 * unit;
+
+    var coyote = State.init(0);
+    coyote.entity_count = 0;
+    coyote.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    coyote.player = .{ .x = 4 * unit, .y = 10 * unit, .on_ground = false, .coyote = 5 };
+    coyote.step(.{ .jump = true, .jump_pressed = true });
+    const coyote_passed = coyote.player.vy < 0 and coyote.player.jump_hold != 0;
+
+    var wall = State.init(0);
+    wall.entity_count = 0;
+    wall.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
+    for (0..levels.height) |y| wall.map.tiles[y][5] = .stone;
+    wall.player = .{ .x = 5 * unit - player_w, .y = 10 * unit, .vx = 10 };
+    wall.step(.{ .right = true });
+    wall.step(.{ .left = true, .jump = true, .jump_pressed = true });
+    const wall_passed = wall.player.vx < 0 and wall.player.vy < 0;
+
+    var dash = State.init(0);
+    dash.entity_count = 0;
+    dash.player.y = 10 * unit;
+    dash.player.on_ground = false;
+    dash.step(.{ .dash = true });
+    const dash_passed = dash.player.dash_time != 0 and !dash.player.dash_ready and @abs(dash.player.vx) > 31;
+
+    var checkpoint = State.init(0);
+    checkpoint.entity_count = 0;
+    checkpoint.player.x = 79 * unit;
+    checkpoint.player.y = 8 * unit;
+    checkpoint.step(.{});
+    const checkpoint_passed = checkpoint.checkpoint_x == 79 * unit;
+
+    return .{
+        .{ .name = "one-way drop-through", .passed = drop_passed },
+        .{ .name = "coyote-time jump", .passed = coyote_passed },
+        .{ .name = "wall-kick", .passed = wall_passed },
+        .{ .name = "air-dash state", .passed = dash_passed },
+        .{ .name = "checkpoint column crossing", .passed = checkpoint_passed },
+    };
 }

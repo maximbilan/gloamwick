@@ -124,9 +124,15 @@ fn garden(m: *Map) void {
     m.set(94, 20, .spike);
     m.wisps(101, 7, 16, 1);
     m.set(110, 20, .walker);
-    m.set(117, 20, .floater);
+    m.set(121, 20, .floater);
     m.platform(114, 120, 17);
-    m.set(117, 16, .shard);
+    m.set(117, 16, .wisp);
+    m.row(138, 142, 18, .oneway);
+    m.fill(138, 138, 11, 17, .brick);
+    m.fill(142, 142, 11, 17, .brick);
+    m.wisps(140, 1, 15, 1);
+    m.wisps(140, 1, 13, 1);
+    m.set(140, 10, .shard);
     m.set(126, 20, .spike);
     m.set(127, 20, .spike);
     m.set(136, 20, .checkpoint);
@@ -184,7 +190,7 @@ fn causeway(m: *Map) void {
     m.set(122, 20, .checkpoint);
     m.set(123, 20, .walker);
     m.set(127, 20, .spring);
-    m.platform(124, 130, 16);
+    m.row(124, 130, 16, .oneway);
     m.set(127, 15, .shard);
     m.row(131, 135, 18, .wind_left);
     m.wisps(131, 8, 16, 1);
@@ -222,6 +228,8 @@ fn underlight(m: *Map) void {
     m.set(44, 20, .spring);
     m.platform(42, 47, 15);
     m.set(44, 14, .shard);
+    m.row(34, 38, 13, .oneway);
+    m.wisps(35, 3, 11, 1);
     m.wisps(47, 7, 16, 1);
     m.set(55, 20, .checkpoint);
     m.set(59, 20, .walker);
@@ -240,7 +248,7 @@ fn underlight(m: *Map) void {
     m.set(101, 20, .checkpoint);
     m.set(105, 20, .spike);
     m.set(109, 20, .walker);
-    m.platform(109, 115, 18);
+    m.row(109, 115, 18, .oneway);
     m.set(112, 17, .shard);
     m.wisps(117, 7, 15, 1);
     m.set(127, 20, .spring);
@@ -264,7 +272,7 @@ fn spire(m: *Map) void {
     m.ground(24, 38, 21);
     m.ground(45, 61, 21);
     m.ground(68, 82, 21);
-    m.ground(89, 106, 21);
+    m.ground(88, 106, 21);
     m.ground(113, 127, 21);
     m.ground(134, 159, 21);
     m.set(2, 20, .spawn);
@@ -292,6 +300,7 @@ fn spire(m: *Map) void {
     m.platform(74, 81, 15);
     m.set(77, 14, .shard);
     m.row(79, 88, 18, .wind_right);
+    m.row(85, 87, 18, .oneway);
     m.wisps(82, 8, 16, 1);
     m.set(94, 20, .spike);
     m.set(95, 20, .spike);

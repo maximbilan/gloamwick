@@ -8,37 +8,38 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 
 *Where the last rain learned to glow*
 
-**FINISHABLE** · completion **100.0%** (48/48) · deaths **45** · crashes **0**
+**FINISHABLE** · completion **100.0%** (48/48) · deaths **96** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 16/16 | 100.0% | 25 |
-| steady | 16/16 | 100.0% | 4 |
+| novice | 16/16 | 100.0% | 28 |
+| steady | 16/16 | 100.0% | 52 |
 | expert | 16/16 | 100.0% | 16 |
 
-Mean run: **22.62 s** · mean simulation frame: **1.564 µs** · longest run: **2610 ticks**
+Mean run: **28.08 s** · mean simulation frame: **1.542 µs** · longest run: **2986 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-       :  @ .           %  :: - .       
-       ^  ^ ^           ^  ^^ ^ ^       
+       .  = .           #  ..  .@       
+       ^  ^ ^           ^  ^^  ^^       
 ```
 
 Most frequent death tiles (x, y / samples):
 
+- `125,20` — 31
+- `92,19` — 28
 - `38,19` — 16
 - `28,25` — 3
-- `116,18` — 3
-- `92,19` — 12
-- `93,19` — 2
+- `120,19` — 3
 - `105,25` — 1
+- `94,19` — 2
+- `125,19` — 5
 - `106,25` — 2
 - `49,25` — 1
-- `116,19` — 1
-- `109,25` — 1
-- `125,19` — 1
+- `120,18` — 1
 - `110,25` — 2
+- `93,19` — 1
 
 ## II - THE COPPERWIND CAUSEWAY
 
@@ -52,7 +53,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% | 34 |
 | expert | 16/16 | 100.0% | 32 |
 
-Mean run: **31.83 s** · mean simulation frame: **1.696 µs** · longest run: **3438 ticks**
+Mean run: **31.85 s** · mean simulation frame: **1.704 µs** · longest run: **3438 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -90,90 +91,92 @@ Most frequent death tiles (x, y / samples):
 
 *The roots remember every fallen star*
 
-**FINISHABLE** · completion **100.0%** (48/48) · deaths **162** · crashes **0**
+**FINISHABLE** · completion **100.0%** (48/48) · deaths **166** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 16/16 | 100.0% | 77 |
+| novice | 16/16 | 100.0% | 65 |
 | steady | 16/16 | 100.0% | 69 |
-| expert | 16/16 | 100.0% | 16 |
+| expert | 16/16 | 100.0% | 32 |
 
-Mean run: **35.80 s** · mean simulation frame: **1.750 µs** · longest run: **3114 ticks**
+Mean run: **36.37 s** · mean simulation frame: **1.751 µs** · longest run: **3142 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-    ==@     @.  :. =  -.:     .   .:*   
-    ^^^     ^^  ^^ ^  ^^^     ^   ^^^   
+    ==@     @.  :. =  -.:    +      =   
+    ^^^     ^^  ^^ ^  ^^^    ^      ^   
 ```
 
 Most frequent death tiles (x, y / samples):
 
 - `28,25` — 32
-- `152,19` — 5
-- `153,19` — 8
-- `147,25` — 4
 - `52,25` — 15
 - `20,19` — 15
 - `22,19` — 15
 - `51,25` — 17
+- `122,25` — 18
 - `96,25` — 11
 - `80,19` — 15
 - `104,20` — 4
 - `74,25` — 1
 - `97,25` — 2
 - `71,25` — 4
-- `154,19` — 4
-- `144,25` — 1
-- `152,20` — 3
-- `145,25` — 1
+- `152,19` — 3
+- `153,19` — 6
+- `154,19` — 1
 - `75,25` — 2
-- `130,19` — 1
+- `152,20` — 2
 - `104,19` — 1
 - `55,25` — 1
+- `125,25` — 1
 
 ## IV - THE AURORA SPIRE
 
 *Carry the dawn beyond the weather*
 
-**FINISHABLE** · completion **100.0%** (48/48) · deaths **183** · crashes **0**
+**FINISHABLE** · completion **100.0%** (48/48) · deaths **69** · crashes **0**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 16/16 | 100.0% | 45 |
-| steady | 16/16 | 100.0% | 42 |
-| expert | 16/16 | 100.0% | 96 |
+| novice | 16/16 | 100.0% | 36 |
+| steady | 16/16 | 100.0% | 17 |
+| expert | 16/16 | 100.0% | 16 |
 
-Mean run: **28.52 s** · mean simulation frame: **1.695 µs** · longest run: **3134 ticks**
+Mean run: **23.48 s** · mean simulation frame: **1.762 µs** · longest run: **1749 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-      : .  .     .   @..   ..    . ..   
-      ^ ^  ^     ^   ^^^   ^^    ^ ^^   
+      % .  #     .   ..@         + -.   
+      ^ ^  ^     ^   ^^^         ^ ^^   
 ```
 
 Most frequent death tiles (x, y / samples):
 
 - `44,25` — 14
-- `93,19` — 13
+- `134,19` — 2
 - `24,25` — 16
-- `87,25` — 104
-- `86,25` — 19
+- `93,19` — 17
+- `134,20` — 7
 - `90,25` — 2
-- `142,19` — 3
+- `142,19` — 4
 - `144,19` — 1
-- `112,25` — 3
-- `142,20` — 2
 - `32,20` — 2
-- `110,25` — 2
+- `87,25` — 2
+- `142,20` — 1
 - `69,25` — 1
-- `135,25` — 1
 
 ## Summary
 
 - Every level finishable: **yes**
 - Overall completion: **100.0%** (192/192)
 - Crash/invariant failures: **0**
+- Deterministic mechanics checks: **5/5**
+  - one-way drop-through: PASS
+  - coyote-time jump: PASS
+  - wall-kick: PASS
+  - air-dash state: PASS
+  - checkpoint column crossing: PASS
 - Wall-clock suite time: **0.01 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

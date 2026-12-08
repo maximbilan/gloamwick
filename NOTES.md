@@ -1,8 +1,8 @@
 
-## Round 3 - fair runbacks, adaptive bots, 100% completion
+## Round 4 - one-way routes and verified movement mechanics
 
-Investigated later-level deaths with `--watch` and per-skill death counts. Removed spikes placed too close to long gaps, shortened two excessive Causeway gaps, and added checkpoints where a single mistake previously caused a long runback. Bots now reset recovery cleanly at expert level, while weaker bots retain retry exploration and briefly learn near their last death tile. A controlled test showed that resetting every bot's exploration made results worse, so that change was rejected.
+Added one-way platforms and S+SPACE drop-through, including an optional wall-kick chimney with a shard near the Gardens exit. Kept main-route spring ceilings solid after traces showed that changing them altered traversal, and moved optional geometry away from enemy encounters. Added a raised thin platform to the Spire's wind gap, cutting its expert trace from six deaths to one.
 
-Added per-skill deaths to `SCORECARD.md`. Current result: **192/192 finishes (100%)**, every skill finishes every level, zero crashes. Expert traces finish all levels in about 23-35 seconds with 1-2 deaths. Mean simulation cost remains below 2 microseconds per tick. Demo re-verified at 20 seconds.
+The playtest command now also checks drop-through, coyote time, wall-kicks, air-dash state, and checkpoint column crossing. Current scorecard: **192/192 finishes, 0 crashes, 5/5 mechanics checks**. All four expert traces complete; the demo remains a clean 20 seconds.
 
-Next: add more mechanical variety for human players, especially useful one-way platforms and routes that reward wall-kicks rather than merely listing them in the controls.
+Next: add a second enemy behavior with readable telegraphs, while preserving the fully passing suite.

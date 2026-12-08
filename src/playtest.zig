@@ -58,6 +58,9 @@ pub fn run(io: std.Io) !void {
         threads[spawned] = try std.Thread.spawn(.{ .stack_size = 2 * 1024 * 1024 }, worker, .{&shared});
     }
     for (threads[0..spawned]) |thread| thread.join();
+    const mechanics = game.mechanicChecks();
+    var mechanic_passes: usize = 0;
+    for (mechanics) |check| if (check.passed) { mechanic_passes += 1; };
 
     var storage: [131072]u8 = undefined;
     var out = util.Buffer.init(&storage);
@@ -172,18 +175,22 @@ pub fn run(io: std.Io) !void {
     out.print("- Every level finishable: **{s}**\n", .{if (all_finished) "yes" else "NO"});
     out.print("- Overall completion: **{d:.1}%** ({d}/{d})\n", .{ @as(f64, @floatFromInt(grand_wins)) * 100.0 / @as(f64, @floatFromInt(grand_runs)), grand_wins, grand_runs });
     out.print("- Crash/invariant failures: **{d}**\n", .{all_crashes});
+    out.print("- Deterministic mechanics checks: **{d}/{d}**\n", .{ mechanic_passes, mechanics.len });
+    for (mechanics) |check| out.print("  - {s}: {s}\n", .{ check.name, if (check.passed) "PASS" else "FAIL" });
     out.print("- Wall-clock suite time: **{d:.2} s**\n", .{@as(f64, @floatFromInt(total_ns)) / std.time.ns_per_s});
     out.write("- Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.\n");
     try std.Io.Dir.cwd().writeFile(io, .{ .sub_path = "SCORECARD.md", .data = out.slice() });
 
     var stdout_buffer: [1024]u8 = undefined;
     var stdout_writer = std.Io.File.stdout().writer(io, &stdout_buffer);
-    try stdout_writer.interface.print("Playtested {d} runs on {d} workers: {d}/{d} finished, {d} crashes. Wrote SCORECARD.md in {d:.2}s.\n", .{
+    try stdout_writer.interface.print("Playtested {d} runs on {d} workers: {d}/{d} finished, {d} crashes, {d}/{d} mechanics. Wrote SCORECARD.md in {d:.2}s.\n", .{
         job_count,
         thread_count,
         grand_wins,
         grand_runs,
         all_crashes,
+        mechanic_passes,
+        mechanics.len,
         @as(f64, @floatFromInt(total_ns)) / std.time.ns_per_s,
     });
     try stdout_writer.interface.flush();
