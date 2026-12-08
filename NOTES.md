@@ -1,10 +1,10 @@
 
-## Round 87 - remove the redundant Underlight checkpoint spike
+## Round 88 - simplify the final Spire approach
 
-Re-tested the Underlight checkpoint spike after removing the final double spikes. Earlier removal merely relocated deaths to the finale; with that destination gone, removing the single spike at tile 105 now produces a genuine improvement. The sentry at 109 and three earlier double-spike encounters remain.
+Retested the lone Spire spike at tile 145 after removing the second sentry. Removed the spike while preserving the final spring and its verified shard route. Two earlier double-spike encounters remain. Spring position experiments did not improve bot collection, so the original spring at 149 is retained.
 
-Underlight deaths dropped from **40 to 34** (−15%), damage deaths from **22 to 15** (−32%), and novice deaths from **32 to 26**. The `104,19–20` cluster is eliminated, scores remain **3450 / 3850 / 4350**, and overall suite deaths dropped from **129 to 123**.
+Spire deaths dropped from **38 to 28** (−26%), damage deaths from **16 to 6**, and the `144,19–20` cluster is eliminated. p90 completion time improved from **22.47 s to 21.90 s**, and overall suite deaths dropped from **123 to 113**. p90 and best scores remain **5900**, but median score fell from **4750 to 3850** and bot shard collection from **0.89 to 0.46/run** due to changed jump timing; the deterministic spring shard route still passes.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Aurora Spire's 10 damage deaths at `144,19–20`, now the largest remaining localized cluster and part of the highest-death level.
+Next: investigate the Underlight's eight damage deaths at `108,20` around its remaining sentry.
