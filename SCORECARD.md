@@ -20,9 +20,9 @@ Causes: **7 falls** · **14 damage** · **0 mist**
 
 Run time: mean **18.95 s** · median **18.47 s** · p90 **18.95 s** · longest **1836 ticks**
 
-Mean simulation frame: **0.167 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.070 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
 
-Full ANSI render: **33.3 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
+Full ANSI render: **374.7 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -60,9 +60,9 @@ Causes: **352 falls** · **6 damage** · **0 mist**
 
 Run time: mean **25.27 s** · median **24.95 s** · p90 **28.58 s** · longest **2361 ticks**
 
-Mean simulation frame: **0.187 µs** · collections/run: **9.7/60 wisps**, **0.73 shards**
+Mean simulation frame: **2.244 µs** · collections/run: **9.7/60 wisps**, **0.73 shards**
 
-Full ANSI render: **32.0 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
+Full ANSI render: **394.7 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -90,43 +90,43 @@ Most frequent death tiles (x, y / samples):
 
 *The roots remember every fallen star*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **362** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **239** · crashes **0**
 
-Causes: **338 falls** · **24 damage** · **0 mist**
+Causes: **204 falls** · **35 damage** · **0 mist**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 162 |
-| steady | 64/64 | 100.0% | 136 |
-| expert | 64/64 | 100.0% | 64 |
+| novice | 64/64 | 100.0% | 174 |
+| steady | 64/64 | 100.0% | 65 |
+| expert | 64/64 | 100.0% | 0 |
 
-Run time: mean **30.88 s** · median **31.22 s** · p90 **34.32 s** · longest **2511 ticks**
+Run time: mean **26.28 s** · median **24.83 s** · p90 **34.30 s** · longest **2767 ticks**
 
-Mean simulation frame: **0.186 µs** · collections/run: **5.4/53 wisps**, **0.33 shards**
+Mean simulation frame: **2.282 µs** · collections/run: **3.8/53 wisps**, **0.00 shards**
 
-Full ANSI render: **34.5 µs/frame** · mean encoded frame: **13229 bytes** (120-frame sample)
+Full ANSI render: **425.3 µs/frame** · mean encoded frame: **13253 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-All|      %     @.  :.  . -.      .    .... 
-F  |      ^     ^^  ^^    ^^           ^    
-D  |                    ^         ^     ^^^ 
+All|      @    ..   ..  . =  .  ...    .... 
+F  |      ^    ^^   ^^    ^     ^^     ^    
+D  |                    ^    ^    ^    ^^^^ 
 M  |                                        
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `51,25` — 129
 - `28,25` — 64
 - `29,25` — 64
-- `96,25` — 49
-- `71,25` — 17
-- `152,19` — 8
-- `52,25` — 6
+- `95,25` — 47
+- `130,19` — 7
+- `71,25` — 7
+- `121,25` — 7
+- `87,18` — 6
+- `152,19` — 6
 - `87,19` — 5
-- `130,19` — 4
-- `152,20` — 4
+- `125,25` — 4
 
 ## IV - THE AURORA SPIRE
 
@@ -144,9 +144,9 @@ Causes: **64 falls** · **19 damage** · **0 mist**
 
 Run time: mean **20.02 s** · median **19.38 s** · p90 **21.83 s** · longest **1914 ticks**
 
-Mean simulation frame: **0.205 µs** · collections/run: **5.1/58 wisps**, **0.67 shards**
+Mean simulation frame: **2.317 µs** · collections/run: **5.1/58 wisps**, **0.67 shards**
 
-Full ANSI render: **32.5 µs/frame** · mean encoded frame: **11648 bytes** (120-frame sample)
+Full ANSI render: **390.0 µs/frame** · mean encoded frame: **11648 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -188,5 +188,5 @@ Most frequent death tiles (x, y / samples):
   - one-way upward passage: PASS
   - spike damage and invulnerability: PASS
   - checkpoint camera respawn: PASS
-- Wall-clock suite time: **0.03 s**
+- Wall-clock suite time: **0.26 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.

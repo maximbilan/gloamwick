@@ -217,9 +217,9 @@ fn underlight(m: *Map) void {
     m.theme = base_themes[2];
     m.ground(0, 24, 21);
     m.ground(29, 47, 21);
-    m.ground(53, 67, 21);
+    m.ground(51, 67, 21);
     m.ground(72, 92, 21);
-    m.ground(98, 117, 21);
+    m.ground(96, 117, 21);
     m.ground(123, 139, 21);
     m.ground(145, 167, 21);
     m.fill(0, 167, 0, 0, .brick);
