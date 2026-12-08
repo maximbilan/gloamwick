@@ -1,10 +1,10 @@
 
-## Round 82 - compact Causeway headwind recovery
+## Round 83 - declutter the Spire final landing
 
-Traced the Causeway's 14 falls at `134–135,25` to dash arcs passing below the elevated one-way tiles around tile 131, with no lower support before ground at 136. Added a compact recovery platform from tiles 131–133, retaining a two-tile headwind jump to the far side and the elevated wisp route.
+Traced the Aurora Spire's 20 damage deaths at `134,19–20` to a sentry projectile fired at tile 139 arriving just as players landed and attempted to jump. Moving the sentry to 141 shifted 75 deaths to the spike at 144, so that approach was rejected. Removed the redundant second sentry instead; the earlier sentry and final spike-and-spring challenge remain.
 
-Causeway deaths dropped from **60 to 44** (−27%), fall deaths from **40 to 26**, novice deaths from **56 to 42**, and steady deaths from **4 to 2**. Both `134,25` and `135,25` hotspots are eliminated. Mean completion time improved from **19.55 s to 19.45 s**, longest run from **1617 to 1551 ticks**, and scores remain **4150 / 5450 / 5750**.
+Spire deaths dropped from **57 to 36** (−37%), damage deaths from **36 to 15** (−58%), and novice deaths from **57 to 36**. Both `134` hotspots are eliminated. Shard collection remains **0.91/run**, and scores remain **4750 / 5900 / 5900**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 31/31 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Aurora Spire's 20 falls at `134,19–20`, the largest remaining localized death cluster.
+Next: investigate the Underlight's 18 damage deaths at `104,19–20`, now the largest remaining localized death cluster and part of the highest-death level.
