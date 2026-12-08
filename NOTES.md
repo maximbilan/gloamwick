@@ -1,10 +1,10 @@
 
-## Round 93 - Spire horizontal-platform recovery
+## Round 94 - Spire vertical-gap recovery
 
-Added compact low recovery support at tiles 107–109 beneath the Aurora Spire's horizontal moving platform, retaining a three-tile final jump to the checkpoint platform at 113 and the elevated wisp route.
+Added compact low recovery support at tiles 128–130 beneath the Aurora Spire's vertical moving platform, retaining a three-tile final jump to ground at 134 and the elevated platform route.
 
-Spire deaths dropped from **28 to 21** (−25%), fall deaths from **22 to 15**, and novice deaths from **28 to 21**. The `114,25` hotspot is eliminated, longest run improved from **1855 to 1777 ticks**, and scores remain **3850 / 5900 / 5900**. Overall suite deaths dropped from **82 to 75**.
+Spire deaths dropped from **21 to 13** (−38%), fall deaths from **15 to 7**, and novice deaths from **21 to 13**. The `135,25` hotspot is eliminated, scores remain **3850 / 5900 / 5900**, and overall suite deaths dropped from **75 to 67**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: investigate the Aurora Spire's eight falls at `135,25`, now the largest single-tile hotspot.
+Next: investigate the Causeway's eight damage deaths at `147,19–20`, now the largest remaining localized cluster.
