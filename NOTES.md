@@ -1,8 +1,8 @@
 
-## Round 54 - teach the shard rule
+## Round 55 - dash on nonlethal hit recovery
 
-Updated title text to explain that wisps fuel dashes and shards restore light. The chimney tutorial now explicitly mentions the shard heal alongside wall-kicks, glass, and drop-through controls. Checked that the revised strings fit the existing 100-cell layout.
+Nonlethal damage now restores air dash, giving players an immediate escape during knockback. Extended the spike-damage check to require dash restoration. Tested preventing bots from using this recovery dash, including a separate hit timer, but those restrictions worsened traces and were removed.
 
-Verification remains **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**, with a clean 20-second demo.
+The change shifts some bot trajectories: total deaths move from 752 to 765 (+1.7%), while Spire damage deaths fall from 125 to 111 and all expert traces are zero-death. Accepted this small tradeoff for a clearer human recovery mechanic rather than hiding it in the metrics. Full suite: **1536/1536 finishes, 0 crashes, 21/21 mechanics checks**. Demo remains 20 seconds.
 
-Next: perform a final visual and input review, then keep improving any remaining weak spot rather than stopping at the passing metrics.
+Next: check that title, gameplay, beacon, and ending flows remain coherent after save-data and recovery changes.

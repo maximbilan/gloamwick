@@ -396,6 +396,7 @@ pub const State = struct {
         }
         self.hearts -= 1;
         self.player.invulnerable = 75;
+        self.player.dash_ready = true;
         self.player.vx = direction * 35;
         self.player.vy = -30;
         self.shake = 5;
@@ -1061,9 +1062,9 @@ pub fn mechanicChecks() [21]MechanicResult {
     spike.entity_count = 0;
     spike.map.tiles = std.mem.zeroes([levels.height][levels.width]levels.Tile);
     spike.map.tiles[11][4] = .spike;
-    spike.player = .{ .x = 4 * unit + 20, .y = 11 * unit };
+    spike.player = .{ .x = 4 * unit + 20, .y = 11 * unit, .dash_ready = false };
     spike.step(.{});
-    const spike_passed = spike.hearts == 2 and spike.deaths == 0 and spike.player.invulnerable != 0;
+    const spike_passed = spike.hearts == 2 and spike.deaths == 0 and spike.player.invulnerable != 0 and spike.player.dash_ready;
 
     var respawn = State.init(0);
     respawn.camera_x = 100 * unit;
