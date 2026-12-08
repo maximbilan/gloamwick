@@ -323,6 +323,7 @@ fn spire(m: *Map) void {
     m.platform(98, 105, 17);
     m.set(101, 16, .wisp);
     m.set(107, 18, .moving_h);
+    m.row(107, 109, 21, .oneway);
     m.wisps(106, 8, 14, 1);
     m.set(117, 20, .checkpoint);
     m.set(128, 18, .moving_v);
