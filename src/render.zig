@@ -429,7 +429,7 @@ pub const Renderer = struct {
         const selected_map = levels.get(selected);
         self.text(50 - @as(i32, @intCast(selected_map.name.len / 2)), 23, selected_map.name, selected_map.theme.accent, 17);
         if (tick % 80 < 55) self.text(30, 24, "A/D CHOOSE | ENTER OR SPACE TO BEGIN", 231, 17);
-        self.text(22, 25, "A/D move   SPACE jump / wall-kick   X dash", 246, 17);
+        self.text(22, 25, "A/D move   WALL slide   SPACE jump/kick   X dash", 246, 17);
         self.text(27, 26, "S+SPACE drop   R retry   P pause   Q quit", 246, 17);
         self.text(30, 29, "4 skyways | 256 colours | 60 Hz", 155, 16);
         self.text(36, 30, "original terminal platformer", 240, 16);

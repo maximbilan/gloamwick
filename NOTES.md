@@ -1,8 +1,8 @@
 
-## Round 68 - teach wall sliding
+## Round 69 - complete title move-set summary
 
-Updated the chimney hint to explain holding a wall to slide and Space to kick, with dash-glass and shard-heal reminders. Added the same wall-slide rule to CLI help while retaining drop-through instructions in the controls row.
+Updated the title controls to include wall slides alongside movement, jumping/kicking, and dash. The title now agrees with the chimney tutorial and CLI help. Verified a valid snapshot and the full suite.
 
-Full suite remains **1536/1536 finishes, 0 crashes, 22/22 mechanics checks**. Demo remains 20 seconds.
+Current verification: **1536/1536 finishes, 0 crashes, 22/22 mechanics checks**, clean 20-second demo.
 
-Next: check whether the title's mechanic summary matches the final move set and fill any omissions.
+Next: continue tuning only where there is a clear player-facing benefit, and keep the final build green.
