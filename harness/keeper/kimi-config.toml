@@ -1,0 +1,22 @@
+# Kimi Code CLI config for the run (~agent/.kimi-code/config.toml).
+default_model = "kimi-k31"
+telemetry = false
+
+[providers.bedrock]
+type = "openai"
+base_url = "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1"
+api_key_env = "KIMI_API_KEY"
+
+[models.kimi-k31]
+provider = "bedrock"
+model = "global.moonshotai.kimi-k3.1"
+max_context_size = 1048576
+capabilities = ["thinking", "always_thinking", "tool_use"]
+display_name = "Kimi K3.1 on Bedrock"
+
+# Keep it working until the clock runs out (see /opt/keeper/stop-hook.sh).
+[[hooks]]
+event = "Stop"
+matcher = ""
+command = "/opt/keeper/stop-hook.sh"
+timeout = 30
