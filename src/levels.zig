@@ -97,6 +97,7 @@ pub fn get(level: usize) Map {
 fn garden(m: *Map) void {
     m.length = 152;
     m.ground(0, 20, 21);
+    m.row(21, 22, 21, .oneway);
     m.ground(25, 44, 21);
     m.ground(49, 69, 21);
     m.ground(75, 101, 21);
