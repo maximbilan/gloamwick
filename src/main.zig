@@ -90,9 +90,26 @@ fn trace(io: std.Io) !void {
     var writer = std.Io.File.stdout().writer(io, &buffer);
     for (0..4) |level| {
         const result = game.simulate(level, .expert, 12345 + @as(u32, @intCast(level)), 60 * 75);
-        try writer.interface.print("level {d}: finished={} ticks={d} deaths={d} wisps={d} score={d}\n", .{ level + 1, result.finished, result.ticks, result.deaths, result.wisps, result.score });
+        try writer.interface.print("level {d}: finished={} ticks={d} deaths={d} furthest={d} wisps={d} score={d}\n", .{ level + 1, result.finished, result.ticks, result.deaths, result.furthest_x, result.wisps, result.score });
     }
     try writer.interface.flush();
+}
+
+fn watch(io: std.Io, level: usize) !void {
+    var state = game.State.init(level);
+    var bot = game.Bot.init(.expert, 12345 + @as(u32, @intCast(level)));
+    var buffer: [4096]u8 = undefined;
+    var writer = std.Io.File.stdout().writer(io, &buffer);
+    var previous_deaths: u16 = 0;
+    for (0..4500) |tick| {
+        state.step(bot.input(&state));
+        if (state.deaths != previous_deaths or tick % 600 == 0 or state.won) {
+            try writer.interface.print("t={d} x={d} y={d} vx={d} vy={d} deaths={d} ground={} won={}\n", .{ tick, @divTrunc(state.player.x, game.unit), @divTrunc(state.player.y, game.unit), state.player.vx, state.player.vy, state.deaths, state.player.on_ground, state.won });
+            try writer.interface.flush();
+            previous_deaths = state.deaths;
+        }
+        if (state.won) break;
+    }
 }
 
 fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
@@ -181,6 +198,7 @@ pub fn main(init: std.process.Init) !void {
     _ = args.next();
     var demo = false;
     var do_trace = false;
+    var do_watch = false;
     var snapshot = false;
     var level: usize = 0;
     var snapshot_ticks: u32 = 0;
@@ -191,6 +209,8 @@ pub fn main(init: std.process.Init) !void {
             return playtest.run(init.io);
         } else if (std.mem.eql(u8, arg, "--trace")) {
             do_trace = true;
+        } else if (std.mem.eql(u8, arg, "--watch")) {
+            do_watch = true;
         } else if (std.mem.eql(u8, arg, "--snapshot")) {
             snapshot = true;
         } else if (std.mem.eql(u8, arg, "--level")) {
@@ -206,6 +226,7 @@ pub fn main(init: std.process.Init) !void {
         }
     }
     if (do_trace) return trace(init.io);
+    if (do_watch) return watch(init.io, level);
     if (snapshot) {
         var state = game.State.init(level);
         var bot = game.Bot.init(.expert, 0x715517);

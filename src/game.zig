@@ -75,6 +75,7 @@ pub const State = struct {
     won: bool = false,
     checkpoint_x: i32,
     checkpoint_y: i32,
+    goal_x: i32 = -1,
     previous_dash: bool = false,
     camera_x: i32 = 0,
     camera_y: i32 = 0,
@@ -132,6 +133,7 @@ pub const State = struct {
                         state.map.tiles[y][x] = .empty;
                     },
                     .wisp => state.total_wisps += 1,
+                    .exit => state.goal_x = @as(i32, @intCast(x)) * unit,
                     else => {},
                 }
             }
@@ -346,6 +348,15 @@ pub const State = struct {
         }
         const xs = [2]i32{ p.x + player_w / 4, p.x + player_w * 3 / 4 };
         const ys = [2]i32{ p.y + player_h / 3, p.y + player_h * 3 / 4 };
+        for (xs) |x| {
+            const tx = @divFloor(x, unit);
+            if (self.tile(tx, 20) == .checkpoint and self.checkpoint_x != tx * unit) {
+                self.checkpoint_x = tx * unit;
+                self.checkpoint_y = 21 * unit - player_h;
+                self.score += 250;
+                self.spawnParticles(x, 20 * unit, 84, 14, 8);
+            }
+        }
         for (xs) |x| for (ys) |y| {
             const tx = @divFloor(x, unit);
             const ty = @divFloor(y, unit);
@@ -376,6 +387,7 @@ pub const State = struct {
                 else => {},
             }
         };
+        if (self.goal_x >= 0 and cx + player_w / 2 >= self.goal_x) self.won = true;
         if (p.y > levels.height * unit + 400) self.kill();
     }
 
@@ -519,10 +531,14 @@ pub const Bot = struct {
         const ahead = p.x + player_w / 2 + 90;
         const floor_ahead = state.solidPixel(ahead, foot_y) or state.tilePixel(ahead, foot_y) == .oneway;
         const wall_ahead = state.solidPixel(p.x + player_w + 25, p.y + player_h - 25);
-        const danger = switch (state.tilePixel(ahead + 45, p.y + player_h - 8)) {
-            .spike, .mist => true,
-            else => false,
-        };
+        var danger = false;
+        for (0..7) |i| {
+            const probe_x = ahead + @as(i32, @intCast(i)) * 40;
+            switch (state.tilePixel(probe_x, p.y + player_h - 8)) {
+                .spike, .mist => danger = true,
+                else => {},
+            }
+        }
         var enemy_ahead = false;
         for (state.entities[0..state.entity_count]) |e| {
             if (!e.active or (e.kind != .walker and e.kind != .floater)) continue;
@@ -584,6 +600,7 @@ pub const RunResult = struct {
     wisps: u16 = 0,
     shards: u16 = 0,
     score: u32 = 0,
+    furthest_x: u16 = 0,
     death_x: [16]u16 = std.mem.zeroes([16]u16),
     death_y: [16]u16 = std.mem.zeroes([16]u16),
 };
@@ -596,6 +613,7 @@ pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) Run
         const input = bot.input(&state);
         state.step(input);
         result.ticks += 1;
+        result.furthest_x = @max(result.furthest_x, @as(u16, @intCast(@min(65535, @max(0, @divTrunc(state.player.x, unit))))));
         if (state.deaths > 30000 or state.player.x < -unit * 4) {
             result.crashed = true;
             break;

@@ -147,7 +147,7 @@ fn causeway(m: *Map) void {
     m.ground(80, 88, 21);
     m.ground(96, 111, 21);
     m.ground(119, 130, 21);
-    m.ground(138, 163, 21);
+    m.ground(136, 163, 21);
     m.set(2, 20, .spawn);
     m.wisps(6, 4, 19, 2);
     m.row(12, 15, 19, .wind_right);
@@ -184,7 +184,7 @@ fn causeway(m: *Map) void {
     m.set(127, 20, .spring);
     m.platform(124, 130, 16);
     m.set(127, 15, .shard);
-    m.row(131, 137, 18, .wind_left);
+    m.row(131, 135, 18, .wind_left);
     m.wisps(131, 8, 16, 1);
     m.set(142, 20, .checkpoint);
     m.set(148, 20, .spike);
