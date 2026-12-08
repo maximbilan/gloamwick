@@ -127,6 +127,7 @@ fn garden(m: *Map) void {
     m.wisps(101, 7, 16, 1);
     m.row(103, 104, 20, .oneway);
     m.set(110, 20, .sentry);
+    m.set(117, 20, .checkpoint);
     m.set(121, 20, .floater);
     m.platform(114, 120, 17);
     m.set(117, 16, .wisp);

@@ -1,8 +1,8 @@
 
-## Round 35 - rescue the Gardens' worst fall
+## Round 36 - checkpoint before the late Gardens encounter
 
-Used the complete histogram to target the five-cell gap at tiles 101-105, responsible for roughly half of Gardens deaths. Added a low two-cell one-way rescue platform at tiles 103-104.
+Added a checkpoint at tile 117, immediately before the floater-plus-double-spike sequence. First-attempt failures no longer repeat the long run from tile 79; the encounter itself is unchanged.
 
-Gardens deaths **75 -> 25 (-66.7%)**, falls **41 -> 9**, mean clear **21.40 -> 19.43 s**. The expert route remains zero-death at the same 1,137 ticks. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains a clean 20 seconds.
+Gardens deaths **25 -> 21**, mean clear **19.43 -> 18.95 s**, longest run **2,456 -> 1,836 ticks**. Expert remains zero-death. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**; demo remains 20 seconds.
 
-Next: inspect the newly visible late-Gardens damage cluster around tiles 120-126.
+Next: check Causeway's complete fall tiles and address its current largest single pit.
