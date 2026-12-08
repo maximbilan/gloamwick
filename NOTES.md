@@ -1,8 +1,8 @@
 
-## Round 45 - compose the Underlight landing-bank fixes
+## Round 46 - place the Causeway bank at the real fall tile
 
-Moved the early bank from 29 to 28, then found the resulting tile-50 hotspot and moved the spring bank from 51 to 50. These changes compose with the earlier tile-96 bank instead of merely shifting failure.
+Evaluated the tailwind bank at tiles 95, 94, and 93 with the full 768-run suite. Tile 95 reduced deaths to 327 and tile 94 to 323, but tile 93 addressed the actual failed trajectory and also improved downstream moving-platform timing.
 
-Underlight deaths **239 -> 121 (-49.4%)**; from the round's starting 362, this is a **66.6% reduction**. Steady deaths are **1/64 runs**, expert **0/64**, and novice deaths fell to 120. Mean clear is **23.77 s**, p90 **32.57 s**, and the expert trace is zero-death at 1,171 ticks. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
+Causeway deaths **323 -> 88 (-72.8%)**; from the earlier 438 baseline, this is an **79.9% reduction**. Steady deaths **114 -> 8**, expert **128 -> 0**, and mean clear **24.68 -> 21.75 s**. The expert trace is zero-death at 1,215 ticks. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains a clean 20 seconds.
 
-Next: return to the Causeway's two largest remaining pits at tiles 93-94 and 134.
+Next: improve collection-route validation and presentation now that all regions have low death rates.

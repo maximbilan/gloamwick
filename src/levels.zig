@@ -156,7 +156,7 @@ fn causeway(m: *Map) void {
     m.ground(42, 51, 21);
     m.ground(55, 73, 21);
     m.ground(80, 88, 21);
-    m.ground(96, 111, 21);
+    m.ground(93, 111, 21);
     m.ground(119, 130, 21);
     m.ground(136, 163, 21);
     m.set(2, 20, .spawn);
