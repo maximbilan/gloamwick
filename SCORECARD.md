@@ -20,11 +20,11 @@ Causes: **15 falls** · **27 damage** · **0 mist**
 
 Run time: mean **18.68 s** · median **18.32 s** · p90 **18.68 s** · longest **2130 ticks**
 
-Mean simulation frame: **2.091 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.093 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
 
 Score: median **2550** · p90 **3400** · best **3800**
 
-Full ANSI render: **375.8 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
+Full ANSI render: **374.1 µs/frame** · mean encoded frame: **11630 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -63,11 +63,11 @@ Causes: **65 falls** · **18 damage** · **0 mist**
 
 Run time: mean **20.08 s** · median **19.42 s** · p90 **23.83 s** · longest **1685 ticks**
 
-Mean simulation frame: **2.336 µs** · collections/run: **10.0/60 wisps**, **0.03 shards**
+Mean simulation frame: **2.338 µs** · collections/run: **10.0/60 wisps**, **0.03 shards**
 
 Score: median **4850** · p90 **5450** · best **5500**
 
-Full ANSI render: **396.4 µs/frame** · mean encoded frame: **12051 bytes** (120-frame sample)
+Full ANSI render: **394.2 µs/frame** · mean encoded frame: **12051 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -107,11 +107,11 @@ Causes: **20 falls** · **36 damage** · **0 mist**
 
 Run time: mean **20.67 s** · median **20.57 s** · p90 **22.25 s** · longest **1906 ticks**
 
-Mean simulation frame: **2.228 µs** · collections/run: **2.8/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.231 µs** · collections/run: **2.8/53 wisps**, **0.00 shards**
 
 Score: median **3450** · p90 **3850** · best **4350**
 
-Full ANSI render: **423.4 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
+Full ANSI render: **421.1 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -139,45 +139,44 @@ Most frequent death tiles (x, y / samples):
 
 *Carry the dawn beyond the weather*
 
-**FINISHABLE** · completion **100.0%** (384/384) · deaths **71** · crashes **0**
+**FINISHABLE** · completion **100.0%** (384/384) · deaths **57** · crashes **0**
 
-Causes: **22 falls** · **49 damage** · **0 mist**
+Causes: **21 falls** · **36 damage** · **0 mist**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 128/128 | 100.0% | 71 |
+| novice | 128/128 | 100.0% | 57 |
 | steady | 128/128 | 100.0% | 0 |
 | expert | 128/128 | 100.0% | 0 |
 
-Run time: mean **19.95 s** · median **18.78 s** · p90 **22.27 s** · longest **1841 ticks**
+Run time: mean **20.08 s** · median **18.98 s** · p90 **22.45 s** · longest **1854 ticks**
 
-Mean simulation frame: **2.288 µs** · collections/run: **7.9/58 wisps**, **0.91 shards**
+Mean simulation frame: **2.219 µs** · collections/run: **7.9/58 wisps**, **0.91 shards**
 
 Score: median **4750** · p90 **5900** · best **5900**
 
-Full ANSI render: **387.7 µs/frame** · mean encoded frame: **11627 bytes** (120-frame sample)
+Full ANSI render: **385.7 µs/frame** · mean encoded frame: **11627 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-All|                 :    ..    - @  +. :   
+All|                 :    ..    -    @  +   
 F  |                 ^    ^     ^    ^      
-D  |                       ^      ^  ^^ ^   
+D  |                       ^         ^  ^   
 M  |                                        
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `120,19` — 22
-- `120,18` — 8
+- `144,19` — 11
+- `134,19` — 10
+- `134,20` — 10
 - `114,25` — 8
-- `135,25` — 7
 - `69,25` — 6
-- `133,19` — 5
-- `134,20` — 4
-- `144,19` — 3
+- `135,25` — 6
 - `144,20` — 3
 - `94,19` — 2
+- `90,25` — 1
 
 ## Summary
 
@@ -216,5 +215,5 @@ Most frequent death tiles (x, y / samples):
   - IV - THE AURORA SPIRE: PASS
   - title frame invariants: PASS
   - ending frame invariants: PASS
-- Wall-clock suite time: **0.38 s**
+- Wall-clock suite time: **0.37 s**
 - Renderer target: 100 × 32 cells, 256 colours; simulation: 60 Hz fixed-step integers.
