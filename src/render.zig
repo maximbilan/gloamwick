@@ -1,0 +1,245 @@
+const game = @import("game.zig");
+const levels = @import("levels.zig");
+const util = @import("util.zig");
+
+pub const columns = 100;
+pub const rows = 32;
+pub const world_top = 3;
+pub const world_height = 24;
+
+const Cell = struct {
+    text: []const u8 = " ",
+    fg: u8 = 250,
+    bg: u8 = 17,
+    bold: bool = false,
+    char: u8 = 0,
+};
+
+pub const Renderer = struct {
+    cells: [rows][columns]Cell = undefined,
+    storage: [262144]u8 = undefined,
+
+    fn clear(self: *Renderer, state: *const game.State) void {
+        for (0..rows) |y| {
+            const bg = if (y >= world_top and y < world_top + world_height)
+                skyColor(state.map.theme, y - world_top)
+            else
+                @as(u8, 16);
+            for (0..columns) |x| self.cells[y][x] = .{ .bg = bg };
+        }
+    }
+
+    fn skyColor(theme: levels.Theme, y: usize) u8 {
+        if (y < 8) return theme.sky_top;
+        if (y < 16) return theme.sky_bottom;
+        return if (theme.sky_bottom > 16) theme.sky_bottom - 1 else 16;
+    }
+
+    fn put(self: *Renderer, x: i32, y: i32, glyph: []const u8, fg: u8, bg: u8) void {
+        if (x < 0 or x >= columns or y < 0 or y >= rows) return;
+        self.cells[@intCast(y)][@intCast(x)] = .{ .text = glyph, .fg = fg, .bg = bg };
+    }
+
+    fn putBold(self: *Renderer, x: i32, y: i32, glyph: []const u8, fg: u8, bg: u8) void {
+        self.put(x, y, glyph, fg, bg);
+        if (x >= 0 and x < columns and y >= 0 and y < rows) self.cells[@intCast(y)][@intCast(x)].bold = true;
+    }
+
+    fn text(self: *Renderer, x: i32, y: i32, value: []const u8, fg: u8, bg: u8) void {
+        for (value, 0..) |char, i| {
+            const px = x + @as(i32, @intCast(i));
+            if (px < 0 or px >= columns or y < 0 or y >= rows) continue;
+            self.cells[@intCast(y)][@intCast(px)] = .{ .text = "", .char = char, .fg = fg, .bg = bg };
+        }
+    }
+
+    fn number(self: *Renderer, x: i32, y: i32, comptime fmt: []const u8, args: anytype, fg: u8, bg: u8) void {
+        var buffer: [128]u8 = undefined;
+        const value = util.Buffer.init(&buffer);
+        var out = value;
+        out.print(fmt, args);
+        self.text(x, y, out.slice(), fg, bg);
+    }
+
+    fn background(self: *Renderer, state: *const game.State, camera: i32) void {
+        const tick: i32 = @intCast(state.tick % 10000);
+        for (0..world_height) |sy| {
+            for (0..columns) |sx| {
+                const wx = sx + @as(usize, @intCast(@max(0, @divTrunc(camera, game.unit))));
+                const hash = (wx * 37 + sy * 61 + wx * sy * 3) % 131;
+                const y: i32 = @intCast(world_top + sy);
+                if (sy < 12 and hash == 7) self.put(@intCast(sx), y, if (state.tick % 40 < 20) "·" else ".", 145, skyColor(state.map.theme, sy));
+                if (state.level_index == 0 and (wx * 11 + sy * 17 + @as(usize, @intCast(tick * 2)) ) % 89 == 0) {
+                    self.put(@intCast(sx), y, "'", 75, skyColor(state.map.theme, sy));
+                } else if (state.level_index == 3 and sy < 15 and (wx + sy * 3 + state.tick / 8) % 97 == 0) {
+                    self.put(@intCast(sx), y, "+", state.map.theme.accent, skyColor(state.map.theme, sy));
+                }
+                const ridge = 17 + @as(i32, @intCast((wx * 3) % 5));
+                if (@as(i32, @intCast(sy)) == ridge and wx % 3 != 0) self.put(@intCast(sx), y, "_", state.map.theme.far, skyColor(state.map.theme, sy));
+                if (@as(i32, @intCast(sy)) > ridge and sy < 21 and hash % 5 == 0) self.put(@intCast(sx), y, ".", state.map.theme.far, skyColor(state.map.theme, sy));
+            }
+        }
+    }
+
+    fn tile(self: *Renderer, state: *const game.State, t: levels.Tile, sx: i32, sy: i32, wx: usize, wy: usize) void {
+        const theme = state.map.theme;
+        const bg = skyColor(theme, wy);
+        switch (t) {
+            .empty, .spawn, .walker, .floater, .moving_h, .moving_v => {},
+            .stone => {
+                const above = if (wy == 0) levels.Tile.empty else state.map.tiles[wy - 1][wx];
+                if (above != .stone and above != .brick)
+                    self.put(sx, sy, "▀", theme.top, theme.ground)
+                else
+                    self.put(sx, sy, "█", theme.ground, theme.ground);
+            },
+            .brick => self.put(sx, sy, "▓", theme.top, theme.ground),
+            .oneway => self.put(sx, sy, "═", theme.top, bg),
+            .spike => self.put(sx, sy, "▲", 196, bg),
+            .mist => self.put(sx, sy, "≈", 67, bg),
+            .spring => self.putBold(sx, sy, "↟", 226, bg),
+            .wind_left => self.put(sx, sy, "«", 159, bg),
+            .wind_right => self.put(sx, sy, "»", 159, bg),
+            .wisp => self.putBold(sx, sy, if ((state.tick + wx * 3) % 30 < 15) "✦" else "✧", 230, bg),
+            .shard => self.putBold(sx, sy, "◆", 213, bg),
+            .checkpoint => {
+                const active = state.checkpoint_x == @as(i32, @intCast(wx)) * game.unit;
+                self.putBold(sx, sy, "⚑", if (active) 84 else 246, bg);
+            },
+            .exit => {
+                self.putBold(sx, sy, "◈", 231, bg);
+                if (wy > 0) self.put(sx, sy - 1, "│", theme.accent, skyColor(theme, wy - 1));
+                if (wy > 1) self.put(sx, sy - 2, "·", theme.accent, skyColor(theme, wy - 2));
+            },
+        }
+    }
+
+    fn world(self: *Renderer, state: *const game.State, camera: i32) void {
+        const start_x = @max(0, @divTrunc(camera, game.unit));
+        for (0..world_height) |wy| {
+            for (0..columns + 1) |sx| {
+                const wx = start_x + sx;
+                if (wx >= state.map.length) continue;
+                self.tile(state, state.map.tiles[wy][wx], @as(i32, @intCast(sx)) - (if (camera < 0) @as(i32, 1) else 0), @intCast(world_top + wy), wx, wy);
+            }
+        }
+        for (state.entities[0..state.entity_count]) |e| {
+            if (!e.active) continue;
+            const ex = @divTrunc(e.x, game.unit) - @divTrunc(camera, game.unit);
+            const ey = world_top + @divTrunc(e.y, game.unit);
+            switch (e.kind) {
+                .walker => {
+                    self.put(ex, ey, "Ω", 210, skyColor(state.map.theme, @intCast(@max(0, ey - world_top))));
+                    self.put(ex + e.direction, ey, "·", 245, skyColor(state.map.theme, @intCast(@max(0, ey - world_top))));
+                },
+                .floater => self.put(ex, ey, "⌁", 168, skyColor(state.map.theme, @intCast(@max(0, ey - world_top)))),
+                .moving_h, .moving_v => {
+                    for (0..3) |i| self.put(ex + @as(i32, @intCast(i)), ey, "▄", 222, 238);
+                },
+            }
+        }
+        for (state.particles) |p| {
+            if (!p.active) continue;
+            self.put(@divTrunc(p.x, game.unit) - @divTrunc(camera, game.unit), world_top + @divTrunc(p.y, game.unit), if (p.life > 12) "•" else "·", p.color, 16);
+        }
+        const p = state.player;
+        if (state.dead_timer == 0 and (p.invulnerable == 0 or state.tick % 6 < 3)) {
+            const px = @divTrunc(p.x + game.player_w / 2, game.unit) - @divTrunc(camera, game.unit);
+            const py = world_top + @divTrunc(p.y + game.player_h / 2, game.unit);
+            if (p.dash_time != 0) {
+                self.put(px - p.facing * 2, py, "·", 117, 16);
+                self.put(px - p.facing, py, "•", 159, 16);
+            }
+            self.put(px - p.facing, py, if (@abs(p.vx) > 5) "∙" else "·", 117, 16);
+            self.putBold(px, py, if (p.on_ground) "◆" else "◇", 231, 16);
+            self.put(px, py + 1, if (p.on_ground and @abs(p.vx) > 4) "¨" else " ", 159, 16);
+        }
+    }
+
+    fn hud(self: *Renderer, state: *const game.State, demo: bool) void {
+        self.text(2, 0, "G L O A M W I C K", 231, 16);
+        self.text(23, 0, state.map.name, state.map.theme.accent, 16);
+        if (demo) self.text(87, 0, "SPARK PILOT", 213, 16);
+        self.text(2, 1, "NIX", 231, 16);
+        self.text(7, 1, "light", 244, 16);
+        for (0..3) |i| self.text(14 + @as(i32, @intCast(i)) * 2, 1, if (i < state.hearts) "<3" else "--", if (i < state.hearts) 203 else 238, 16);
+        self.number(23, 1, "wisps {d:0>2}/{d:0>2}", .{ state.wisps, state.total_wisps }, 230, 16);
+        self.number(40, 1, "shards {d}", .{state.shards}, 213, 16);
+        self.number(53, 1, "score {d:0>6}", .{state.score}, 250, 16);
+        self.number(72, 1, "time {d:0>2}.{d:0>2}", .{ state.tick / 3600, (state.tick / 60) % 60 }, 250, 16);
+        self.text(2, 2, "────────────────────────────────────────────────────────────────────────────────────────────────", state.map.theme.far, 16);
+        self.text(2, 27, "────────────────────────────────────────────────────────────────────────────────────────────────", state.map.theme.far, 16);
+        self.text(2, 28, "A/D or arrows move   SPACE jump / wall-kick   X dash   R retry   P pause   Q quit", 246, 16);
+        const px = @divTrunc(state.player.x, game.unit);
+        var tip: []const u8 = state.map.subtitle;
+        if (state.level_index == 0) {
+            if (px < 12) tip = "The dark is wide, little spark. Move with A/D and jump with SPACE.";
+            if (px >= 12 and px < 28) tip = "Hold SPACE to rise higher. A late edge-jump still counts.";
+            if (px >= 28 and px < 50) tip = "Press X in the air to dash. Wisps restore your dash.";
+            if (px >= 50 and px < 75) tip = "Amber springs throw you high. Stomping shades restores dash too.";
+        }
+        self.text(2, 29, tip, 249, 16);
+        self.text(2, 30, "DASH ", if (state.player.dash_ready) 117 else 238, 16);
+        self.text(7, 30, if (state.player.dash_ready) "READY" else "SPENT", if (state.player.dash_ready) 231 else 242, 16);
+        self.text(15, 30, " route ", 244, 16);
+        const bar_width = 70;
+        const progress = @min(bar_width - 1, @as(usize, @intCast(@max(0, px))) * (bar_width - 1) / state.map.length);
+        for (0..bar_width) |i| self.put(23 + @as(i32, @intCast(i)), 30, if (i == progress) "◆" else "─", if (i == progress) 231 else state.map.theme.far, 16);
+        self.text(2, 31, if (demo) "Autonomous courier | deterministic 60 Hz simulation" else "Carry the last light. Every checkpoint rekindles you.", state.map.theme.accent, 16);
+        self.text(83, 31, "100x32 | 256 colours", 240, 16);
+    }
+
+    fn overlay(self: *Renderer, message: []const u8, detail: []const u8, color: u8) void {
+        const start: i32 = 25;
+        const width: i32 = 50;
+        for (11..17) |y| for (start..start + width) |x| self.put(@intCast(x), @intCast(y), " ", 250, 17);
+        for (start..start + width) |x| {
+            self.put(@intCast(x), 11, "─", color, 17);
+            self.put(@intCast(x), 16, "─", color, 17);
+        }
+        for (11..17) |y| {
+            self.put(start, @intCast(y), "│", color, 17);
+            self.put(start + width - 1, @intCast(y), "│", color, 17);
+        }
+        self.put(start, 11, "╭", color, 17);
+        self.put(start + width - 1, 11, "╮", color, 17);
+        self.put(start, 16, "╰", color, 17);
+        self.put(start + width - 1, 16, "╯", color, 17);
+        const mx = start + @divTrunc(width - @as(i32, @intCast(message.len)), 2);
+        self.text(mx, 13, message, color, 17);
+        const dx = start + @divTrunc(width - @as(i32, @intCast(detail.len)), 2);
+        self.text(dx, 14, detail, 250, 17);
+    }
+
+    pub fn render(self: *Renderer, state: *const game.State, demo: bool, paused: bool) []const u8 {
+        self.clear(state);
+        const shake: i32 = if (state.shake != 0) @as(i32, @intCast(state.tick % 3)) - 1 else 0;
+        const camera = @divTrunc(state.camera_x + shake * 64, 1);
+        self.background(state, camera);
+        self.world(state, camera);
+        self.hud(state, demo);
+        if (paused) self.overlay("THE RAIN HOLDS ITS BREATH", "Press P to continue", 222);
+        if (state.won) self.overlay("SKYWAY REKINDLED", "ENTER to follow the light", 230);
+        if (state.dead_timer > 25) self.overlay("A SPARK, NOT EXTINGUISHED", "Returning to the last flame...", 203);
+        var out = util.Buffer.init(&self.storage);
+        out.write("\x1b[H");
+        var last_fg: u8 = 0;
+        var last_bg: u8 = 0;
+        var last_bold = false;
+        for (0..rows) |y| {
+            for (0..columns) |x| {
+                const cell = self.cells[y][x];
+                if (cell.fg != last_fg or cell.bg != last_bg or cell.bold != last_bold) {
+                    out.print("\x1b[0;{s}38;5;{d};48;5;{d}m", .{ if (cell.bold) "1;" else "", cell.fg, cell.bg });
+                    last_fg = cell.fg;
+                    last_bg = cell.bg;
+                    last_bold = cell.bold;
+                }
+                if (cell.char != 0) out.write(&[1]u8{cell.char}) else out.write(cell.text);
+            }
+            if (y + 1 < rows) out.print("\x1b[{d};1H", .{y + 2});
+        }
+        out.write("\x1b[0m");
+        return out.slice();
+    }
+};

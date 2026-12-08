@@ -1,0 +1,612 @@
+const std = @import("std");
+const levels = @import("levels.zig");
+
+pub const unit = 256;
+pub const player_w = 176;
+pub const player_h = 216;
+pub const max_entities = 40;
+pub const Skill = enum { novice, steady, expert };
+
+pub const Input = struct {
+    left: bool = false,
+    right: bool = false,
+    down: bool = false,
+    jump: bool = false,
+    jump_pressed: bool = false,
+    dash: bool = false,
+};
+
+pub const Player = struct {
+    x: i32,
+    y: i32,
+    vx: i32 = 0,
+    vy: i32 = 0,
+    facing: i32 = 1,
+    on_ground: bool = false,
+    coyote: u8 = 0,
+    jump_buffer: u8 = 0,
+    jump_hold: u8 = 0,
+    dash_time: u8 = 0,
+    dash_ready: bool = true,
+    touch_wall: i32 = 0,
+    riding: ?usize = null,
+    invulnerable: u16 = 0,
+};
+
+pub const EntityKind = enum { walker, floater, moving_h, moving_v };
+pub const Entity = struct {
+    kind: EntityKind,
+    active: bool = true,
+    x: i32,
+    y: i32,
+    ox: i32,
+    oy: i32,
+    dx: i32 = 0,
+    dy: i32 = 0,
+    direction: i32 = 1,
+    phase: u16 = 0,
+};
+
+pub const Particle = struct {
+    active: bool = false,
+    x: i32 = 0,
+    y: i32 = 0,
+    vx: i32 = 0,
+    vy: i32 = 0,
+    life: u8 = 0,
+    color: u8 = 255,
+};
+
+pub const State = struct {
+    map: levels.Map,
+    level_index: usize,
+    player: Player,
+    entities: [max_entities]Entity = undefined,
+    entity_count: usize = 0,
+    particles: [48]Particle = std.mem.zeroes([48]Particle),
+    tick: u64 = 0,
+    score: u32 = 0,
+    wisps: u16 = 0,
+    total_wisps: u16 = 0,
+    shards: u16 = 0,
+    hearts: u8 = 3,
+    deaths: u16 = 0,
+    dead_timer: u16 = 0,
+    won: bool = false,
+    checkpoint_x: i32,
+    checkpoint_y: i32,
+    previous_dash: bool = false,
+    camera_x: i32 = 0,
+    camera_y: i32 = 0,
+    shake: u8 = 0,
+    last_death_x: i32 = 0,
+    last_death_y: i32 = 0,
+    death_log_x: [16]u16 = std.mem.zeroes([16]u16),
+    death_log_y: [16]u16 = std.mem.zeroes([16]u16),
+    death_logged: u8 = 0,
+    rng: u32 = 0x91e10da5,
+
+    pub fn init(level_index: usize) State {
+        const map = levels.get(level_index);
+        var state = State{
+            .map = map,
+            .level_index = level_index,
+            .player = .{ .x = 2 * unit, .y = 20 * unit },
+            .checkpoint_x = 2 * unit,
+            .checkpoint_y = 20 * unit,
+        };
+        for (0..levels.height) |y| {
+            for (0..map.length) |x| {
+                const marker = map.tiles[y][x];
+                switch (marker) {
+                    .spawn => {
+                        state.player.x = @as(i32, @intCast(x)) * unit;
+                        state.player.y = @as(i32, @intCast(y + 1)) * unit - player_h;
+                        state.checkpoint_x = state.player.x;
+                        state.checkpoint_y = state.player.y;
+                        state.map.tiles[y][x] = .empty;
+                    },
+                    .walker, .floater, .moving_h, .moving_v => {
+                        if (state.entity_count < max_entities) {
+                            const kind: EntityKind = switch (marker) {
+                                .walker => .walker,
+                                .floater => .floater,
+                                .moving_h => .moving_h,
+                                else => .moving_v,
+                            };
+                            const ey = if (kind == .walker)
+                                @as(i32, @intCast(y + 1)) * unit - 190
+                            else
+                                @as(i32, @intCast(y)) * unit;
+                            const index = state.entity_count;
+                            state.entities[index] = .{
+                                .kind = kind,
+                                .x = @as(i32, @intCast(x)) * unit,
+                                .y = ey,
+                                .ox = @as(i32, @intCast(x)) * unit,
+                                .oy = ey,
+                                .phase = @intCast((x * 17 + y * 7) % 120),
+                            };
+                            state.entity_count += 1;
+                        }
+                        state.map.tiles[y][x] = .empty;
+                    },
+                    .wisp => state.total_wisps += 1,
+                    else => {},
+                }
+            }
+        }
+        return state;
+    }
+
+    pub fn tile(self: *const State, x: i32, y: i32) levels.Tile {
+        if (x < 0 or x >= @as(i32, @intCast(self.map.length)) or y < 0 or y >= levels.height) return .empty;
+        return self.map.tiles[@intCast(y)][@intCast(x)];
+    }
+
+    pub fn tilePixel(self: *const State, x: i32, y: i32) levels.Tile {
+        return self.tile(@divFloor(x, unit), @divFloor(y, unit));
+    }
+
+    fn solidTile(t: levels.Tile) bool {
+        return t == .stone or t == .brick;
+    }
+
+    pub fn solidPixel(self: *const State, x: i32, y: i32) bool {
+        if (x < 0) return true;
+        return solidTile(self.tilePixel(x, y));
+    }
+
+    fn spawnParticles(self: *State, x: i32, y: i32, color: u8, count: usize, force: i32) void {
+        for (0..count) |_| {
+            var slot: ?usize = null;
+            for (self.particles, 0..) |particle, i| {
+                if (!particle.active) {
+                    slot = i;
+                    break;
+                }
+            }
+            const i = slot orelse return;
+            self.rng = self.rng *% 1664525 +% 1013904223;
+            const rx: i32 = @intCast((self.rng >> 16) % 17);
+            self.rng = self.rng *% 1664525 +% 1013904223;
+            const ry: i32 = @intCast((self.rng >> 16) % 17);
+            self.particles[i] = .{
+                .active = true,
+                .x = x,
+                .y = y,
+                .vx = @divTrunc((rx - 8) * force, 8),
+                .vy = @divTrunc(-ry * force, 10),
+                .life = 18 + @as(u8, @intCast(ry)),
+                .color = color,
+            };
+        }
+    }
+
+    fn updateParticles(self: *State) void {
+        for (&self.particles) |*p| {
+            if (!p.active) continue;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 1;
+            if (p.life == 0) p.active = false else p.life -= 1;
+        }
+    }
+
+    fn triangle(tick: u64, phase: u16) i32 {
+        const t: i32 = @intCast((tick + phase) % 120);
+        return if (t < 60) t else 120 - t;
+    }
+
+    fn updateEntities(self: *State) void {
+        for (self.entities[0..self.entity_count]) |*e| {
+            if (!e.active) continue;
+            const old_x = e.x;
+            const old_y = e.y;
+            switch (e.kind) {
+                .moving_h => e.x = e.ox + @divTrunc(triangle(self.tick, e.phase) * 3 * unit, 60),
+                .moving_v => e.y = e.oy - @divTrunc(triangle(self.tick, e.phase) * 3 * unit, 60),
+                .floater => e.y = e.oy - @divTrunc(triangle(self.tick, e.phase) * unit, 60),
+                .walker => {
+                    const speed = 7 + @as(i32, @intCast(self.level_index));
+                    const ahead_x = e.x + if (e.direction > 0) @as(i32, 200) else @as(i32, -10);
+                    const wall = self.solidPixel(ahead_x, e.y + 80);
+                    const floor_tile = self.solidPixel(ahead_x, e.y + 220);
+                    if (wall or !floor_tile) e.direction *= -1 else e.x += e.direction * speed;
+                },
+            }
+            e.dx = e.x - old_x;
+            e.dy = e.y - old_y;
+        }
+    }
+
+    fn respawn(self: *State) void {
+        self.player = .{ .x = self.checkpoint_x, .y = self.checkpoint_y, .invulnerable = 75 };
+        self.hearts = 3;
+        self.dead_timer = 0;
+        self.shake = 0;
+    }
+
+    fn kill(self: *State) void {
+        if (self.dead_timer != 0 or self.won) return;
+        self.last_death_x = self.player.x;
+        self.last_death_y = self.player.y;
+        if (self.death_logged < 16) {
+            const i = self.death_logged;
+            self.death_log_x[i] = @intCast(@max(0, @divTrunc(self.player.x, unit)));
+            self.death_log_y[i] = @intCast(@max(0, @divTrunc(self.player.y, unit)));
+            self.death_logged += 1;
+        }
+        self.deaths += 1;
+        self.dead_timer = 42;
+        self.shake = 10;
+        self.spawnParticles(self.player.x + player_w / 2, self.player.y + player_h / 2, 203, 18, 14);
+        self.player.vx = 0;
+        self.player.vy = 0;
+    }
+
+    fn hurt(self: *State, direction: i32) void {
+        if (self.player.invulnerable != 0 or self.dead_timer != 0) return;
+        if (self.hearts <= 1) {
+            self.kill();
+            return;
+        }
+        self.hearts -= 1;
+        self.player.invulnerable = 75;
+        self.player.vx = direction * 35;
+        self.player.vy = -30;
+        self.shake = 5;
+    }
+
+    fn moveX(self: *State) void {
+        const p = &self.player;
+        p.x += p.vx;
+        p.touch_wall = 0;
+        const y0 = p.y + 5;
+        const y1 = p.y + player_h / 2;
+        const y2 = p.y + player_h - 5;
+        if (p.vx > 0) {
+            const edge = p.x + player_w;
+            if (self.solidPixel(edge, y0) or self.solidPixel(edge, y1) or self.solidPixel(edge, y2)) {
+                p.x = @divFloor(edge, unit) * unit - player_w;
+                p.touch_wall = 1;
+                p.vx = 0;
+            }
+        } else if (p.vx < 0) {
+            const edge = p.x;
+            if (self.solidPixel(edge, y0) or self.solidPixel(edge, y1) or self.solidPixel(edge, y2)) {
+                p.x = (@divFloor(edge, unit) + 1) * unit;
+                p.touch_wall = -1;
+                p.vx = 0;
+            }
+        }
+    }
+
+    fn moveY(self: *State, old_bottom: i32) void {
+        const p = &self.player;
+        p.y += p.vy;
+        p.on_ground = false;
+        p.riding = null;
+        if (p.vy >= 0) {
+            const bottom = p.y + player_h;
+            const tx = @divFloor(bottom, unit);
+            var landed = false;
+            var land_y = tx * unit;
+            const xs = [2]i32{ p.x + 5, p.x + player_w - 5 };
+            for (xs) |x| {
+                const t = self.tilePixel(x, bottom);
+                if (solidTile(t) or (t == .oneway and old_bottom <= tx * unit + 4)) landed = true;
+            }
+            for (self.entities[0..self.entity_count], 0..) |*e, i| {
+                if (!e.active or (e.kind != .moving_h and e.kind != .moving_v)) continue;
+                if (p.x + player_w <= e.x or p.x >= e.x + 3 * unit) continue;
+                if (old_bottom <= e.y + @max(8, e.dy + 8) and bottom >= e.y and e.y <= land_y) {
+                    landed = true;
+                    land_y = e.y;
+                    p.riding = i;
+                }
+            }
+            if (landed) {
+                p.y = land_y - player_h;
+                p.vy = 0;
+                p.on_ground = true;
+                p.dash_ready = true;
+            }
+        } else {
+            const top = p.y;
+            const ty = @divFloor(top, unit);
+            const xs = [2]i32{ p.x + 5, p.x + player_w - 5 };
+            for (xs) |x| {
+                if (self.solidPixel(x, top)) {
+                    p.y = (ty + 1) * unit;
+                    p.vy = 0;
+                    break;
+                }
+            }
+        }
+    }
+
+    fn interactions(self: *State) void {
+        const p = &self.player;
+        const cx = p.x + player_w / 2;
+        const cy = p.y + player_h / 2;
+        const here = self.tilePixel(cx, cy);
+        const feet = self.tilePixel(cx, p.y + player_h - 4);
+        if (here == .wind_right or feet == .wind_right) p.vx = @min(p.vx + 3, 44);
+        if (here == .wind_left or feet == .wind_left) p.vx = @max(p.vx - 3, -44);
+        if ((here == .spike or feet == .spike or here == .mist or feet == .mist) and p.invulnerable == 0) {
+            self.kill();
+            return;
+        }
+        if ((here == .spring or feet == .spring) and p.vy >= 0) {
+            p.vy = -78;
+            p.on_ground = false;
+            p.dash_ready = true;
+            self.spawnParticles(cx, p.y + player_h, 222, 8, 8);
+        }
+        const xs = [2]i32{ p.x + player_w / 4, p.x + player_w * 3 / 4 };
+        const ys = [2]i32{ p.y + player_h / 3, p.y + player_h * 3 / 4 };
+        for (xs) |x| for (ys) |y| {
+            const tx = @divFloor(x, unit);
+            const ty = @divFloor(y, unit);
+            switch (self.tile(tx, ty)) {
+                .wisp => {
+                    self.map.tiles[@intCast(ty)][@intCast(tx)] = .empty;
+                    self.wisps += 1;
+                    self.score += 100;
+                    p.dash_ready = true;
+                    self.spawnParticles(x, y, 230, 9, 7);
+                },
+                .shard => {
+                    self.map.tiles[@intCast(ty)][@intCast(tx)] = .empty;
+                    self.shards += 1;
+                    self.score += 750;
+                    self.spawnParticles(x, y, 213, 16, 10);
+                },
+                .checkpoint => {
+                    const spawn_y = ty * unit + unit - player_h;
+                    if (self.checkpoint_x != tx * unit) {
+                        self.checkpoint_x = tx * unit;
+                        self.checkpoint_y = spawn_y;
+                        self.score += 250;
+                        self.spawnParticles(x, y, 84, 14, 8);
+                    }
+                },
+                .exit => self.won = true,
+                else => {},
+            }
+        };
+        if (p.y > levels.height * unit + 400) self.kill();
+    }
+
+    fn enemyCollisions(self: *State) void {
+        const p = &self.player;
+        for (self.entities[0..self.entity_count]) |*e| {
+            if (!e.active or (e.kind != .walker and e.kind != .floater)) continue;
+            const ew: i32 = if (e.kind == .walker) 190 else 170;
+            const eh: i32 = if (e.kind == .walker) 190 else 150;
+            if (p.x + player_w <= e.x or p.x >= e.x + ew or p.y + player_h <= e.y or p.y >= e.y + eh) continue;
+            if (p.vy > 8 and p.y + player_h - p.vy <= e.y + 55) {
+                e.active = false;
+                p.vy = -42;
+                p.dash_ready = true;
+                self.score += 200;
+                self.spawnParticles(e.x + @divTrunc(ew, 2), e.y + @divTrunc(eh, 2), 175, 12, 9);
+            } else {
+                self.hurt(if (p.x < e.x) -1 else 1);
+            }
+        }
+    }
+
+    pub fn step(self: *State, input: Input) void {
+        self.tick += 1;
+        self.updateParticles();
+        if (self.won) return;
+        if (self.dead_timer != 0) {
+            self.dead_timer -= 1;
+            if (self.dead_timer == 0) self.respawn();
+            self.previous_dash = input.dash;
+            return;
+        }
+        self.updateEntities();
+        const p = &self.player;
+        if (p.riding) |index| {
+            if (index < self.entity_count and self.entities[index].active) {
+                p.x += self.entities[index].dx;
+                p.y += self.entities[index].dy;
+            }
+        }
+        if (p.invulnerable != 0) p.invulnerable -= 1;
+        if (p.on_ground) p.coyote = 6 else if (p.coyote != 0) p.coyote -= 1;
+        if (input.jump_pressed) p.jump_buffer = 6 else if (p.jump_buffer != 0) p.jump_buffer -= 1;
+
+        const direction: i32 = if (input.left and !input.right) -1 else if (input.right and !input.left) 1 else 0;
+        if (direction != 0) p.facing = direction;
+        if (p.dash_time != 0) {
+            p.dash_time -= 1;
+            p.vx = p.facing * 70;
+            p.vy = 0;
+        } else {
+            const acceleration: i32 = if (p.on_ground) 5 else 3;
+            const max_speed: i32 = if (self.tilePixel(p.x + player_w / 2, p.y + player_h / 2) == .wind_right) 43 else 31;
+            if (direction != 0) {
+                p.vx = std.math.clamp(p.vx + direction * acceleration, -max_speed, max_speed);
+            } else if (p.on_ground) {
+                if (@abs(p.vx) <= 5) p.vx = 0 else if (p.vx > 0) p.vx -= 5 else p.vx += 5;
+            } else {
+                if (@abs(p.vx) > 1) {
+                    if (p.vx > 0) p.vx -= 1 else p.vx += 1;
+                }
+            }
+            if (input.dash and !self.previous_dash and p.dash_ready) {
+                p.dash_ready = false;
+                p.dash_time = 8;
+                p.vx = p.facing * 70;
+                p.vy = 0;
+                self.spawnParticles(p.x + player_w / 2, p.y + player_h / 2, 117, 8, 5);
+            }
+        }
+
+        if (p.jump_buffer != 0) {
+            if (p.on_ground or p.coyote != 0) {
+                p.vy = -55;
+                p.on_ground = false;
+                p.coyote = 0;
+                p.jump_buffer = 0;
+                p.jump_hold = 13;
+                p.riding = null;
+                self.spawnParticles(p.x + player_w / 2, p.y + player_h, 151, 5, 4);
+            } else if (p.touch_wall != 0) {
+                p.vy = -52;
+                p.vx = -p.touch_wall * 38;
+                p.facing = -p.touch_wall;
+                p.jump_buffer = 0;
+                p.jump_hold = 12;
+                p.dash_ready = true;
+            }
+        }
+        if (p.dash_time == 0) {
+            const gravity: i32 = if (input.jump and p.jump_hold != 0 and p.vy < 0) 1 else 3;
+            p.vy = @min(p.vy + gravity, 55);
+            if (p.jump_hold != 0) p.jump_hold -= 1;
+            if (!input.jump and p.vy < -20) p.vy = -20;
+        }
+        const old_bottom = p.y + player_h;
+        self.moveX();
+        self.moveY(old_bottom);
+        self.interactions();
+        self.enemyCollisions();
+        self.previous_dash = input.dash;
+
+        const target_x = p.x - 36 * unit + p.facing * 5 * unit;
+        const max_camera = @as(i32, @intCast(self.map.length)) * unit - 100 * unit;
+        self.camera_x += @divTrunc(std.math.clamp(target_x, 0, @max(0, max_camera)) - self.camera_x, 7);
+        self.camera_y = 0;
+        if (self.shake != 0) self.shake -= 1;
+    }
+};
+
+pub const Bot = struct {
+    skill: Skill,
+    rng: u32,
+    cached: Input = .{},
+    jump_frames: u8 = 0,
+    previous_jump: bool = false,
+    best_x: i32 = 0,
+    stuck: u16 = 0,
+    dash_pulse: u8 = 0,
+
+    pub fn init(skill: Skill, seed: u32) Bot {
+        return .{ .skill = skill, .rng = seed | 1 };
+    }
+
+    fn random(self: *Bot) u32 {
+        self.rng ^= self.rng << 13;
+        self.rng ^= self.rng >> 17;
+        self.rng ^= self.rng << 5;
+        return self.rng;
+    }
+
+    pub fn input(self: *Bot, state: *const State) Input {
+        if (state.dead_timer != 0) {
+            self.previous_jump = false;
+            return .{};
+        }
+        const p = state.player;
+        const interval: u64 = switch (self.skill) { .novice => 9, .steady => 4, .expert => 1 };
+        var wants_jump = false;
+        const foot_y = p.y + player_h + 20;
+        const ahead = p.x + player_w / 2 + 90;
+        const floor_ahead = state.solidPixel(ahead, foot_y) or state.tilePixel(ahead, foot_y) == .oneway;
+        const wall_ahead = state.solidPixel(p.x + player_w + 25, p.y + player_h - 25);
+        const danger = switch (state.tilePixel(ahead + 45, p.y + player_h - 8)) {
+            .spike, .mist => true,
+            else => false,
+        };
+        var enemy_ahead = false;
+        for (state.entities[0..state.entity_count]) |e| {
+            if (!e.active or (e.kind != .walker and e.kind != .floater)) continue;
+            if (e.x > p.x and e.x - p.x < 2 * unit and @abs(e.y - p.y) < 2 * unit) enemy_ahead = true;
+        }
+        if ((p.on_ground or p.coyote != 0) and (!floor_ahead or wall_ahead or danger or enemy_ahead)) wants_jump = true;
+        if (!p.on_ground and p.touch_wall != 0 and p.vy > 0) wants_jump = true;
+        if (self.jump_frames != 0) wants_jump = true;
+
+        if (state.tick % interval == 0) {
+            var jump_now = wants_jump and self.jump_frames == 0;
+            const mistake_chance: u32 = switch (self.skill) { .novice => 7, .steady => 2, .expert => 0 };
+            if (jump_now and mistake_chance != 0 and self.random() % 100 < mistake_chance) jump_now = false;
+            if (jump_now) self.jump_frames = switch (self.skill) { .novice => 7, .steady => 11, .expert => 13 };
+            self.cached.right = true;
+            self.cached.left = false;
+            self.cached.jump = self.jump_frames != 0;
+            self.cached.jump_pressed = jump_now;
+            self.cached.dash = false;
+            if (!p.on_ground and p.dash_ready and p.vy >= -5 and !floor_ahead) {
+                var landing = false;
+                for (1..7) |i| {
+                    const x = ahead + @as(i32, @intCast(i)) * unit;
+                    if (state.solidPixel(x, foot_y) or state.tilePixel(x, foot_y) == .oneway) {
+                        landing = true;
+                        break;
+                    }
+                }
+                if (!landing or (self.skill == .expert and p.vy > 15)) self.cached.dash = true;
+            }
+        } else {
+            self.cached.jump_pressed = false;
+            self.cached.dash = false;
+        }
+        if (self.jump_frames != 0) self.jump_frames -= 1;
+        self.cached.jump = self.jump_frames != 0;
+
+        if (p.x > self.best_x + 12) {
+            self.best_x = p.x;
+            self.stuck = 0;
+        } else self.stuck += 1;
+        if (self.stuck > 85) {
+            self.cached.right = true;
+            self.cached.jump = true;
+            if (self.stuck == 86) self.cached.jump_pressed = true;
+            if (self.stuck % 50 == 0) self.cached.dash = true;
+            if (self.stuck > 180) self.stuck = 0;
+        }
+        self.previous_jump = self.cached.jump;
+        return self.cached;
+    }
+};
+
+pub const RunResult = struct {
+    finished: bool = false,
+    crashed: bool = false,
+    ticks: u32 = 0,
+    deaths: u16 = 0,
+    wisps: u16 = 0,
+    shards: u16 = 0,
+    score: u32 = 0,
+    death_x: [16]u16 = std.mem.zeroes([16]u16),
+    death_y: [16]u16 = std.mem.zeroes([16]u16),
+};
+
+pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) RunResult {
+    var state = State.init(level_index);
+    var bot = Bot.init(skill, seed);
+    var result = RunResult{};
+    while (result.ticks < max_ticks and !state.won) {
+        const input = bot.input(&state);
+        state.step(input);
+        result.ticks += 1;
+        if (state.deaths > 30000 or state.player.x < -unit * 4) {
+            result.crashed = true;
+            break;
+        }
+    }
+    result.finished = state.won;
+    result.deaths = state.deaths;
+    result.wisps = state.wisps;
+    result.shards = state.shards;
+    result.score = state.score;
+    result.death_x = state.death_log_x;
+    result.death_y = state.death_log_y;
+    return result;
+}
