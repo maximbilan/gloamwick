@@ -1,10 +1,10 @@
 
-## Round 86 - continuous Causeway recovery route
+## Round 87 - remove the redundant Underlight checkpoint spike
 
-Traced the Causeway's 10 falls at `122,25` to downstream drift after players walked off low recovery tile 114 before their next jump reaction. Added low one-way support at tiles 115–116 beneath the existing elevated landing, producing a continuous recovery route while retaining the two-tile final jump to solid ground.
+Re-tested the Underlight checkpoint spike after removing the final double spikes. Earlier removal merely relocated deaths to the finale; with that destination gone, removing the single spike at tile 105 now produces a genuine improvement. The sentry at 109 and three earlier double-spike encounters remain.
 
-Causeway deaths dropped from **39 to 29** (−26%), fall deaths from **26 to 16**, and novice deaths from **37 to 27**. The `122,25` hotspot is eliminated, p90 completion time improved from **20.48 s to 20.28 s**, and scores remain **4150 / 5450 / 5450**. Overall suite deaths dropped from **139 to 129**.
+Underlight deaths dropped from **40 to 34** (−15%), damage deaths from **22 to 15** (−32%), and novice deaths from **32 to 26**. The `104,19–20` cluster is eliminated, scores remain **3450 / 3850 / 4350**, and overall suite deaths dropped from **129 to 123**.
 
 Full suite: **1536/1536 finishes, 0 crashes, 32/32 mechanics and renderer checks**. Demo remains 20 seconds. Build and unit tests pass.
 
-Next: revisit the Underlight's 13 damage deaths at `104,19–20`, now the largest remaining localized cluster.
+Next: investigate the Aurora Spire's 10 damage deaths at `144,19–20`, now the largest remaining localized cluster and part of the highest-death level.
