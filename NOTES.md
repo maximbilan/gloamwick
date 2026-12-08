@@ -1,8 +1,8 @@
 
-## Round 38 - fallback under the horizontal-platform gap
+## Round 39 - rescue the Spire's first gap
 
-Added a low two-cell one-way fallback at tiles 115-116, directly under the next-largest Causeway pit. The horizontal moving platform and faster route remain available.
+Removed the Underlight fallback after both heights left results unchanged or worse; it was outside every actual trajectory. Used the complete Spire histogram instead: 64 novice falls at tile 24. Added a low one-way landing at tiles 21-22 while preserving the spring route.
 
-Causeway deaths **424 -> 358 (-15.6%)**, novice deaths **181 -> 115**, mean clear **26.27 -> 25.27 s**, p90 **30.95 -> 28.58 s**. Tile 116's 72 recorded falls are largely eliminated. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**; demo remains 20 seconds.
+Spire deaths **221 -> 143 (-35.3%)**, falls **160 -> 64**, novice deaths **155 -> 80**, mean clear **22.45 -> 20.57 s**. Average shards rose **0.00 -> 0.67** and the expert remains zero-death while gathering more wisps. Full suite: **768/768 finishes, 0 crashes, 12/12 mechanics checks**. Demo remains 20 seconds.
 
-Next: review Underlight's now-dominant fall tiles with the complete histogram.
+Next: address the newly dominant late-Spire damage cluster around tile 142.
