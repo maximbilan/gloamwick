@@ -4,7 +4,7 @@ const levels = @import("levels.zig");
 const render = @import("render.zig");
 const util = @import("util.zig");
 
-pub const runs_per_level = 192;
+pub const runs_per_level = 384;
 const runs_per_skill = runs_per_level / 3;
 const level_count = 4;
 const job_count = runs_per_level * level_count;

@@ -1,8 +1,8 @@
 
-## Round 49 - verify every shard through real movement
+## Round 50 - 1,536-run seed soak
 
-Completed deterministic coverage for all eight shards. Added running-platform, direct-platform, spring, and wall-kick routes. The running controller targets and settles over the shard instead of holding Right indefinitely. Lowered the Spire's early platform from row 17 to 18 so its running jump is physically reachable; corrected the Causeway test to use a running landing.
+Doubled automated playtesting to **1,536 runs**: 384 per level and 128 per skill per level on 64 workers. The complete result set remains page-allocated and scorecard denominators scale automatically.
 
-All **20/20 mechanics checks pass**, including every shard in all four regions, and all **768/768 runs finish with zero crashes**. Expert traces remain zero-death. Demo remains a clean 20 seconds.
+Result: **1536/1536 finishes, 0 crashes, 20/20 mechanics checks**, with no unfinished seeds. Mean clear times are 19.1, 21.6, 22.2, and 21.9 seconds by region. The suite takes about 0.31 seconds in Debug, and the demo remains a clean 20 seconds.
 
-Next: run a final broad seed soak and inspect any remaining rare failures or unusual score distributions.
+Next: inspect ReleaseFast memory use and rendering performance at the larger suite size.
