@@ -162,6 +162,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var level_index = @min(start_level, 3);
     var state = if (demo) demoScene(level_index) else game.State.init(level_index);
     var bot = game.Bot.init(.expert, 0x715517);
+    bot.collects = demo;
     var keyboard = Keyboard{};
     var renderer = render.Renderer{};
     var paused = false;
@@ -193,6 +194,7 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
                 level_index = @intCast(frame / 300);
                 state = demoScene(level_index);
                 bot = game.Bot.init(.expert, 0x715517 + @as(u32, @intCast(level_index)));
+                bot.collects = true;
             }
             input = bot.input(&state);
         } else {
@@ -301,6 +303,7 @@ pub fn main(init: std.process.Init) !void {
     if (snapshot) {
         var state = game.State.init(level);
         var bot = game.Bot.init(.expert, 0x715517);
+        bot.collects = true;
         for (0..snapshot_ticks) |_| state.step(bot.input(&state));
         var renderer = render.Renderer{};
         output(init.io, renderer.render(&state, true, false));

@@ -619,6 +619,7 @@ pub const Bot = struct {
     dash_pulse: u8 = 0,
     retry_x: i32 = 0,
     recovering: bool = false,
+    collects: bool = false,
 
     pub fn init(skill: Skill, seed: u32) Bot {
         return .{ .skill = skill, .rng = seed | 1 };
@@ -671,6 +672,21 @@ pub const Bot = struct {
             if (shot.x > p.x and shot.x - p.x < 4 * unit and @abs(shot.y - p.y - player_h / 2) < unit) enemy_ahead = true;
         }
         if ((p.on_ground or p.coyote != 0) and (!floor_ahead or wall_ahead or danger or enemy_ahead)) wants_jump = true;
+        var safe_collectible_floor = true;
+        if (self.collects) {
+            for (1..9) |i| {
+                const probe_x = p.x + player_w / 2 + @divTrunc(@as(i32, @intCast(i)) * unit, 2);
+                if (!state.solidPixel(probe_x, foot_y) and state.tilePixel(probe_x, foot_y) != .oneway) safe_collectible_floor = false;
+            }
+        }
+        if (self.collects and p.on_ground and safe_collectible_floor and !danger and !wall_ahead) {
+            for (0..5) |x_index| for (0..4) |y_index| {
+                const probe_x = p.x + player_w / 2 + @divTrunc(@as(i32, @intCast(x_index)) * unit, 2);
+                const probe_y = p.y + player_h / 2 - @as(i32, @intCast(y_index)) * unit;
+                const t = state.tilePixel(probe_x, probe_y);
+                if (t == .wisp or t == .shard) wants_jump = true;
+            };
+        }
         if (!p.on_ground and p.touch_wall != 0 and p.vy > 0) wants_jump = true;
         if (self.jump_frames != 0) wants_jump = true;
 

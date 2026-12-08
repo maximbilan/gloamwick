@@ -1,8 +1,8 @@
 
-## Round 15 - richer run-quality metrics
+## Round 16 - showcase-only collectible routing
 
-Added median and p90 run time alongside mean and longest run, plus average wisp and shard collection per level. Added shard totals to the in-game HUD. Current medians are about 23-30 seconds, while p90 captures retry-heavy runs around 46-48 seconds.
+Tested expert jumps toward safe nearby wisps. Collection roughly doubled in early regions, but applying it to scored experts changed Underlight timing and caused failures even with a four-tile safe-landing check. Rejected that tradeoff: collection is now an explicit demo-only bot policy, while novice, steady, and expert scorecard bots retain their proven routes.
 
-Scorecard remains **768/768 finishes, 0 crashes, 10/10 mechanics checks**, with 32-35 µs ReleaseFast render frames. The new collection metric shows bots gather only about 5 wisps per level and almost no shards, so optional-route feedback is the next target.
+Current scorecard: **768/768 finishes, 0 crashes, 10/10 mechanics checks**. The 20-second demo uses the more adventurous collector and exits normally.
 
-Next: make the expert demo bot collect safe nearby wisps without compromising the full completion suite.
+Next: improve human replayability with per-level best score/time summaries at each beacon.
