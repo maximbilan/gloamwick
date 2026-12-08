@@ -20,9 +20,9 @@ Causes: **7 falls** · **14 damage** · **0 mist**
 
 Run time: mean **18.95 s** · median **18.47 s** · p90 **18.95 s** · longest **1836 ticks**
 
-Mean simulation frame: **2.070 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.072 µs** · collections/run: **3.1/53 wisps**, **0.00 shards**
 
-Full ANSI render: **374.7 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
+Full ANSI render: **370.7 µs/frame** · mean encoded frame: **11568 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -60,9 +60,9 @@ Causes: **352 falls** · **6 damage** · **0 mist**
 
 Run time: mean **25.27 s** · median **24.95 s** · p90 **28.58 s** · longest **2361 ticks**
 
-Mean simulation frame: **2.244 µs** · collections/run: **9.7/60 wisps**, **0.73 shards**
+Mean simulation frame: **2.242 µs** · collections/run: **9.7/60 wisps**, **0.73 shards**
 
-Full ANSI render: **394.7 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
+Full ANSI render: **392.0 µs/frame** · mean encoded frame: **12048 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -90,43 +90,43 @@ Most frequent death tiles (x, y / samples):
 
 *The roots remember every fallen star*
 
-**FINISHABLE** · completion **100.0%** (192/192) · deaths **239** · crashes **0**
+**FINISHABLE** · completion **100.0%** (192/192) · deaths **121** · crashes **0**
 
-Causes: **204 falls** · **35 damage** · **0 mist**
+Causes: **61 falls** · **60 damage** · **0 mist**
 
 | Bot | Finished | Rate | Deaths |
 |---|---:|---:|---:|
-| novice | 64/64 | 100.0% | 174 |
-| steady | 64/64 | 100.0% | 65 |
+| novice | 64/64 | 100.0% | 120 |
+| steady | 64/64 | 100.0% | 1 |
 | expert | 64/64 | 100.0% | 0 |
 
-Run time: mean **26.28 s** · median **24.83 s** · p90 **34.30 s** · longest **2767 ticks**
+Run time: mean **23.77 s** · median **21.05 s** · p90 **32.57 s** · longest **2945 ticks**
 
-Mean simulation frame: **2.282 µs** · collections/run: **3.8/53 wisps**, **0.00 shards**
+Mean simulation frame: **2.319 µs** · collections/run: **3.4/53 wisps**, **0.00 shards**
 
-Full ANSI render: **425.3 µs/frame** · mean encoded frame: **13253 bytes** (120-frame sample)
+Full ANSI render: **420.7 µs/frame** · mean encoded frame: **13244 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
 ```text
-All|      @    ..   ..  . =  .  ...    .... 
-F  |      ^    ^^   ^^    ^     ^^     ^    
-D  |                    ^    ^    ^    ^^^^ 
+All|      =:   .:   :   # @ :#  :-=    :-.. 
+F  |      ^^   ^^   ^     ^     ^^     ^    
+D  |            ^       ^   ^^    ^     ^^^ 
 M  |                                        
 ```
 
 Most frequent death tiles (x, y / samples):
 
-- `28,25` — 64
-- `29,25` — 64
-- `95,25` — 47
-- `130,19` — 7
-- `71,25` — 7
-- `121,25` — 7
-- `87,18` — 6
-- `152,19` — 6
-- `87,19` — 5
-- `125,25` — 4
+- `108,20` — 19
+- `95,25` — 16
+- `87,18` — 11
+- `27,25` — 10
+- `152,19` — 8
+- `87,19` — 7
+- `96,25` — 7
+- `130,19` — 6
+- `71,25` — 5
+- `121,25` — 5
 
 ## IV - THE AURORA SPIRE
 
@@ -146,7 +146,7 @@ Run time: mean **20.02 s** · median **19.38 s** · p90 **21.83 s** · longest *
 
 Mean simulation frame: **2.317 µs** · collections/run: **5.1/58 wisps**, **0.67 shards**
 
-Full ANSI render: **390.0 µs/frame** · mean encoded frame: **11648 bytes** (120-frame sample)
+Full ANSI render: **387.0 µs/frame** · mean encoded frame: **11648 bytes** (120-frame sample)
 
 Death heat (level start → exit; each column is 2.5% of level width):
 

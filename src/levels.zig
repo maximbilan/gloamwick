@@ -216,8 +216,8 @@ fn underlight(m: *Map) void {
     m.subtitle = "The roots remember every fallen star";
     m.theme = base_themes[2];
     m.ground(0, 24, 21);
-    m.ground(29, 47, 21);
-    m.ground(51, 67, 21);
+    m.ground(28, 47, 21);
+    m.ground(50, 67, 21);
     m.ground(72, 92, 21);
     m.ground(96, 117, 21);
     m.ground(123, 139, 21);
