@@ -67,6 +67,7 @@ pub const Popup = struct {
     life: u8 = 0,
     text: []const u8 = "",
     color: u8 = 231,
+    wisp_count: u8 = 0,
 };
 
 pub const Projectile = struct {
@@ -199,14 +200,42 @@ pub const State = struct {
         return solidTile(self.tilePixel(x, y));
     }
 
+    fn wispPopupText(count: u8) []const u8 {
+        return switch (count) {
+            1 => "+100",
+            2 => "+200",
+            3 => "+300",
+            4 => "+400",
+            5 => "+500",
+            6 => "+600",
+            7 => "+700",
+            8 => "+800",
+            9 => "+900",
+            10 => "+1000",
+            11 => "+1100",
+            12 => "+1200",
+            else => "WISPS!",
+        };
+    }
+
     fn spawnPopup(self: *State, x: i32, y: i32, text: []const u8, color: u8) void {
+        if (std.mem.eql(u8, text, "+100")) {
+            for (&self.popups) |*popup| {
+                if (!popup.active or popup.wisp_count == 0 or @abs(popup.x - x) >= 4 * unit or @abs(popup.y - y) >= 3 * unit) continue;
+                popup.wisp_count += 1;
+                popup.text = wispPopupText(popup.wisp_count);
+                popup.x = @divTrunc(popup.x + x, 2);
+                popup.life = 45;
+                return;
+            }
+        }
         var stack: i32 = 0;
         for (self.popups) |popup| {
             if (popup.active and @abs(popup.x - x) < 4 * unit and @abs(popup.y - y) < 3 * unit) stack += unit;
         }
         for (&self.popups) |*popup| {
             if (popup.active) continue;
-            popup.* = .{ .active = true, .x = x, .y = y - stack, .life = 45, .text = text, .color = color };
+            popup.* = .{ .active = true, .x = x, .y = y - stack, .life = 45, .text = text, .color = color, .wisp_count = if (std.mem.eql(u8, text, "+100")) 1 else 0 };
             return;
         }
     }
