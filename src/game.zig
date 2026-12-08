@@ -6,6 +6,7 @@ pub const player_w = 176;
 pub const player_h = 216;
 pub const max_entities = 40;
 pub const Skill = enum { novice, steady, expert };
+pub const DeathCause = enum(u8) { none, fall, mist, damage };
 
 pub const Input = struct {
     left: bool = false,
@@ -118,6 +119,10 @@ pub const State = struct {
     last_death_y: i32 = 0,
     death_log_x: [16]u16 = std.mem.zeroes([16]u16),
     death_log_y: [16]u16 = std.mem.zeroes([16]u16),
+    death_cause_log: [16]DeathCause = std.mem.zeroes([16]DeathCause),
+    fall_deaths: u16 = 0,
+    mist_deaths: u16 = 0,
+    damage_deaths: u16 = 0,
     death_logged: u8 = 0,
     rng: u32 = 0x91e10da5,
 
@@ -348,7 +353,7 @@ pub const State = struct {
         self.camera_y = 0;
     }
 
-    fn kill(self: *State) void {
+    fn kill(self: *State, cause: DeathCause) void {
         if (self.dead_timer != 0 or self.won) return;
         self.last_death_x = self.player.x;
         self.last_death_y = self.player.y;
@@ -356,7 +361,14 @@ pub const State = struct {
             const i = self.death_logged;
             self.death_log_x[i] = @intCast(@max(0, @divTrunc(self.player.x, unit)));
             self.death_log_y[i] = @intCast(@max(0, @divTrunc(self.player.y, unit)));
+            self.death_cause_log[i] = cause;
             self.death_logged += 1;
+        }
+        switch (cause) {
+            .fall => self.fall_deaths += 1,
+            .mist => self.mist_deaths += 1,
+            .damage => self.damage_deaths += 1,
+            .none => {},
         }
         self.deaths += 1;
         self.dead_timer = 42;
@@ -369,7 +381,7 @@ pub const State = struct {
     fn hurt(self: *State, direction: i32) void {
         if (self.player.invulnerable != 0 or self.dead_timer != 0) return;
         if (self.hearts <= 1) {
-            self.kill();
+            self.kill(.damage);
             return;
         }
         self.hearts -= 1;
@@ -492,7 +504,7 @@ pub const State = struct {
             return;
         }
         if ((here == .mist or feet == .mist) and p.invulnerable == 0) {
-            self.kill();
+            self.kill(.mist);
             return;
         }
         if ((here == .spring or feet == .spring) and p.vy >= 0) {
@@ -547,7 +559,7 @@ pub const State = struct {
             }
         };
         if (self.goal_x >= 0 and cx + player_w / 2 >= self.goal_x) self.finish();
-        if (p.y > levels.height * unit + 400) self.kill();
+        if (p.y > levels.height * unit + 400) self.kill(.fall);
     }
 
     fn enemyCollisions(self: *State) void {
@@ -827,12 +839,16 @@ pub const RunResult = struct {
     crashed: bool = false,
     ticks: u32 = 0,
     deaths: u16 = 0,
+    fall_deaths: u16 = 0,
+    mist_deaths: u16 = 0,
+    damage_deaths: u16 = 0,
     wisps: u16 = 0,
     shards: u16 = 0,
     score: u32 = 0,
     furthest_x: u16 = 0,
     death_x: [16]u16 = std.mem.zeroes([16]u16),
     death_y: [16]u16 = std.mem.zeroes([16]u16),
+    death_cause: [16]DeathCause = std.mem.zeroes([16]DeathCause),
 };
 
 pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) RunResult {
@@ -851,11 +867,15 @@ pub fn simulate(level_index: usize, skill: Skill, seed: u32, max_ticks: u32) Run
     }
     result.finished = state.won;
     result.deaths = state.deaths;
+    result.fall_deaths = state.fall_deaths;
+    result.mist_deaths = state.mist_deaths;
+    result.damage_deaths = state.damage_deaths;
     result.wisps = state.wisps;
     result.shards = state.shards;
     result.score = state.score;
     result.death_x = state.death_log_x;
     result.death_y = state.death_log_y;
+    result.death_cause = state.death_cause_log;
     return result;
 }
 

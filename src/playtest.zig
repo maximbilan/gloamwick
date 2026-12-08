@@ -94,12 +94,18 @@ pub fn run(io: std.Io) !void {
         var shard_sum: u64 = 0;
         var wins: usize = 0;
         var deaths: usize = 0;
+        var fall_deaths: usize = 0;
+        var mist_deaths: usize = 0;
+        var damage_deaths: usize = 0;
         var crashes: usize = 0;
         var ticks_sum: u64 = 0;
         var elapsed_sum: u64 = 0;
         var skill_wins = [3]usize{ 0, 0, 0 };
         var skill_deaths = [3]usize{ 0, 0, 0 };
         var bins = std.mem.zeroes([40]u16);
+        var fall_bins = std.mem.zeroes([40]u16);
+        var mist_bins = std.mem.zeroes([40]u16);
+        var damage_bins = std.mem.zeroes([40]u16);
         var death_counts = std.mem.zeroes([levels.height][levels.width]u32);
         for (0..runs_per_level) |run_index| {
             const timed = shared.results[level * runs_per_level + run_index];
@@ -113,6 +119,9 @@ pub fn run(io: std.Io) !void {
             }
             if (result.crashed) crashes += 1;
             deaths += result.deaths;
+            fall_deaths += result.fall_deaths;
+            mist_deaths += result.mist_deaths;
+            damage_deaths += result.damage_deaths;
             skill_deaths[run_index % 3] += result.deaths;
             ticks_sum += result.ticks;
             elapsed_sum += timed.elapsed_ns;
@@ -122,6 +131,12 @@ pub fn run(io: std.Io) !void {
                 const y = result.death_y[i];
                 const bin = @min(39, @as(usize, x) * 40 / map.length);
                 bins[bin] +|= 1;
+                switch (result.death_cause[i]) {
+                    .fall => fall_bins[bin] +|= 1,
+                    .mist => mist_bins[bin] +|= 1,
+                    .damage => damage_bins[bin] +|= 1,
+                    .none => {},
+                }
                 if (x < levels.width and y < levels.height) death_counts[y][x] += 1;
             }
         }
@@ -145,6 +160,7 @@ pub fn run(io: std.Io) !void {
             deaths,
             crashes,
         });
+        out.print("Causes: **{d} falls** · **{d} damage** · **{d} mist**\n\n", .{ fall_deaths, damage_deaths, mist_deaths });
         out.write("| Bot | Finished | Rate | Deaths |\n|---|---:|---:|---:|\n");
         for ([3]game.Skill{ .novice, .steady, .expert }, 0..) |skill, i| {
             out.print("| {s} | {d}/{d} | {d:.1}% | {d} |\n", .{ skillName(skill), skill_wins[i], runs_per_skill, @as(f64, @floatFromInt(skill_wins[i])) * 100.0 / runs_per_skill, skill_deaths[i] });
@@ -166,12 +182,17 @@ pub fn run(io: std.Io) !void {
         var max_bin: u16 = 1;
         for (bins) |count| max_bin = @max(max_bin, count);
         const shades = " .:-=+*#%@";
+        out.write("All|");
         for (bins) |count| {
             const shade: usize = if (count == 0) 0 else 1 + @as(usize, count) * 8 / max_bin;
             out.print("{c}", .{shades[@min(shade, 9)]});
         }
-        out.write("\n");
-        for (bins) |count| out.print("{c}", .{if (count == 0) @as(u8, ' ') else @as(u8, '^')});
+        out.write("\nF  |");
+        for (fall_bins) |count| out.print("{c}", .{if (count == 0) @as(u8, ' ') else @as(u8, '^')});
+        out.write("\nD  |");
+        for (damage_bins) |count| out.print("{c}", .{if (count == 0) @as(u8, ' ') else @as(u8, '^')});
+        out.write("\nM  |");
+        for (mist_bins) |count| out.print("{c}", .{if (count == 0) @as(u8, ' ') else @as(u8, '^')});
         out.write("\n```\n\nMost frequent death tiles (x, y / samples):\n\n");
         var any_spot = false;
         for (0..10) |_| {
