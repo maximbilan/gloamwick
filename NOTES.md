@@ -1,8 +1,8 @@
 
-## Round 5 - telegraphed sentries and dash combat
+## Round 6 - title, ending, and complete game flow
 
-Added gloam sentries to all four regions. A sentry wakes within 22 tiles, flashes for 30 ticks, then fires a slow mote that expires after four seconds or on terrain. Motes can be jumped or dashed through; sentries can be stomped or dashed. Dashing into any shade now defeats it and restores dash, making dash an offensive choice as well as traversal. Projectiles clear on checkpoint respawn to prevent cheap deaths.
+Added an animated title screen with original logo, story, and controls; normal play opens there, while `--demo` and direct `--level` starts bypass it. Added a full ending screen after level 4 with final score and journey time. Fixed the keyboard path's final score being counted twice and added banked time across levels. Added `--title-snapshot` and `--ending-snapshot` for exact frame inspection; both outputs are valid UTF-8 at 100x32.
 
-Added a deterministic sentry-cycle mechanics check and taught bots to jump incoming shots. Current scorecard: **192/192 finishes, 0 crashes, 6/6 mechanics checks**. The 20-second demo still exits cleanly and its final Spire scene includes a sentry.
+Scorecard remains **192/192 finishes, 0 crashes, 6/6 mechanics checks**. Demo remains a clean 20-second autonomous showcase.
 
-Next: improve presentation with a proper opening title, richer region scenery, and a satisfying final completion screen.
+Next: make the four regions visually distinct with parallax ruins, copper machinery, hanging roots, and animated aurora ribbons.

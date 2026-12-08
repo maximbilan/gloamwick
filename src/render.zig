@@ -226,16 +226,7 @@ pub const Renderer = struct {
         self.text(dx, 14, detail, 250, 17);
     }
 
-    pub fn render(self: *Renderer, state: *const game.State, demo: bool, paused: bool) []const u8 {
-        self.clear(state);
-        const shake: i32 = if (state.shake != 0) @as(i32, @intCast(state.tick % 3)) - 1 else 0;
-        const camera = @divTrunc(state.camera_x + shake * 64, 1);
-        self.background(state, camera);
-        self.world(state, camera);
-        self.hud(state, demo);
-        if (paused) self.overlay("THE RAIN HOLDS ITS BREATH", "Press P to continue", 222);
-        if (state.won) self.overlay("SKYWAY REKINDLED", "ENTER to follow the light", 230);
-        if (state.dead_timer > 25) self.overlay("A SPARK, NOT EXTINGUISHED", "Returning to the last flame...", 203);
+    fn encode(self: *Renderer) []const u8 {
         var out = util.Buffer.init(&self.storage);
         out.write("\x1b[H");
         var last_fg: u8 = 0;
@@ -256,5 +247,76 @@ pub const Renderer = struct {
         }
         out.write("\x1b[0m");
         return out.slice();
+    }
+
+    pub fn render(self: *Renderer, state: *const game.State, demo: bool, paused: bool) []const u8 {
+        self.clear(state);
+        const shake: i32 = if (state.shake != 0) @as(i32, @intCast(state.tick % 3)) - 1 else 0;
+        const camera = @divTrunc(state.camera_x + shake * 64, 1);
+        self.background(state, camera);
+        self.world(state, camera);
+        self.hud(state, demo);
+        if (paused) self.overlay("THE RAIN HOLDS ITS BREATH", "Press P to continue", 222);
+        if (state.won) self.overlay("SKYWAY REKINDLED", "ENTER to follow the light", 230);
+        if (state.dead_timer > 25) self.overlay("A SPARK, NOT EXTINGUISHED", "Returning to the last flame...", 203);
+        return self.encode();
+    }
+
+    fn screenBase(self: *Renderer, tick: u64, accent: u8) void {
+        for (0..rows) |y| {
+            const bg: u8 = if (y < 20) 17 else 16;
+            for (0..columns) |x| {
+                self.cells[y][x] = .{ .bg = bg };
+                if ((x * 41 + y * 17) % 113 == 0 and y < 19) self.put(@intCast(x), @intCast(y), if ((x + tick / 12) % 3 == 0) "·" else ".", accent, bg);
+            }
+        }
+        for (0..columns) |x| {
+            const ridge = 24 + (x * 7) % 4;
+            for (ridge..31) |y| self.put(@intCast(x), @intCast(y), if (y == ridge) "▀" else "█", 24, 16);
+        }
+    }
+
+    pub fn title(self: *Renderer, tick: u64) []const u8 {
+        self.screenBase(tick, 155);
+        const logo = [5][]const u8{
+            " GGGG  L      OOO   AAA  M   M W   W III  CCC K  K",
+            "G     L     O   O A   A MM MM W   W  I  C    K K",
+            "G GG  L     O   O AAAAA M M M W W W  I  C    KK",
+            "G  G  L     O   O A   A M   M WW WW  I  C    K K",
+            " GGG  LLLLL  OOO  A   A M   M W   W III  CCC K  K",
+        };
+        for (logo, 0..) |line, i| self.text(20, 4 + @as(i32, @intCast(i)), line, 155 + @as(u8, @intCast(i)) * 6, 17);
+        self.text(34, 10, "A TINY SPARK IN A VERY LARGE DARK", 230, 17);
+        const bob: i32 = if (tick % 60 < 30) 0 else 1;
+        self.putBold(49, 14 + bob, "◆", 231, 17);
+        self.put(47, 14 + bob, "·", 117, 17);
+        self.put(46, 14 + bob, "·", 75, 17);
+        self.text(27, 17, "The skyways have forgotten the dawn.", 250, 17);
+        self.text(23, 19, "Guide Nix through rain, rust, roots and aurora.", 249, 17);
+        self.text(30, 20, "Rekindle every checkpoint. Carry the light.", 249, 17);
+        if (tick % 80 < 55) self.text(35, 23, "PRESS ENTER OR SPACE TO BEGIN", 231, 17);
+        self.text(22, 25, "A/D move   SPACE jump / wall-kick   X dash", 246, 17);
+        self.text(27, 26, "S+SPACE drop   R retry   P pause   Q quit", 246, 17);
+        self.text(30, 29, "4 skyways | 256 colours | 60 Hz", 155, 16);
+        self.text(36, 30, "original terminal platformer", 240, 16);
+        return self.encode();
+    }
+
+    pub fn ending(self: *Renderer, score: u32, ticks: u64) []const u8 {
+        self.screenBase(0, 219);
+        for (9..23) |x| self.put(@intCast(x), 5, "·", 183, 17);
+        self.putBold(50, 6, "◆", 231, 17);
+        self.put(48, 6, "·", 219, 17);
+        self.put(46, 6, "·", 183, 17);
+        self.text(29, 9, "THE DAWN REMEMBERS YOUR NAME", 230, 17);
+        self.text(35, 11, "ALL FOUR SKYWAYS REKINDLED", 219, 17);
+        self.number(36, 14, "FINAL SCORE  {d:0>8}", .{score}, 231, 17);
+        self.number(38, 16, "JOURNEY  {d:0>2}:{d:0>2}", .{ ticks / 3600, (ticks / 60) % 60 }, 250, 17);
+        self.text(24, 19, "Somewhere below, a garden catches the first", 249, 17);
+        self.text(34, 20, "gold-edged drop of morning rain.", 249, 17);
+        self.text(35, 23, "PRESS ANY KEY TO RETURN", 231, 17);
+        self.text(38, 26, "Thank you for playing.", 219, 16);
+        self.text(39, 29, "G L O A M W I C K", 240, 16);
+        return self.encode();
     }
 };

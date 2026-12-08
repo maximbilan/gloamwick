@@ -15,8 +15,10 @@ const Keyboard = struct {
     restart: bool = false,
     pause: bool = false,
     enter: bool = false,
+    any_key: bool = false,
 
     fn key(self: *Keyboard, char: u8) void {
+        self.any_key = true;
         switch (char) {
             'a', 'A' => self.left = 8,
             'd', 'D' => self.right = 8,
@@ -41,6 +43,7 @@ const Keyboard = struct {
         self.restart = false;
         self.pause = false;
         self.enter = false;
+        self.any_key = false;
         while (true) {
             var fds = [_]std.posix.pollfd{.{ .fd = std.posix.STDIN_FILENO, .events = std.posix.POLL.IN, .revents = 0 }};
             const ready = std.posix.poll(&fds, 0) catch return;
@@ -154,9 +157,23 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
     var keyboard = Keyboard{};
     var renderer = render.Renderer{};
     var paused = false;
-    var won_ticks: u32 = 0;
+    var completed = false;
     var total_score: u32 = 0;
+    var banked_ticks: u64 = 0;
     var frame: u64 = 0;
+
+    if (!demo and start_level == 0) {
+        const title_started = util.monotonicNs();
+        var title_frame: u64 = 0;
+        while (!keyboard.any_key and !keyboard.quit) : (title_frame += 1) {
+            keyboard.poll();
+            output(io, renderer.title(title_frame));
+            const deadline = title_started + @as(i64, @intCast(title_frame + 1)) * (std.time.ns_per_s / 60);
+            const now = util.monotonicNs();
+            if (deadline > now) util.sleepNs(@intCast(deadline - now));
+        }
+        keyboard = Keyboard{};
+    }
     const started = util.monotonicNs();
     const max_frames: u64 = if (demo) 1200 else std.math.maxInt(u64);
 
@@ -168,7 +185,6 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
                 level_index = @intCast(frame / 300);
                 state = demoScene(level_index);
                 bot = game.Bot.init(.expert, 0x715517 + @as(u32, @intCast(level_index)));
-                won_ticks = 0;
             }
             input = bot.input(&state);
         } else {
@@ -180,10 +196,13 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
             }
             if (state.won and keyboard.enter) {
                 total_score += state.score;
-                if (level_index == 3) break;
+                banked_ticks += state.tick;
+                if (level_index == 3) {
+                    completed = true;
+                    break;
+                }
                 level_index += 1;
                 state = game.State.init(level_index);
-                won_ticks = 0;
             }
             input = if (paused or state.won) .{} else keyboard.tick();
         }
@@ -194,13 +213,21 @@ fn interactive(io: std.Io, demo: bool, start_level: usize) !void {
         const now = util.monotonicNs();
         if (next_deadline > now) util.sleepNs(@intCast(next_deadline - now));
     }
+    if (completed) {
+        keyboard = Keyboard{};
+        while (!keyboard.any_key and !keyboard.quit) {
+            keyboard.poll();
+            output(io, renderer.ending(total_score, banked_ticks));
+            util.sleepNs(std.time.ns_per_s / 30);
+        }
+    }
     if (!demo and keyboard.quit) return;
     var message: [160]u8 = undefined;
     var out = util.Buffer.init(&message);
     if (demo)
         out.print("\r\nGloamwick demo complete · score {d} · {d} skyways visited.\r\n", .{ @as(u64, total_score) + @as(u64, state.score), @as(u64, level_index) + 1 })
     else
-        out.print("\r\nThe light travels on · final score {d}.\r\n", .{total_score + state.score});
+        out.print("\r\nThe light travels on · final score {d}.\r\n", .{if (completed) total_score else total_score + state.score});
     output(io, out.slice());
 }
 
@@ -211,6 +238,8 @@ pub fn main(init: std.process.Init) !void {
     var do_trace = false;
     var do_watch = false;
     var snapshot = false;
+    var title_snapshot = false;
+    var ending_snapshot = false;
     var level: usize = 0;
     var snapshot_ticks: u32 = 0;
     while (args.next()) |arg| {
@@ -224,6 +253,10 @@ pub fn main(init: std.process.Init) !void {
             do_watch = true;
         } else if (std.mem.eql(u8, arg, "--snapshot")) {
             snapshot = true;
+        } else if (std.mem.eql(u8, arg, "--title-snapshot")) {
+            title_snapshot = true;
+        } else if (std.mem.eql(u8, arg, "--ending-snapshot")) {
+            ending_snapshot = true;
         } else if (std.mem.eql(u8, arg, "--level")) {
             const value = args.next() orelse "1";
             level = std.fmt.parseInt(usize, value, 10) catch 1;
@@ -235,6 +268,16 @@ pub fn main(init: std.process.Init) !void {
             output(init.io, "GLOAMWICK - a tiny spark in a very large dark\n\n  --demo          20-second autonomous showcase\n  --level 1..4    start at a skyway\n  --trace         run expert bots headlessly\n  --snapshot      render one frame (use with --ticks N)\n  --playtest      parallel scorecard suite\n\nMove: A/D or arrows. Jump: Space/W/Z. Dash: X. Retry: R. Pause: P. Quit: Q.\n");
             return;
         }
+    }
+    if (title_snapshot) {
+        var renderer = render.Renderer{};
+        output(init.io, renderer.title(42));
+        return;
+    }
+    if (ending_snapshot) {
+        var renderer = render.Renderer{};
+        output(init.io, renderer.ending(12345, 5432));
+        return;
     }
     if (do_trace) return trace(init.io);
     if (do_watch) return watch(init.io, level);

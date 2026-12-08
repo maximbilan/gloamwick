@@ -16,7 +16,7 @@ Bots use the exact keyboard-game physics. Novice bots react every 9 ticks and mi
 | steady | 16/16 | 100.0% | 90 |
 | expert | 16/16 | 100.0% | 16 |
 
-Mean run: **32.08 s** · mean simulation frame: **1.864 µs** · longest run: **3036 ticks**
+Mean run: **32.08 s** · mean simulation frame: **1.875 µs** · longest run: **3036 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -57,7 +57,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% | 66 |
 | expert | 16/16 | 100.0% | 64 |
 
-Mean run: **35.08 s** · mean simulation frame: **1.994 µs** · longest run: **3438 ticks**
+Mean run: **35.08 s** · mean simulation frame: **1.997 µs** · longest run: **3438 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -105,7 +105,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% | 69 |
 | expert | 16/16 | 100.0% | 16 |
 
-Mean run: **34.95 s** · mean simulation frame: **2.107 µs** · longest run: **3115 ticks**
+Mean run: **34.95 s** · mean simulation frame: **2.109 µs** · longest run: **3115 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
@@ -148,7 +148,7 @@ Most frequent death tiles (x, y / samples):
 | steady | 16/16 | 100.0% | 16 |
 | expert | 16/16 | 100.0% | 0 |
 
-Mean run: **22.63 s** · mean simulation frame: **2.107 µs** · longest run: **2246 ticks**
+Mean run: **22.63 s** · mean simulation frame: **2.116 µs** · longest run: **2246 ticks**
 
 Death heat (level start → exit; each column is 2.5% of level width):
 
